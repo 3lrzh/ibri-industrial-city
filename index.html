@@ -22,6 +22,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['Cairo', 'sans-serif'],
+                        fa: ['"Font Awesome 6 Free"', '"Font Awesome 6 Brands"', 'sans-serif'],
                     },
                     colors: {
                         madayn: {
@@ -37,6 +38,29 @@
             }
         };
     </script>
+    <style>
+        .fa-solid, .fas {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 900 !important;
+        }
+        .fa-regular, .far {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 400 !important;
+        }
+        .fa-brands, .fab {
+            font-family: "Font Awesome 6 Brands" !important;
+            font-weight: 400 !important;
+        }
+        .fa-solid, .fa-regular, .fa-brands, .fas, .far, .fab {
+            display: inline-block;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            line-height: 1;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
 </head>
 <body class="bg-madayn-surface text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-madayn-burgundy selection:text-white">
 
