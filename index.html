@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة خدمات مدينة عبري الصناعية | مدائن</title>
+    <title data-i18n="pageTitle">بوابة خدمات مدينة عبري الصناعية الإكترونية | مدائن</title>
 
     <!-- تحميل خط Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,25 +47,29 @@
                 <!-- اسم البوابة -->
                 <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
                     <div class="min-w-0">
-                        <h1 class="text-sm sm:text-lg lg:text-xl font-extrabold text-white leading-snug truncate">
-                            بوابة خدمات مدينة عبري الصناعية
+                        <h1 data-i18n="portalTitle" class="text-sm sm:text-lg lg:text-xl font-extrabold text-white leading-snug truncate">
+                            بوابة خدمات مدينة عبري الصناعية الإكترونية
                         </h1>
-                        <p class="text-[11px] sm:text-xs lg:text-sm text-madayn-peach font-bold truncate">
+                        <p data-i18n="portalOrg" class="text-[11px] sm:text-xs lg:text-sm text-madayn-peach font-bold truncate">
                             المؤسسة العامة للمناطق الصناعية (مدائن)
                         </p>
                     </div>
                 </div>
 
-                <!-- روابط سريعة -->
-                <div class="flex items-center justify-end gap-1.5 sm:gap-2.5 w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-white/10">
-                    <a href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs lg:text-sm font-bold border border-white/15 transition">
+                <!-- روابط سريعة وزر تبديل اللغة -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-end gap-1.5 sm:gap-2.5 w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                    <a id="navMassarLink" href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs lg:text-sm font-bold border border-white/15 transition">
                         <i class="fa-solid fa-layer-group text-madayn-peach"></i>
-                        <span>منصة الخدمات الإكترونية ( مسار )</span>
+                        <span data-i18n="navMassar">منصة الخدمات الإكترونية ( مسار )</span>
                     </a>
                     <a href="#investor-contact" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-madayn-burgundy/80 hover:bg-madayn-burgundy text-white text-[11px] sm:text-xs lg:text-sm font-bold transition">
                         <i class="fa-solid fa-headset text-madayn-peach"></i>
-                        <span>تواصل معنا</span>
+                        <span data-i18n="navContact">تواصل معنا</span>
                     </a>
+                    <button type="button" onclick="toggleLanguage()" id="langToggleBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-madayn-peach hover:bg-[#d88d5b] text-madayn-purple text-[11px] sm:text-xs lg:text-sm font-extrabold transition shadow-sm cursor-pointer shrink-0">
+                        <i class="fa-solid fa-language"></i>
+                        <span id="langToggleLabel">English</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -80,7 +84,7 @@
 
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-center">
             <h2 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-snug sm:leading-tight">
-                مرحباً بكم في <span class="text-madayn-peach block sm:inline mt-1 sm:mt-0">مدينة عبري الصناعية</span>
+                <span data-i18n="heroWelcomePrefix">مرحباً بكم في</span> <span data-i18n="heroCityName" class="text-madayn-peach block sm:inline mt-1 sm:mt-0">مدينة عبري الصناعية</span>
             </h2>
         </div>
     </section>
@@ -92,44 +96,71 @@
         <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-madayn-purple/10 mb-6 sm:mb-8">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-lg sm:text-2xl font-extrabold text-madayn-purple">الخدمات الإلكترونية لمدينة عبري الصناعية</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">اطلع على طريقة التقديم والمتطلبات وانتقل مباشرة إلى الخدمة عبر منصة مسار (eMassar)</p>
+                    <h3 data-i18n="servicesHeading" class="text-lg sm:text-2xl font-extrabold text-madayn-purple">الخدمات الإلكترونية لمدينة عبري الصناعية</h3>
+                    <p data-i18n="servicesSubheading" class="text-xs sm:text-sm text-slate-500 mt-1">اطلع على طريقة التقديم والمتطلبات وانتقل مباشرة إلى الخدمة عبر منصة مسار (eMassar)</p>
                 </div>
 
                 <!-- مربع البحث السريع -->
                 <div class="w-full lg:w-80 relative">
                     <div class="flex items-center bg-madayn-surface rounded-xl px-3 py-2.5 border border-madayn-purple/20 focus-within:border-madayn-burgundy transition">
-                        <i class="fa-solid fa-magnifying-glass text-madayn-burgundy ml-2 text-sm"></i>
+                        <i class="fa-solid fa-magnifying-glass text-madayn-burgundy text-sm"></i>
                         <input
                             type="text"
                             id="searchInput"
                             oninput="filterServices()"
                             placeholder="ابحث عن خدمة..."
-                            class="w-full text-madayn-purple placeholder-slate-400 focus:outline-none text-sm font-semibold bg-transparent"
+                            data-i18n-placeholder="searchPlaceholder"
+                            class="w-full mx-2 text-madayn-purple placeholder-slate-400 focus:outline-none text-sm font-semibold bg-transparent"
                         >
                         <button type="button" onclick="clearSearch()" id="clearSearchBtn" class="hidden text-slate-400 hover:text-madayn-burgundy text-sm p-1 cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
+                    </div>
+                    <!-- مفاتيح الخدمات السريعة -->
+                    <div id="serviceQuickKeys" class="flex flex-wrap items-center gap-1.5 mt-2.5">
+                        <span data-i18n="quickKeysLabel" class="text-[11px] font-bold text-slate-500">مفاتيح الخدمات:</span>
+                        <button type="button" data-key-ar="إباحة البناء" data-key-en="Building Permit" onclick="applyQuickKey('إباحة البناء', 'Building Permit')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
+                            <span data-i18n="keyBuildingPermit">إباحة البناء</span>
+                        </button>
+                        <button type="button" data-key-ar="تصريح العمل" data-key-en="Work Permit" onclick="applyQuickKey('تصريح العمل', 'Work Permit')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
+                            <span data-i18n="keyWorkPermit">تصريح العمل</span>
+                        </button>
+                        <button type="button" data-key-ar="تسجيل المؤسسات الخاصة" data-key-en="Private Enterprise" onclick="applyQuickKey('تسجيل المؤسسات الخاصة', 'Private Enterprise')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
+                            <span data-i18n="keyPrivateEnterprise">تسجيل المؤسسات</span>
+                        </button>
+                        <button type="button" data-key-ar="استثمار جديد" data-key-en="New Investment" onclick="applyQuickKey('استثمار جديد', 'New Investment')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
+                            <span data-i18n="keyNewInvestment">استثمار جديد</span>
+                        </button>
+                        <button type="button" data-key-ar="توصيل المياه" data-key-en="Water Connection" onclick="applyQuickKey('توصيل المياه', 'Water Connection')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
+                            <span data-i18n="keyWaterConnection">توصيل المياه</span>
+                        </button>
+                        <button type="button" data-key-ar="إتمام بناء" data-key-en="Completion Certificate" onclick="applyQuickKey('إتمام بناء', 'Completion Certificate')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
+                            <span data-i18n="keyCompletionCert">إتمام بناء</span>
+                        </button>
+                        <a href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-burgundy/10 hover:bg-madayn-burgundy text-madayn-burgundy hover:text-white border border-madayn-burgundy/25 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1">
+                            <span data-i18n="keyOtherServices">الخدمات الاخرى</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
                     </div>
                 </div>
             </div>
 
             <!-- أزرار الفلاتر -->
             <div class="flex flex-wrap items-center gap-2 mt-4 sm:mt-5 pt-4 border-t border-slate-100" id="categoryFilters">
-                <button type="button" onclick="setCategory('all')" data-cat="all" class="filter-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-purple text-white shadow-sm cursor-pointer">
+                <button type="button" onclick="setCategory('all')" data-cat="all" data-i18n="catAll" class="filter-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-purple text-white shadow-sm cursor-pointer">
                     الكل
                 </button>
-                <button type="button" onclick="setCategory('التراخيص والإنشاءات')" data-cat="التراخيص والإنشاءات" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
-                    التراخيص والإنشاءات
+                <button type="button" onclick="setCategory('الخدمات الهندسية وتصاريح البناء')" data-cat="الخدمات الهندسية وتصاريح البناء" data-i18n="catConstruction" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
+                    الخدمات الهندسية وتصاريح البناء
                 </button>
-                <button type="button" onclick="setCategory('التصاريح والتشغيل')" data-cat="التصاريح والتشغيل" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
+                <button type="button" onclick="setCategory('التصاريح والتشغيل')" data-cat="التصاريح والتشغيل" data-i18n="catOperations" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
                     التصاريح والتشغيل
                 </button>
-                <button type="button" onclick="setCategory('تسجيل المؤسسات الخاصة بالمقاوليين والاستشاريين')" data-cat="تسجيل المؤسسات الخاصة بالمقاوليين والاستشاريين" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer text-right">
-                    تسجيل المؤسسات الخاصة بالمقاوليين والاستشاريين
+                <button type="button" onclick="setCategory('المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ')" data-cat="المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ" data-i18n="catRegistration" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
+                    المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ
                 </button>
-                <button type="button" onclick="setCategory('البدء في الاستثمار')" data-cat="البدء في الاستثمار" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
-                    البدء في الاستثمار
+                <button type="button" onclick="setCategory('اجراءات العقود')" data-cat="اجراءات العقود" data-i18n="catInvestment" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
+                    اجراءات العقود
                 </button>
             </div>
         </div>
@@ -144,28 +175,28 @@
             <div class="w-16 h-16 rounded-full bg-madayn-purple/10 text-madayn-purple flex items-center justify-center mx-auto mb-4 text-2xl">
                 <i class="fa-solid fa-folder-open"></i>
             </div>
-            <h4 class="text-lg font-bold text-madayn-purple">لم يتم العثور على خدمات مطابقة</h4>
-            <p class="text-sm text-slate-500 mt-1 mb-4">جرّب البحث بكلمات أخرى أو إعادة ضبط الفلاتر</p>
-            <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-madayn-burgundy text-white text-sm font-bold hover:bg-madayn-burgundyDark transition cursor-pointer">
+            <h4 data-i18n="emptyTitle" class="text-lg font-bold text-madayn-purple">لم يتم العثور على خدمات مطابقة</h4>
+            <p data-i18n="emptySubtitle" class="text-sm text-slate-500 mt-1 mb-4">جرّب البحث بكلمات أخرى أو إعادة ضبط الفلاتر</p>
+            <button type="button" onclick="resetFilters()" data-i18n="resetFiltersBtn" class="px-5 py-2.5 rounded-xl bg-madayn-burgundy text-white text-sm font-bold hover:bg-madayn-burgundyDark transition cursor-pointer">
                 عرض جميع الخدمات
             </button>
         </div>
 
         <!-- بانر الانتقال لباقي الخدمات الإلكترونية لمدائن (eMassar) -->
         <div class="mt-12 rounded-2xl bg-gradient-to-l from-madayn-purple via-[#3B215B] to-madayn-burgundy p-6 sm:p-8 text-white shadow-xl border border-madayn-peach/40 flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div class="flex items-start sm:items-center gap-4 text-center sm:text-right flex-col sm:flex-row">
+            <div class="flex items-start sm:items-center gap-4 text-center sm:text-start flex-col sm:flex-row">
                 <div class="w-14 h-14 rounded-2xl bg-madayn-peach/20 border border-madayn-peach/50 text-madayn-peach flex items-center justify-center text-2xl shrink-0 mx-auto sm:mx-0">
                     <i class="fa-solid fa-layer-group"></i>
                 </div>
                 <div>
-                    <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-madayn-peach text-xs font-bold mb-1.5">دليل الخدمات الشامل - منصة مسار</span>
-                    <h4 class="text-xl sm:text-2xl font-extrabold">هل تبحث عن خدمات إضافية في مدينة عبري الصناعية؟</h4>
-                    <p class="text-slate-200 text-sm mt-1">يمكنك استعراض والتقديم على باقي الخدمات الإلكترونية لمدائن مباشرة عبر بوابة مسار الموحدة.</p>
+                    <span data-i18n="bannerBadge" class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-madayn-peach text-xs font-bold mb-1.5">دليل الخدمات الشامل - منصة مسار</span>
+                    <h4 data-i18n="bannerTitle" class="text-xl sm:text-2xl font-extrabold">هل تبحث عن خدمات إضافية في مدينة عبري الصناعية؟</h4>
+                    <p data-i18n="bannerDesc" class="text-slate-200 text-sm mt-1">يمكنك استعراض والتقديم على باقي الخدمات الإلكترونية لمدائن مباشرة عبر بوابة مسار الموحدة.</p>
                 </div>
             </div>
-            <a href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="w-full lg:w-auto px-7 py-3.5 rounded-xl bg-madayn-peach hover:bg-[#d88d5b] text-madayn-purple font-extrabold text-sm sm:text-base transition shadow-lg flex items-center justify-center gap-2.5 shrink-0">
-                <span>استكشف جميع الخدمات الإلكترونية</span>
-                <i class="fa-solid fa-arrow-up-left-from-square"></i>
+            <a id="bannerMassarLink" href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="w-full lg:w-auto px-7 py-3.5 rounded-xl bg-madayn-peach hover:bg-[#d88d5b] text-madayn-purple font-extrabold text-sm sm:text-base transition shadow-lg flex items-center justify-center gap-2.5 shrink-0">
+                <span data-i18n="bannerCta">استكشف جميع الخدمات الإلكترونية</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
         </div>
     </main>
@@ -174,31 +205,31 @@
     <section id="how-it-works" class="bg-white border-y border-slate-200/80 py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-madayn-burgundy font-bold text-sm">رحلة المستثمر في مدائن</span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-madayn-purple mt-1">كيف تستفيد من خدمات مدينة عبري الصناعية؟</h3>
-                <p class="text-slate-500 text-sm mt-2">خطوات مبسطة تضمن لك سرعة الإنجاز والانتقال المباشر للمنصة الرسمية</p>
+                <span data-i18n="stepsTag" class="text-madayn-burgundy font-bold text-sm">رحلة المستثمر في مدائن</span>
+                <h3 data-i18n="stepsHeading" class="text-2xl sm:text-3xl font-extrabold text-madayn-purple mt-1">كيف تستفيد من خدمات مدينة عبري الصناعية؟</h3>
+                <p data-i18n="stepsSubheading" class="text-slate-500 text-sm mt-2">خطوات مبسطة تضمن لك سرعة الإنجاز والانتقال المباشر للمنصة الرسمية</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="p-6 rounded-2xl bg-madayn-surface border border-madayn-purple/10 relative hover:border-madayn-peach transition-colors">
                     <div class="w-10 h-10 rounded-xl bg-madayn-purple text-white font-extrabold flex items-center justify-center mb-4 shadow-sm">1</div>
-                    <h4 class="font-bold text-madayn-purple text-lg mb-2">اختر الخدمة المطلوبة</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">اختر الخدمة من القائمة أو انتقل إلى دليل خدمات مسار الشامل.</p>
+                    <h4 data-i18n="step1Title" class="font-bold text-madayn-purple text-lg mb-2">اختر الخدمة المطلوبة</h4>
+                    <p data-i18n="step1Desc" class="text-sm text-slate-600 leading-relaxed">اختر الخدمة من القائمة أو انتقل إلى دليل خدمات مسار الشامل.</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-madayn-surface border border-madayn-purple/10 relative hover:border-madayn-peach transition-colors">
                     <div class="w-10 h-10 rounded-xl bg-madayn-burgundy text-white font-extrabold flex items-center justify-center mb-4 shadow-sm">2</div>
-                    <h4 class="font-bold text-madayn-purple text-lg mb-2">راجع المتطلبات والخطوات</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">اضغط على "طريقة التقديم" للاطلاع على المستندات المطلوبة وخطوات الإنجاز.</p>
+                    <h4 data-i18n="step2Title" class="font-bold text-madayn-purple text-lg mb-2">راجع المتطلبات والخطوات</h4>
+                    <p data-i18n="step2Desc" class="text-sm text-slate-600 leading-relaxed">اضغط على "طريقة التقديم" للاطلاع على المستندات المطلوبة وخطوات الإنجاز.</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-madayn-surface border border-madayn-purple/10 relative hover:border-madayn-peach transition-colors">
                     <div class="w-10 h-10 rounded-xl bg-madayn-peach text-madayn-purple font-extrabold flex items-center justify-center mb-4 shadow-sm">3</div>
-                    <h4 class="font-bold text-madayn-purple text-lg mb-2">انتقل للخدمة مباشرة</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">انقر على زر "انتقل للخدمة" للوصول الفوري إلى صفحة الخدمة في منصة مسار.</p>
+                    <h4 data-i18n="step3Title" class="font-bold text-madayn-purple text-lg mb-2">انتقل للخدمة مباشرة</h4>
+                    <p data-i18n="step3Desc" class="text-sm text-slate-600 leading-relaxed">انقر على زر "انتقل للخدمة" للوصول الفوري إلى صفحة الخدمة في منصة مسار.</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-madayn-surface border border-madayn-purple/10 relative hover:border-madayn-peach transition-colors">
                     <div class="w-10 h-10 rounded-xl bg-madayn-purpleLight text-white font-extrabold flex items-center justify-center mb-4 shadow-sm">4</div>
-                    <h4 class="font-bold text-madayn-purple text-lg mb-2">تتبع حالة الطلب</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">سجل الدخول بالتصديق الإلكتروني (PKI) وأرفق مستنداتك وتابع اعتماد طلبك إلكترونياً.</p>
+                    <h4 data-i18n="step4Title" class="font-bold text-madayn-purple text-lg mb-2">تتبع حالة الطلب</h4>
+                    <p data-i18n="step4Desc" class="text-sm text-slate-600 leading-relaxed">سجل الدخول بالتصديق الإلكتروني (PKI) وأرفق مستنداتك وتابع اعتماد طلبك إلكترونياً.</p>
                 </div>
             </div>
         </div>
@@ -213,10 +244,10 @@
                 <div>
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-madayn-burgundy/10 text-madayn-burgundy text-xs font-extrabold mb-4">
                         <i class="fa-solid fa-headset"></i>
-                        التواصل والاستفسارات
+                        <span data-i18n="contactBadge">التواصل والاستفسارات</span>
                     </div>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-madayn-purple mb-2">قسم خدمات المستثمرين – مدينة عبري الصناعية</h3>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                    <h3 data-i18n="investorDeptTitle" class="text-2xl sm:text-3xl font-extrabold text-madayn-purple mb-2">قسم خدمات المستثمرين – مدينة عبري الصناعية</h3>
+                    <p data-i18n="investorDeptDesc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
                         يسعد فريق خدمات المستثمرين في مدينة عبري الصناعية بالرد على جميع استفساراتكم وتقديم الدعم الفني والإرشادي لتسهيل إجراءاتكم الاستثمارية.
                     </p>
 
@@ -227,17 +258,17 @@
                                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-madayn-purple text-madayn-peach flex items-center justify-center text-base sm:text-lg shadow-sm">
                                     <i class="fa-solid fa-phone-volume"></i>
                                 </div>
-                                <button type="button" onclick="copyContactValue('+96825788944', 'رقم الهاتف')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-madayn-burgundy text-xs font-bold text-madayn-purple transition cursor-pointer">
-                                    <i class="fa-regular fa-copy text-madayn-burgundy ml-1"></i> نسخ
+                                <button type="button" onclick="copyContactValue('+96825788944', 'phone')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-madayn-burgundy text-xs font-bold text-madayn-purple transition cursor-pointer">
+                                    <i class="fa-regular fa-copy text-madayn-burgundy"></i> <span data-i18n="copyBtn">نسخ</span>
                                 </button>
                             </div>
-                            <span class="block text-xs font-bold text-slate-500 mb-1">رقم الهاتف المباشر</span>
-                            <a href="tel:+96825788944" dir="ltr" class="block text-base sm:text-xl font-extrabold text-madayn-purple hover:text-madayn-burgundy transition text-right">
+                            <span data-i18n="directPhoneLabel" class="block text-xs font-bold text-slate-500 mb-1">رقم الهاتف المباشر</span>
+                            <a href="tel:+96825788944" dir="ltr" class="block text-base sm:text-xl font-extrabold text-madayn-purple hover:text-madayn-burgundy transition text-start">
                                 +968 2578 8944
                             </a>
                             <a href="tel:+96825788944" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-madayn-burgundy hover:underline">
                                 <i class="fa-solid fa-phone"></i>
-                                <span>اتصال مباشر الآن</span>
+                                <span data-i18n="callNowLabel">اتصال مباشر الآن</span>
                             </a>
                         </div>
 
@@ -247,25 +278,25 @@
                                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-madayn-burgundy text-white flex items-center justify-center text-base sm:text-lg shadow-sm">
                                     <i class="fa-solid fa-envelope-open-text"></i>
                                 </div>
-                                <button type="button" onclick="copyContactValue('Ali.Almamari@madayn.om', 'البريد الإلكتروني')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-madayn-burgundy text-xs font-bold text-madayn-purple transition cursor-pointer">
-                                    <i class="fa-regular fa-copy text-madayn-burgundy ml-1"></i> نسخ
+                                <button type="button" onclick="copyContactValue('Ali.Almamari@madayn.om', 'email')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-madayn-burgundy text-xs font-bold text-madayn-purple transition cursor-pointer">
+                                    <i class="fa-regular fa-copy text-madayn-burgundy"></i> <span data-i18n="copyBtn">نسخ</span>
                                 </button>
                             </div>
-                            <span class="block text-xs font-bold text-slate-500 mb-1">البريد الإلكتروني للاستفسارات</span>
-                            <a href="mailto:Ali.Almamari@madayn.om" dir="ltr" class="block text-xs sm:text-sm lg:text-base font-extrabold text-madayn-purple hover:text-madayn-burgundy transition text-right break-all">
+                            <span data-i18n="emailLabel" class="block text-xs font-bold text-slate-500 mb-1">البريد الإلكتروني للاستفسارات</span>
+                            <a href="mailto:Ali.Almamari@madayn.om" dir="ltr" class="block text-xs sm:text-sm lg:text-base font-extrabold text-madayn-purple hover:text-madayn-burgundy transition text-start break-all">
                                 Ali.Almamari@madayn.om
                             </a>
-                            <a href="mailto:Ali.Almamari@madayn.om?subject=استفسار%20-%20خدمات%20مدينة%20عبري%20الصناعية" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-madayn-burgundy hover:underline">
+                            <a href="mailto:Ali.Almamari@madayn.om?subject=Inquiry%20-%20Ibri%20Industrial%20City%20Services" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-madayn-burgundy hover:underline">
                                 <i class="fa-solid fa-paper-plane"></i>
-                                <span>إرسال رسالة بريد إلكتروني</span>
+                                <span data-i18n="sendEmailLabel">إرسال رسالة بريد إلكتروني</span>
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                    <span><i class="fa-regular fa-clock text-madayn-burgundy ml-1"></i> أوقات الرد على الاستفسارات: الأحد – الخميس (7:30 ص – 2:30 م)</span>
-                    <span class="font-bold text-madayn-purple">مدائن – خدمة المستثمرين</span>
+                    <span><i class="fa-regular fa-clock text-madayn-burgundy"></i> <span data-i18n="workingHours">أوقات الرد على الاستفسارات: الأحد – الخميس (7:30 ص – 2:30 م)</span></span>
+                    <span data-i18n="investorSupportTag" class="font-bold text-madayn-purple">مدائن – خدمة المستثمرين</span>
                 </div>
             </div>
 
@@ -274,10 +305,10 @@
                 <div>
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-madayn-burgundy/40 border border-madayn-peach/30 text-madayn-peach text-xs font-bold mb-4">
                         <i class="fa-solid fa-building-shield"></i>
-                        إدارة المدينة الصناعية
+                        <span data-i18n="cityMgmtBadge">إدارة المدينة الصناعية</span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold mb-3">مدينة عبري الصناعية</h3>
-                    <p class="text-slate-200 text-sm leading-relaxed mb-6">
+                    <h3 data-i18n="cityMgmtTitle" class="text-xl sm:text-2xl font-extrabold mb-3">مدينة عبري الصناعية</h3>
+                    <p data-i18n="cityMgmtDesc" class="text-slate-200 text-sm leading-relaxed mb-6">
                         تقع مدينة عبري الصناعية في محافظة الظاهرة على الطريق الحيوي المؤدي إلى منفذ الربع الخالي، وتوفر بنية أساسية متكاملة للمشاريع الصناعية واللوجستية.
                     </p>
 
@@ -287,8 +318,8 @@
                                 <i class="fa-solid fa-map-location-dot"></i>
                             </div>
                             <div>
-                                <span class="block font-bold text-white">الموقع الجغرافي:</span>
-                                <span class="text-slate-200">ولاية عبري، محافظة الظاهرة، سلطنة عُمان</span>
+                                <span data-i18n="locationLabel" class="block font-bold text-white">الموقع الجغرافي:</span>
+                                <span data-i18n="locationValue" class="text-slate-200">ولاية عبري، محافظة الظاهرة، سلطنة عُمان</span>
                             </div>
                         </li>
                         <li class="flex items-start gap-3">
@@ -296,8 +327,8 @@
                                 <i class="fa-solid fa-globe"></i>
                             </div>
                             <div>
-                                <span class="block font-bold text-white">منصة الخدمات الإلكترونية (مسار):</span>
-                                <a href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="text-madayn-peach hover:underline font-semibold" dir="ltr">eservices.emassar.om</a>
+                                <span data-i18n="massarPlatformLabel" class="block font-bold text-white">منصة الخدمات الإلكترونية (مسار):</span>
+                                <a id="contactMassarLink" href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="text-madayn-peach hover:underline font-semibold" dir="ltr">eservices.emassar.om</a>
                             </div>
                         </li>
                         <li class="flex items-start gap-3">
@@ -305,8 +336,8 @@
                                 <i class="fa-solid fa-up-right-from-square"></i>
                             </div>
                             <div>
-                                <span class="block font-bold text-white">موقع مدائن الرسمي:</span>
-                                <a href="https://madayn.om/" target="_blank" rel="noopener noreferrer" class="text-madayn-peach hover:underline font-semibold" dir="ltr">https://madayn.om/</a>
+                                <span data-i18n="officialWebsiteLabel" class="block font-bold text-white">موقع مدائن الرسمي:</span>
+                                <a id="contactMadaynSiteLink" href="https://madayn.om/" target="_blank" rel="noopener noreferrer" class="text-madayn-peach hover:underline font-semibold" dir="ltr">https://madayn.om/</a>
                             </div>
                         </li>
                     </ul>
@@ -314,10 +345,10 @@
 
                 <div class="mt-6 pt-6 border-t border-white/15 flex flex-wrap gap-3">
                     <a href="https://maps.google.com/?q=Ibri+Industrial+City+Oman" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-madayn-burgundy hover:bg-madayn-burgundyDark text-white font-bold text-sm transition shadow-md">
-                        <i class="fa-solid fa-diamond-turn-right ml-1 text-madayn-peach"></i> الموقع على الخريطة
+                        <i class="fa-solid fa-diamond-turn-right text-madayn-peach"></i> <span data-i18n="mapBtn">الموقع على الخريطة</span>
                     </a>
-                    <a href="https://madayn.om/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-madayn-peach/30 text-white font-bold text-sm transition shadow-md">
-                        <i class="fa-solid fa-globe ml-1 text-madayn-peach"></i> موقع مدائن الرسمي
+                    <a id="cardMadaynSiteLink" href="https://madayn.om/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-madayn-peach/30 text-white font-bold text-sm transition shadow-md">
+                        <i class="fa-solid fa-globe text-madayn-peach"></i> <span data-i18n="madaynSiteBtn">موقع مدائن الرسمي</span>
                     </a>
                 </div>
             </div>
@@ -329,26 +360,26 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
             <div class="flex items-center gap-2.5 text-white font-bold">
                 <span class="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رمز مدائن الخاص م م م">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madayn Emblem MMM">
                         <path d="M98 66 V47 C98 33 88 24 76 24 C67 24 61 29 58 35 L65 40 C67 36 71 33 76 33 C83 33 88 38 88 47 V52 H69 V76 L79 71 V61 H98 Z" fill="#E59E6D" />
                         <path d="M74 66 V47 C74 33 64 24 52 24 C43 24 37 29 34 35 L41 40 C43 36 47 33 52 33 C59 33 64 38 64 47 V52 H45 V76 L55 71 V61 H74 Z" fill="#B04A5A" />
                         <path d="M50 66 V47 C50 33 40 24 28 24 C19 24 13 29 10 35 L17 40 C19 36 23 33 28 33 C35 33 40 38 40 47 V52 H21 V84 L31 79 V61 H50 Z" fill="#2E1A47" />
                         <text x="60" y="106" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="22" fill="#2E1A47">م م م</text>
                     </svg>
                 </span>
-                <span>بوابة خدمات مدينة عبري الصناعية - مدائن</span>
+                <span data-i18n="footerTitle">بوابة خدمات مدينة عبري الصناعية الإكترونية - مدائن</span>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-4 text-slate-200">
                 <a href="tel:+96825788944" dir="ltr" class="hover:text-madayn-peach transition font-semibold">
-                    <i class="fa-solid fa-phone text-madayn-peach mr-1"></i> +96825788944
+                    <i class="fa-solid fa-phone text-madayn-peach"></i> +96825788944
                 </a>
                 <span class="text-white/20">|</span>
                 <a href="mailto:Ali.Almamari@madayn.om" dir="ltr" class="hover:text-madayn-peach transition font-semibold">
-                    <i class="fa-solid fa-envelope text-madayn-peach mr-1"></i> Ali.Almamari@madayn.om
+                    <i class="fa-solid fa-envelope text-madayn-peach"></i> Ali.Almamari@madayn.om
                 </a>
             </div>
-            <p class="text-center md:text-left text-slate-300">
-                جميع الحقوق محفوظة &copy; <span id="currentYear"></span> | مدائن
+            <p class="text-center text-slate-300">
+                <span data-i18n="copyrightText">جميع الحقوق محفوظة</span> &copy; <span id="currentYear"></span> | <span data-i18n="madaynBrand">مدائن</span>
             </p>
         </div>
     </footer>
@@ -368,7 +399,7 @@
 
             <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
                 <div>
-                    <h4 class="text-xs font-bold text-madayn-burgundy uppercase mb-1">نبذة عن الخدمة</h4>
+                    <h4 data-i18n="modalAboutLabel" class="text-xs font-bold text-madayn-burgundy uppercase mb-1">نبذة عن الخدمة</h4>
                     <p id="modalDescription" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
                 </div>
 
@@ -376,21 +407,21 @@
                     <div class="flex items-center gap-2.5">
                         <i class="fa-regular fa-clock text-madayn-burgundy text-lg"></i>
                         <div>
-                            <span class="block text-xs text-slate-500">مدة الإنجاز</span>
+                            <span data-i18n="modalDurationLabel" class="block text-xs text-slate-500">مدة الإنجاز</span>
                             <span id="modalDuration" class="text-xs sm:text-sm font-bold text-madayn-purple"></span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-coins text-madayn-peach text-lg"></i>
                         <div>
-                            <span class="block text-xs text-slate-500">الرسوم المقررة</span>
+                            <span data-i18n="modalFeesLabel" class="block text-xs text-slate-500">الرسوم المقررة</span>
                             <span id="modalFees" class="text-xs sm:text-sm font-bold text-madayn-purple"></span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-building-columns text-madayn-purple text-lg"></i>
                         <div>
-                            <span class="block text-xs text-slate-500">المنصة المنفذة</span>
+                            <span data-i18n="modalPlatformLabel" class="block text-xs text-slate-500">المنصة المنفذة</span>
                             <span id="modalPlatform" class="text-xs sm:text-sm font-bold text-madayn-purple"></span>
                         </div>
                     </div>
@@ -399,7 +430,7 @@
                 <div>
                     <h4 class="text-base font-extrabold text-madayn-purple mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-list-check text-madayn-burgundy"></i>
-                        خطوات وطريقة التقديم
+                        <span data-i18n="modalStepsHeading">خطوات وطريقة التقديم</span>
                     </h4>
                     <ol id="modalSteps" class="space-y-2.5 text-sm text-slate-700"></ol>
                 </div>
@@ -407,7 +438,7 @@
                 <div>
                     <h4 class="text-base font-extrabold text-madayn-purple mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-file-lines text-madayn-peach"></i>
-                        المستندات والمتطلبات الأساسية
+                        <span data-i18n="modalDocsHeading">المستندات والمتطلبات الأساسية</span>
                     </h4>
                     <ul id="modalDocs" class="space-y-2 text-sm text-slate-700 bg-madayn-surface p-4 rounded-xl border border-slate-200/70"></ul>
                 </div>
@@ -416,86 +447,349 @@
             <div class="p-5 bg-madayn-surface border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button type="button" onclick="copyServiceLink()" id="copyLinkBtn" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-madayn-purple/30 bg-white hover:bg-madayn-purple/5 text-madayn-purple text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
                     <i class="fa-regular fa-copy text-madayn-burgundy"></i>
-                    <span>نسخ رابط الخدمة</span>
+                    <span data-i18n="copyServiceLinkBtn">نسخ رابط الخدمة</span>
                 </button>
                 <a id="modalDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-madayn-burgundy hover:bg-madayn-burgundyDark text-white text-sm font-extrabold transition shadow-md flex items-center justify-center gap-2">
-                    <span>الانتقال للخدمة مباشرة</span>
-                    <i class="fa-solid fa-arrow-up-left-from-square text-madayn-peach"></i>
+                    <span data-i18n="goToServiceBtn">الانتقال للخدمة مباشرة</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-madayn-peach"></i>
                 </a>
             </div>
         </div>
     </div>
 
     <!-- إشعار Toast للرسائل -->
-    <div id="toastNotification" class="fixed bottom-5 left-5 z-50 hidden bg-madayn-purple text-white px-5 py-3 rounded-xl shadow-2xl border border-madayn-peach/40 flex items-center gap-3 text-sm font-bold transition-all">
+    <div id="toastNotification" class="fixed bottom-5 start-5 z-50 hidden bg-madayn-purple text-white px-5 py-3 rounded-xl shadow-2xl border border-madayn-peach/40 flex items-center gap-3 text-sm font-bold transition-all">
         <i class="fa-solid fa-circle-check text-madayn-peach text-lg"></i>
         <span id="toastMessage">تمت العملية بنجاح</span>
     </div>
 
     <script>
-        const STORAGE_KEY = 'ibri_madayn_services_v4';
+        const STORAGE_KEY = 'ibri_madayn_services_v5';
         const SITE_LOGO_KEY = 'ibri_madayn_site_logo_v1';
+        const LANG_STORAGE_KEY = 'ibri_madayn_lang_v1';
+
+        const translations = {
+            ar: {
+                pageTitle: 'بوابة خدمات مدينة عبري الصناعية الإكترونية | مدائن',
+                portalTitle: 'بوابة خدمات مدينة عبري الصناعية الإكترونية',
+                portalOrg: 'المؤسسة العامة للمناطق الصناعية (مدائن)',
+                navMassar: 'منصة الخدمات الإكترونية ( مسار )',
+                navContact: 'تواصل معنا',
+                langSwitchLabel: 'English',
+                heroWelcomePrefix: 'مرحباً بكم في',
+                heroCityName: 'مدينة عبري الصناعية',
+                servicesHeading: 'الخدمات الإلكترونية لمدينة عبري الصناعية',
+                servicesSubheading: 'اطلع على طريقة التقديم والمتطلبات وانتقل مباشرة إلى الخدمة عبر منصة مسار (eMassar)',
+                searchPlaceholder: 'ابحث عن خدمة...',
+                quickKeysLabel: 'مفاتيح الخدمات:',
+                keyBuildingPermit: 'إباحة البناء',
+                keyWorkPermit: 'تصريح العمل',
+                keyPrivateEnterprise: 'تسجيل المؤسسات',
+                keyNewInvestment: 'استثمار جديد',
+                keyWaterConnection: 'توصيل المياه',
+                keyCompletionCert: 'إتمام بناء',
+                keyOtherServices: 'الخدمات الاخرى',
+                catAll: 'الكل',
+                catConstruction: 'الخدمات الهندسية وتصاريح البناء',
+                catOperations: 'التصاريح والتشغيل',
+                catRegistration: 'المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ',
+                catInvestment: 'اجراءات العقود',
+                emptyTitle: 'لم يتم العثور على خدمات مطابقة',
+                emptySubtitle: 'جرّب البحث بكلمات أخرى أو إعادة ضبط الفلاتر',
+                resetFiltersBtn: 'عرض جميع الخدمات',
+                bannerBadge: 'دليل الخدمات الشامل - منصة مسار',
+                bannerTitle: 'هل تبحث عن خدمات إضافية في مدينة عبري الصناعية؟',
+                bannerDesc: 'يمكنك استعراض والتقديم على باقي الخدمات الإلكترونية لمدائن مباشرة عبر بوابة مسار الموحدة.',
+                bannerCta: 'استكشف جميع الخدمات الإلكترونية',
+                stepsTag: 'رحلة المستثمر في مدائن',
+                stepsHeading: 'كيف تستفيد من خدمات مدينة عبري الصناعية؟',
+                stepsSubheading: 'خطوات مبسطة تضمن لك سرعة الإنجاز والانتقال المباشر للمنصة الرسمية',
+                step1Title: 'اختر الخدمة المطلوبة',
+                step1Desc: 'اختر الخدمة من القائمة أو انتقل إلى دليل خدمات مسار الشامل.',
+                step2Title: 'راجع المتطلبات والخطوات',
+                step2Desc: 'اضغط على "طريقة التقديم" للاطلاع على المستندات المطلوبة وخطوات الإنجاز.',
+                step3Title: 'انتقل للخدمة مباشرة',
+                step3Desc: 'انقر على زر "انتقل للخدمة" للوصول الفوري إلى صفحة الخدمة في منصة مسار.',
+                step4Title: 'تتبع حالة الطلب',
+                step4Desc: 'سجل الدخول بالتصديق الإلكتروني (PKI) وأرفق مستنداتك وتابع اعتماد طلبك إلكترونياً.',
+                contactBadge: 'التواصل والاستفسارات',
+                investorDeptTitle: 'قسم خدمات المستثمرين – مدينة عبري الصناعية',
+                investorDeptDesc: 'يسعد فريق خدمات المستثمرين في مدينة عبري الصناعية بالرد على جميع استفساراتكم وتقديم الدعم الفني والإرشادي لتسهيل إجراءاتكم الاستثمارية.',
+                copyBtn: 'نسخ',
+                directPhoneLabel: 'رقم الهاتف المباشر',
+                callNowLabel: 'اتصال مباشر الآن',
+                emailLabel: 'البريد الإلكتروني للاستفسارات',
+                sendEmailLabel: 'إرسال رسالة بريد إلكتروني',
+                workingHours: 'أوقات الرد على الاستفسارات: الأحد – الخميس (7:30 ص – 2:30 م)',
+                investorSupportTag: 'مدائن – خدمة المستثمرين',
+                cityMgmtBadge: 'إدارة المدينة الصناعية',
+                cityMgmtTitle: 'مدينة عبري الصناعية',
+                cityMgmtDesc: 'تقع مدينة عبري الصناعية في محافظة الظاهرة على الطريق الحيوي المؤدي إلى منفذ الربع الخالي، وتوفر بنية أساسية متكاملة للمشاريع الصناعية واللوجستية.',
+                locationLabel: 'الموقع الجغرافي:',
+                locationValue: 'ولاية عبري، محافظة الظاهرة، سلطنة عُمان',
+                massarPlatformLabel: 'منصة الخدمات الإلكترونية (مسار):',
+                officialWebsiteLabel: 'موقع مدائن الرسمي:',
+                mapBtn: 'الموقع على الخريطة',
+                madaynSiteBtn: 'موقع مدائن الرسمي',
+                footerTitle: 'بوابة خدمات مدينة عبري الصناعية الإكترونية - مدائن',
+                copyrightText: 'جميع الحقوق محفوظة',
+                madaynBrand: 'مدائن',
+                modalAboutLabel: 'نبذة عن الخدمة',
+                modalDurationLabel: 'مدة الإنجاز',
+                modalFeesLabel: 'الرسوم المقررة',
+                modalPlatformLabel: 'المنصة المنفذة',
+                modalStepsHeading: 'خطوات وطريقة التقديم',
+                modalDocsHeading: 'المستندات والمتطلبات الأساسية',
+                copyServiceLinkBtn: 'نسخ رابط الخدمة',
+                goToServiceBtn: 'الانتقال للخدمة مباشرة',
+                cardFirstStepLabel: 'خطوة التقديم الأولى:',
+                cardFallbackStep: 'التقديم عبر منصة مسار الإلكترونية',
+                cardHowToApplyBtn: 'طريقة التقديم',
+                cardGoToServiceBtn: 'انتقل للخدمة',
+                toastLinkCopied: 'تم نسخ رابط الخدمة المباشر بنجاح',
+                toastPhoneCopied: 'تم نسخ رقم الهاتف بنجاح',
+                toastEmailCopied: 'تم نسخ البريد الإلكتروني بنجاح',
+                noExtraDocs: 'لا توجد مستندات إضافية محددة مسبقاً.'
+            },
+            en: {
+                pageTitle: 'Ibri Industrial City Services Portal | Madayn',
+                portalTitle: 'Ibri Industrial City Services Portal',
+                portalOrg: 'Public Establishment for Industrial Estates (Madayn)',
+                navMassar: 'e-Services Platform (Masar)',
+                navContact: 'Contact Us',
+                langSwitchLabel: 'العربية',
+                heroWelcomePrefix: 'Welcome to',
+                heroCityName: 'Ibri Industrial City',
+                servicesHeading: 'Electronic Services for Ibri Industrial City',
+                servicesSubheading: 'Review application steps and requirements, and go directly to the service on the Masar (eMassar) platform',
+                searchPlaceholder: 'Search for a service...',
+                quickKeysLabel: 'Service Keys:',
+                keyBuildingPermit: 'Building Permit',
+                keyWorkPermit: 'Work Permit',
+                keyPrivateEnterprise: 'Private Enterprise',
+                keyNewInvestment: 'New Investment',
+                keyWaterConnection: 'Water Connection',
+                keyCompletionCert: 'Completion Certificate',
+                keyOtherServices: 'Other Services',
+                catAll: 'All',
+                catConstruction: 'Licenses & Construction',
+                catOperations: 'Permits & Operations',
+                catRegistration: 'Contractors & Consultants Registration',
+                catInvestment: 'Starting Investment',
+                emptyTitle: 'No matching services found',
+                emptySubtitle: 'Try different search keywords or reset the category filters',
+                resetFiltersBtn: 'Show All Services',
+                bannerBadge: 'Comprehensive Services Directory - Masar Platform',
+                bannerTitle: 'Looking for additional services in Ibri Industrial City?',
+                bannerDesc: 'Browse and apply for other Madayn electronic services directly through the unified Masar portal.',
+                bannerCta: 'Explore All e-Services',
+                stepsTag: 'Investor Journey in Madayn',
+                stepsHeading: 'How to Benefit from Ibri Industrial City Services?',
+                stepsSubheading: 'Simple steps ensuring fast completion and direct access to the official platform',
+                step1Title: 'Select Required Service',
+                step1Desc: 'Choose a service from the list or browse the full Masar services directory.',
+                step2Title: 'Review Requirements & Steps',
+                step2Desc: 'Click "How to Apply" to view required documents and processing steps.',
+                step3Title: 'Go Directly to Service',
+                step3Desc: 'Click "Go to Service" for instant access to the service page on Masar.',
+                step4Title: 'Track Application Status',
+                step4Desc: 'Sign in with PKI authentication, upload documents, and track approval online.',
+                contactBadge: 'Contact & Inquiries',
+                investorDeptTitle: 'Investor Services Department – Ibri Industrial City',
+                investorDeptDesc: 'The Investor Services team in Ibri Industrial City is pleased to answer your inquiries and provide guidance and support to facilitate your investment procedures.',
+                copyBtn: 'Copy',
+                directPhoneLabel: 'Direct Phone Number',
+                callNowLabel: 'Call Directly Now',
+                emailLabel: 'Inquiries Email',
+                sendEmailLabel: 'Send an Email Message',
+                workingHours: 'Inquiry Response Hours: Sunday – Thursday (7:30 AM – 2:30 PM)',
+                investorSupportTag: 'Madayn – Investor Care',
+                cityMgmtBadge: 'Industrial City Management',
+                cityMgmtTitle: 'Ibri Industrial City',
+                cityMgmtDesc: 'Located in Al Dhahirah Governorate along the vital route to the Empty Quarter border crossing, offering integrated infrastructure for industrial and logistics projects.',
+                locationLabel: 'Geographic Location:',
+                locationValue: 'Wilayat of Ibri, Al Dhahirah Governorate, Sultanate of Oman',
+                massarPlatformLabel: 'e-Services Platform (Masar):',
+                officialWebsiteLabel: 'Madayn Official Website:',
+                mapBtn: 'View on Map',
+                madaynSiteBtn: 'Madayn Official Website',
+                footerTitle: 'Ibri Industrial City Services Portal - Madayn',
+                copyrightText: 'All Rights Reserved',
+                madaynBrand: 'Madayn',
+                modalAboutLabel: 'Service Overview',
+                modalDurationLabel: 'Processing Time',
+                modalFeesLabel: 'Applicable Fees',
+                modalPlatformLabel: 'Executing Platform',
+                modalStepsHeading: 'Application Steps & Procedure',
+                modalDocsHeading: 'Required Documents & Prerequisites',
+                copyServiceLinkBtn: 'Copy Service Link',
+                goToServiceBtn: 'Go to Service Directly',
+                cardFirstStepLabel: 'First step:',
+                cardFallbackStep: 'Apply via Masar electronic platform',
+                cardHowToApplyBtn: 'How to Apply',
+                cardGoToServiceBtn: 'Go to Service',
+                toastLinkCopied: 'Direct service link copied successfully',
+                toastPhoneCopied: 'Phone number copied successfully',
+                toastEmailCopied: 'Email address copied successfully',
+                noExtraDocs: 'No additional predefined documents listed.'
+            }
+        };
+
+        const englishServiceDetails = {
+            'srv-building-permit': {
+                title: 'Building Permit',
+                category: 'الخدمات الهندسية وتصاريح البناء',
+                categoryLabel: 'Licenses & Construction',
+                description: 'Allows investors and consultancy offices to apply for a building permit for industrial facilities and warehouses within Ibri Industrial City in accordance with Madayn engineering and safety standards.',
+                duration: '4 working days',
+                fees: 'Based on built-up area',
+                platform: 'Masar Platform (eMassar)',
+                steps: [
+                    'Access the Work Permit service page on the Masar (eMassar) platform.',
+                    'Select the required work type (construction, maintenance, excavation, or equipment installation) and work location.',
+                    'Enter executing company/contractor details and expected completion duration.',
+                    'Attach the Occupational Health and Safety plan and supporting documents.',
+                    'Application review by Ibri Industrial City management and issuance of the electronic work permit.'
+                ],
+                docs: [
+                    'Copy of Commercial Registration for both the investing facility and executing contractor.',
+                    'Copy of Building Permit or initial approval letter (for construction works).',
+                    'Occupational Health and Safety plan for the site during work execution.',
+                    'List of personnel details and equipment entering the industrial city.',
+                    'Official authorization letter from the investing facility.'
+                ]
+            },
+            'srv-activity-license': {
+                title: 'Activity Practice License',
+                category: 'التصاريح والتشغيل',
+                categoryLabel: 'Permits & Operations',
+                description: 'Enables investors and establishments in Ibri Industrial City to obtain the official license to practice their approved industrial, commercial, or service activity in compliance with regulatory and safety requirements.',
+                duration: '2 - 4 working days',
+                fees: 'As per fee schedule',
+                platform: 'Masar Platform (eMassar)',
+                steps: [
+                    'Go directly to the Activity Practice License service on the Masar (eMassar) platform and sign in using PKI authentication.',
+                    'Select Ibri Industrial City and enter facility details and the approved activity.',
+                    'Attach the required licenses, approvals, and supporting documents.',
+                    'Complete technical and regulatory verification by Madayn specialists.',
+                    'Pay applicable fees online and issue/download the Activity Practice License.'
+                ],
+                docs: [
+                    'Copy of valid Commercial Registration and Oman Chamber of Commerce and Industry membership certificate.',
+                    'Copy of valid investment or lease contract in Ibri Industrial City.',
+                    'Copy of Building Completion Certificate or operational readiness approval as applicable.',
+                    'Approvals or permits from relevant authorities for the activity.'
+                ]
+            },
+            'srv-private-enterprise': {
+                title: 'Private Enterprise Registration',
+                category: 'المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ',
+                categoryLabel: 'Contractors & Consultants Registration',
+                description: 'Enables entrepreneurs, investors, contractors, and consultants to register their private enterprises electronically with Madayn to start contracting, land/unit allocation, and investment benefits in Ibri Industrial City.',
+                duration: '1 - 2 working days',
+                fees: 'As per fee schedule',
+                platform: 'Masar Platform (eMassar)',
+                steps: [
+                    'Navigate to the Private Enterprise Registration service link on the Masar (eMassar) platform.',
+                    'Sign in via PKI authentication (ID card or mobile SIM PKI).',
+                    'Enter private enterprise data (trade name, CR number, partners, and authorized signatories).',
+                    'Attach a copy of the Commercial Registration and Oman Chamber of Commerce and Industry certificate.',
+                    'Approve the enterprise profile in the system to access investment services in Ibri Industrial City.'
+                ],
+                docs: [
+                    'Recent copy of the enterprise Commercial Registration certificate.',
+                    'Valid Oman Chamber of Commerce and Industry membership certificate.',
+                    'Copy of ID card for the owner or authorized signatories.',
+                    'Approved specimen signature form for the enterprise.'
+                ]
+            },
+            'srv-new-investment-request': {
+                title: 'New Investment Request',
+                category: 'اجراءات العقود',
+                categoryLabel: 'Contract Procedures',
+                description: 'Allows investors to submit a new investment request to obtain an industrial plot or investment space in Ibri Industrial City and submit project feasibility details online via Masar.',
+                duration: '5 - 7 working days',
+                fees: 'As per fee schedule',
+                platform: 'Masar Platform (eMassar)',
+                steps: [
+                    'Access the New Investment Request service via Masar (eMassar) and sign in with PKI authentication.',
+                    'Select Ibri Industrial City and specify the investment activity and required area.',
+                    'Enter project details, estimated investment value, and utility/service requirements.',
+                    'Attach feasibility study or project brief and required supporting documents.',
+                    'Submit the request and track evaluation and approval by Madayn’s investment committee.'
+                ],
+                docs: [
+                    'Copy of valid Commercial Registration or enterprise registration certificate.',
+                    'Project profile or technical and economic feasibility study.',
+                    'Contact information and authorized signatories for the establishment.',
+                    'Any additional approvals or documents required by the industrial or investment activity.'
+                ]
+            },
+            'srv-water-connection': {
+                title: 'Water Connection Service Request',
+                category: 'التصاريح والتشغيل',
+                categoryLabel: 'Permits & Operations',
+                description: 'Allows investors and operating facilities in Ibri Industrial City to request a water connection to their industrial plot or facility via Masar according to Madayn technical standards.',
+                duration: '3 - 5 working days',
+                fees: 'As per fee schedule',
+                platform: 'Masar Platform (eMassar)',
+                steps: [
+                    'Access the Water Connection Service Request via Masar (eMassar) and sign in with PKI authentication.',
+                    'Select Ibri Industrial City and specify the plot or facility to be connected to water.',
+                    'Fill in expected consumption data and operational requirements for the project.',
+                    'Attach required technical documents and data and submit the request online.',
+                    'Track technical inspection, connection works, and fee payment to activate service.'
+                ],
+                docs: [
+                    'Copy of valid investment or lease contract in Ibri Industrial City.',
+                    'Copy of Commercial Registration or enterprise registration certificate.',
+                    'Copy of Building Permit or operational license (depending on project status).',
+                    'Site coordinates or approved engineering connection layout.'
+                ]
+            },
+            'srv-building-completion-certificate': {
+                title: 'Building Completion Certificate Issuance',
+                category: 'الخدمات الهندسية وتصاريح البناء',
+                categoryLabel: 'Licenses & Construction',
+                description: 'Allows investors and consultancy offices to request a Building Completion Certificate after completing construction works in compliance with approved drawings and safety standards in Ibri Industrial City via Masar.',
+                duration: '3 - 5 working days',
+                fees: 'As per fee schedule',
+                platform: 'Masar Platform (eMassar)',
+                steps: [
+                    'Access the Building Completion Certificate service via Masar (eMassar) and sign in with PKI authentication.',
+                    'Select Ibri Industrial City and specify project details and approved Building Permit number.',
+                    'Enter consultant and contractor details and confirm completion per approved drawings.',
+                    'Attach required documents and certificates and submit the request online.',
+                    'Track site inspection and final approval, and print the Building Completion Certificate.'
+                ],
+                docs: [
+                    'Copy of approved Building Permit for the project in Ibri Industrial City.',
+                    'Compliance report or construction completion certificate from an approved consultancy.',
+                    'Approvals from relevant authorities and project safety requirements.',
+                    'Copy of Commercial Registration and valid investment contract.'
+                ]
+            }
+        };
 
         const defaultServices = [
             {
-                id: 'srv-building-permit',
-                title: 'إباحة البناء',
-                category: 'التراخيص والإنشاءات',
-                description: 'تتيح هذه الخدمة للمستثمرين والمكاتب الاستشارية تقديم طلب الحصول على ترخيص وإباحة البناء للمنشآت الصناعية والمستودعات داخل مدينة عبري الصناعية وفق الاشتراطات الهندسية ومعايير السلامة المعتمدة في مدائن.',
-                duration: '4 أيام عمل',
-                fees: 'حسب مساحة البناء',
-                platform: 'منصة مسار (eMassar)',
-                url: 'https://eservices.emassar.om/service-details/87',
-                icon: 'fa-helmet-safety',
-                steps: [
-                    'الدخول إلى رابط خدمة إباحة البناء في منصة مسار (eMassar) وتسجيل الدخول بالتصديق الإلكتروني (PKI).',
-                    'تعبئة بيانات المشروع واختيار مدينة عبري الصناعية وإدخال تفاصيل القطعة الصناعية.',
-                    'إرفاق الخرائط الهندسية والمعمارية والإنشائية المعتمدة من مكتب استشاري هندسي.',
-                    'مراجعة المخططات واعتمادها من قبل المختصين في مدائن والدفاع المدني.',
-                    'سداد الرسوم المقررة إلكترونياً وطباعة شهادة إباحة البناء.'
-                ],
-                docs: [
-                    'نسخة من عقد الاستثمار أو الإيجار ساري المفعول في مدينة عبري الصناعية.',
-                    'الخرائط الهندسية والمعمارية والإنشائية المعتمدة من مكتب استشاري مرخص.',
-                    'شهادة عدم ممانعة من هيئة الدفاع المدني والإسعاف.',
-                    'نسخة من الموافقة البيئية للمشروع.',
-                    'نسخة من السجل التجاري وشهادة الانتساب سارية المفعول.'
-                ]
-            },
-            {
-                id: 'srv-work-permit',
-                title: 'تصريح العمل',
-                category: 'التصاريح والتشغيل',
-                description: 'خدمة إلكترونية تتيح للشركات والمقاولين العاملين داخل مدينة عبري الصناعية استخراج تصاريح العمل اللازمة لتنفيذ أعمال الإنشاءات أو الصيانة أو التركيبات الفنية في المواقع المخصصة.',
-                duration: '2 أيام عمل',
-                fees: 'وفق لائحة الرسوم',
-                platform: 'منصة مسار (eMassar)',
-                url: 'https://eservices.emassar.om/service-details/58',
-                icon: 'fa-id-card-clip',
-                steps: [
-                    'الدخول المباشر إلى صفحة خدمة تصريح العمل عبر منصة مسار (eMassar).',
-                    'تحديد نوع العمل المطلوب التصريح له (إنشاءات، صيانة، حفر، أو تركيب معدات) وتحديد موقع العمل.',
-                    'إدخال بيانات الشركة المنفذة والمقاول والمدة الزمنية المتوقعة لإنجاز العمل.',
-                    'إرفاق خطة الأمن والسلامة المهنية والمستندات الداعمة.',
-                    'مراجعة الطلب من قبل إدارة مدينة عبري الصناعية وإصدار تصريح العمل الإلكتروني.'
-                ],
-                docs: [
-                    'نسخة من السجل التجاري للمنشأة المستثمرة والمقاول المنفذ.',
-                    'نسخة من إباحة البناء أو رسالة الموافقة المبدئية (لأعمال الإنشاءات).',
-                    'خطة الصحة والسلامة المهنية للموقع أثناء فترة العمل.',
-                    'قائمة ببيانات العاملين والمعدات الداخلة إلى المدينة الصناعية.',
-                    'رسالة تفويض رسمية من المنشأة المستثمرة.'
-                ]
-            },
-            {
                 id: 'srv-private-enterprise',
                 title: 'تسجيل المؤسسات الخاصة',
-                category: 'تسجيل المؤسسات الخاصة بالمقاوليين والاستشاريين',
+                titleEn: 'Private Enterprise Registration',
+                category: 'المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ',
+                categoryEn: 'Contractors & Consultants Registration',
+                keywords: ['تسجيل المؤسسات الخاصة', 'تسجيل المؤسسات', 'مقاولين', 'استشاريين', 'سجل تجاري', 'private enterprise', 'contractors', 'consultants', 'registration'],
                 description: 'تمكّن هذه الخدمة رواد الأعمال والمستثمرين والمقاولين والاستشاريين من تسجيل مؤسساتهم الخاصة إلكترونياً لدى مدائن لبدء إجراءات التعاقد وتخصيص الأراضي أو الوحدات الجاهزة والاستفادة من حوافز الاستثمار في مدينة عبري الصناعية.',
+                descriptionEn: 'Enables entrepreneurs, investors, contractors, and consultants to register their private enterprises electronically with Madayn to start contracting, land/unit allocation, and investment benefits in Ibri Industrial City.',
                 duration: '1 - 2 يوم عمل',
+                durationEn: '1 - 2 working days',
                 fees: 'وفق لائحة الرسوم',
+                feesEn: 'As per fee schedule',
                 platform: 'منصة مسار (eMassar)',
+                platformEn: 'Masar Platform (eMassar)',
                 url: 'https://eservices.emassar.om/service-details/8',
+                urlAr: 'https://eservices.emassar.om/service-details/8?lang=ar',
+                urlEn: 'https://eservices.emassar.om/service-details/8?lang=en',
                 icon: 'fa-building-user',
                 steps: [
                     'الانتقال إلى رابط خدمة تسجيل المؤسسات الخاصة على منصة مسار (eMassar).',
@@ -504,22 +798,44 @@
                     'إرفاق نسخة من السجل التجاري وشهادة غرفة تجارة وصناعة عُمان.',
                     'اعتماد ملف المؤسسة في النظام لتتمكن من التقديم على كافة خدمات الاستثمار في مدينة عبري الصناعية.'
                 ],
+                stepsEn: [
+                    'Navigate to the Private Enterprise Registration service link on the Masar (eMassar) platform.',
+                    'Sign in via PKI authentication (ID card or mobile SIM PKI).',
+                    'Enter private enterprise data (trade name, CR number, partners, and authorized signatories).',
+                    'Attach a copy of the Commercial Registration and Oman Chamber of Commerce and Industry certificate.',
+                    'Approve the enterprise profile in the system to access investment services in Ibri Industrial City.'
+                ],
                 docs: [
                     'نسخة حديثة من شهادة السجل التجاري للمؤسسة.',
                     'شهادة الانتساب لغرفة تجارة وصناعة عُمان سارية المفعول.',
                     'نسخة من البطاقة الشخصية للمالك أو المفوضين بالتوقيع.',
                     'نموذج التوقيع المعتمد للمؤسسة.'
+                ],
+                docsEn: [
+                    'Recent copy of the enterprise Commercial Registration certificate.',
+                    'Valid Oman Chamber of Commerce and Industry membership certificate.',
+                    'Copy of ID card for the owner or authorized signatories.',
+                    'Approved specimen signature form for the enterprise.'
                 ]
             },
             {
                 id: 'srv-new-investment-request',
                 title: 'طلب استثمار جديد',
-                category: 'البدء في الاستثمار',
+                titleEn: 'New Investment Request',
+                category: 'اجراءات العقود',
+                categoryEn: 'Contract Procedures',
+                keywords: ['استثمار جديد', 'طلب استثمار', 'أرض صناعية', 'عقد استثمار', 'جدوى', 'new investment', 'investment request', 'industrial land', 'contract'],
                 description: 'تتيح هذه الخدمة للمستثمرين تقديم طلب استثمار جديد للحصول على أرض صناعية أو مساحة استثمارية في مدينة عبري الصناعية ودراسة جدوى المشروع إلكترونياً عبر منصة مسار.',
+                descriptionEn: 'Allows investors to submit a new investment request to obtain an industrial plot or investment space in Ibri Industrial City and submit project feasibility details online via Masar.',
                 duration: '5 - 7 أيام عمل',
+                durationEn: '5 - 7 working days',
                 fees: 'وفق لائحة الرسوم',
+                feesEn: 'As per fee schedule',
                 platform: 'منصة مسار (eMassar)',
+                platformEn: 'Masar Platform (eMassar)',
                 url: 'https://eservices.emassar.om/service-details/5',
+                urlAr: 'https://eservices.emassar.om/service-details/5?lang=ar',
+                urlEn: 'https://eservices.emassar.om/service-details/5?lang=en',
                 icon: 'fa-file-signature',
                 steps: [
                     'الدخول المباشر إلى خدمة تسجيل طلب استثمار جديد عبر منصة مسار (eMassar) وتسجيل الدخول بالتصديق الإلكتروني (PKI).',
@@ -528,22 +844,44 @@
                     'إرفاق دراسة الجدوى أو نبذة المشروع والمستندات الداعمة المطلوبة.',
                     'إرسال الطلب ومتابعة دراسته واعتماده من قبل لجنة الاستثمار في مدائن.'
                 ],
+                stepsEn: [
+                    'Access the New Investment Request service via Masar (eMassar) and sign in with PKI authentication.',
+                    'Select Ibri Industrial City and specify the investment activity and required area.',
+                    'Enter project details, estimated investment value, and utility/service requirements.',
+                    'Attach feasibility study or project brief and required supporting documents.',
+                    'Submit the request and track evaluation and approval by Madayn’s investment committee.'
+                ],
                 docs: [
                     'نسخة من السجل التجاري أو شهادة تسجيل المؤسسة سارية المفعول.',
                     'نبذة تعريفية عن المشروع أو دراسة الجدوى الاقتصادية والفنية.',
                     'بيانات التواصل والمفوضين بالتوقيع عن المنشأة.',
                     'أي موافقات أو مستندات إضافية يقتضيها نوع النشاط الصناعي أو الاستثماري.'
+                ],
+                docsEn: [
+                    'Copy of valid Commercial Registration or enterprise registration certificate.',
+                    'Project profile or technical and economic feasibility study.',
+                    'Contact information and authorized signatories for the establishment.',
+                    'Any additional approvals or documents required by the industrial or investment activity.'
                 ]
             },
             {
                 id: 'srv-water-connection',
                 title: 'طلب خدمة توصيل المياه',
+                titleEn: 'Water Connection Service Request',
                 category: 'التصاريح والتشغيل',
+                categoryEn: 'Permits & Operations',
+                keywords: ['توصيل المياه', 'المياه', 'مياه', 'خدمة المياه', 'تصريح العمل', 'water connection', 'water', 'work permit', 'utility'],
                 description: 'تتيح هذه الخدمة للمستثمرين والمنشآت العاملة في مدينة عبري الصناعية تقديم طلب خدمة توصيل المياه إلى القطعة الصناعية أو المنشأة عبر منصة مسار وفق الاشتراطات الفنية المعتمدة لدى مدائن.',
+                descriptionEn: 'Allows investors and operating facilities in Ibri Industrial City to request a water connection to their industrial plot or facility via Masar according to Madayn technical standards.',
                 duration: '3 - 5 أيام عمل',
+                durationEn: '3 - 5 working days',
                 fees: 'وفق لائحة الرسوم',
+                feesEn: 'As per fee schedule',
                 platform: 'منصة مسار (eMassar)',
+                platformEn: 'Masar Platform (eMassar)',
                 url: 'https://eservices.emassar.om/service-details/54',
+                urlAr: 'https://eservices.emassar.om/service-details/54?lang=ar',
+                urlEn: 'https://eservices.emassar.om/service-details/54?lang=en',
                 icon: 'fa-faucet-drip',
                 steps: [
                     'الدخول المباشر إلى خدمة طلب خدمة توصيل المياه عبر منصة مسار (eMassar) وتسجيل الدخول بالتصديق الإلكتروني (PKI).',
@@ -552,22 +890,44 @@
                     'إرفاق المستندات والبيانات الفنية المطلوبة وتقديم الطلب إلكترونياً.',
                     'متابعة فحص الطلب والربط الفني وسداد الرسوم المقررة لتفعيل الخدمة.'
                 ],
+                stepsEn: [
+                    'Access the Water Connection Service Request via Masar (eMassar) and sign in with PKI authentication.',
+                    'Select Ibri Industrial City and specify the plot or facility to be connected to water.',
+                    'Fill in expected consumption data and operational requirements for the project.',
+                    'Attach required technical documents and data and submit the request online.',
+                    'Track technical inspection, connection works, and fee payment to activate service.'
+                ],
                 docs: [
                     'نسخة من عقد الاستثمار أو الإيجار ساري المفعول في مدينة عبري الصناعية.',
                     'نسخة من السجل التجاري أو شهادة تسجيل المؤسسة.',
                     'نسخة من إباحة البناء أو الترخيص التشغيلي للمنشأة (حسب حالة المشروع).',
                     'بيانات الموقع والاحداثيات أو المخطط الهندسي المعتمد للتوصيل.'
+                ],
+                docsEn: [
+                    'Copy of valid investment or lease contract in Ibri Industrial City.',
+                    'Copy of Commercial Registration or enterprise registration certificate.',
+                    'Copy of Building Permit or operational license (depending on project status).',
+                    'Site coordinates or approved engineering connection layout.'
                 ]
             },
             {
                 id: 'srv-building-completion-certificate',
                 title: 'إصدار شهادة إتمام بناء',
-                category: 'التراخيص والإنشاءات',
+                titleEn: 'Building Completion Certificate Issuance',
+                category: 'الخدمات الهندسية وتصاريح البناء',
+                categoryEn: 'Licenses & Construction',
+                keywords: ['إتمام بناء', 'شهادة إتمام بناء', 'إباحة البناء', 'بناء', 'تصريح البناء', 'completion certificate', 'building permit', 'construction'],
                 description: 'تتيح هذه الخدمة للمستثمرين والمكاتب الاستشارية تقديم طلب إصدار شهادة إتمام البناء بعد استكمال الأعمال الإنشائية والمطابقة للمخططات المعتمدة واشتراطات السلامة في مدينة عبري الصناعية عبر منصة مسار.',
+                descriptionEn: 'Allows investors and consultancy offices to request a Building Completion Certificate after completing construction works in compliance with approved drawings and safety standards in Ibri Industrial City via Masar.',
                 duration: '3 - 5 أيام عمل',
+                durationEn: '3 - 5 working days',
                 fees: 'وفق لائحة الرسوم',
+                feesEn: 'As per fee schedule',
                 platform: 'منصة مسار (eMassar)',
+                platformEn: 'Masar Platform (eMassar)',
                 url: 'https://eservices.emassar.om/service-details/54',
+                urlAr: 'https://eservices.emassar.om/service-details/54?lang=ar',
+                urlEn: 'https://eservices.emassar.om/service-details/54?lang=en',
                 icon: 'fa-file-circle-check',
                 steps: [
                     'الدخول المباشر إلى خدمة إصدار شهادة إتمام بناء عبر منصة مسار (eMassar) وتسجيل الدخول بالتصديق الإلكتروني (PKI).',
@@ -576,23 +936,167 @@
                     'إرفاق المستندات والشهادات المطلوبة وتقديم الطلب إلكترونياً.',
                     'متابعة الكشف الفني والاعتماد النهائي وطباعة شهادة إتمام البناء.'
                 ],
+                stepsEn: [
+                    'Access the Building Completion Certificate service via Masar (eMassar) and sign in with PKI authentication.',
+                    'Select Ibri Industrial City and specify project details and approved Building Permit number.',
+                    'Enter consultant and contractor details and confirm completion per approved drawings.',
+                    'Attach required documents and certificates and submit the request online.',
+                    'Track site inspection and final approval, and print the Building Completion Certificate.'
+                ],
                 docs: [
                     'نسخة من إباحة البناء المعتمدة للمشروع في مدينة عبري الصناعية.',
                     'تقرير مطابقة أو شهادة إتمام الأعمال الإنشائية من المكتب الاستشاري المعتمد.',
                     'موافقات الجهات المختصة واشتراطات السلامة ذات الصلة بالمشروع.',
                     'نسخة من السجل التجاري وعقد الاستثمار ساري المفعول.'
+                ],
+                docsEn: [
+                    'Copy of approved Building Permit for the project in Ibri Industrial City.',
+                    'Compliance report or construction completion certificate from an approved consultancy.',
+                    'Approvals from relevant authorities and project safety requirements.',
+                    'Copy of Commercial Registration and valid investment contract.'
                 ]
             }
         ];
 
         let services = [];
+        let currentLang = 'ar';
         let currentCategory = 'all';
+        let currentOpenedServiceId = null;
         let currentOpenedServiceUrl = '';
 
+        function t(key) {
+            const langDict = translations[currentLang] || translations.ar;
+            return langDict[key] !== undefined ? langDict[key] : (translations.ar[key] || key);
+        }
+
+        function getCategoryEnglishFallback(categoryAr) {
+            const catMap = {
+                'الخدمات الهندسية وتصاريح البناء': t('catConstruction'),
+                'التصاريح والتشغيل': t('catOperations'),
+                'المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ': t('catRegistration'),
+                'اجراءات العقود': t('catInvestment')
+            };
+            return catMap[categoryAr] || categoryAr;
+        }
+
+        function buildLocalizedUrl(baseUrl, explicitArUrl, explicitEnUrl) {
+            const targetRaw = currentLang === 'en'
+                ? (explicitEnUrl || baseUrl)
+                : (explicitArUrl || baseUrl);
+
+            if (!targetRaw) return '#';
+            if (targetRaw.startsWith('#') || targetRaw.startsWith('mailto:') || targetRaw.startsWith('tel:')) {
+                return targetRaw;
+            }
+
+            try {
+                const parsedUrl = new URL(targetRaw);
+                parsedUrl.searchParams.set('lang', currentLang);
+                return parsedUrl.toString();
+            } catch (err) {
+                const separator = targetRaw.includes('?') ? '&' : '?';
+                return `${targetRaw}${separator}lang=${currentLang}`;
+            }
+        }
+
+        function getLocalizedService(srv) {
+            const localizedUrl = buildLocalizedUrl(srv.url, srv.urlAr, srv.urlEn);
+
+            if (currentLang === 'en') {
+                const enPreset = englishServiceDetails[srv.id] || {};
+                const displaySteps = Array.isArray(srv.stepsEn) && srv.stepsEn.length > 0
+                    ? srv.stepsEn
+                    : (Array.isArray(enPreset.steps) && enPreset.steps.length > 0 ? enPreset.steps : (srv.steps || []));
+                const displayDocs = Array.isArray(srv.docsEn) && srv.docsEn.length > 0
+                    ? srv.docsEn
+                    : (Array.isArray(enPreset.docs) && enPreset.docs.length > 0 ? enPreset.docs : (srv.docs || []));
+
+                return {
+                    displayTitle: srv.titleEn || enPreset.title || srv.title,
+                    displayCategory: srv.categoryEn || enPreset.categoryLabel || getCategoryEnglishFallback(srv.category),
+                    displayDescription: srv.descriptionEn || enPreset.description || srv.description,
+                    displayDuration: srv.durationEn || enPreset.duration || srv.duration || 'As per request type',
+                    displayFees: srv.feesEn || enPreset.fees || srv.fees || 'As per fee schedule',
+                    displayPlatform: srv.platformEn || enPreset.platform || srv.platform || 'Masar Platform (eMassar)',
+                    displayUrl: localizedUrl,
+                    displaySteps,
+                    displayDocs
+                };
+            }
+            return {
+                displayTitle: srv.title,
+                displayCategory: srv.category,
+                displayDescription: srv.description,
+                displayDuration: srv.duration || 'حسب طبيعة الطلب',
+                displayFees: srv.fees || 'وفق لائحة الرسوم',
+                displayPlatform: srv.platform || 'منصة مسار (eMassar)',
+                displayUrl: localizedUrl,
+                displaySteps: srv.steps || [],
+                displayDocs: srv.docs || []
+            };
+        }
+
+        function applyLanguageUI() {
+            const isEn = currentLang === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'ar';
+            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+            document.title = t('pageTitle');
+
+            document.getElementById('langToggleLabel').textContent = t('langSwitchLabel');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = t(key);
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                el.placeholder = t(key);
+            });
+
+            const massarLinks = [
+                'navMassarLink',
+                'quickOtherServicesLink',
+                'bannerMassarLink',
+                'contactMassarLink'
+            ];
+            massarLinks.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.href = buildLocalizedUrl('https://eservices.emassar.om/e-services');
+                }
+            });
+
+            const madaynLinks = ['contactMadaynSiteLink', 'cardMadaynSiteLink'];
+            madaynLinks.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.href = buildLocalizedUrl('https://madayn.om/');
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+            applyLanguageUI();
+            renderServices();
+
+            const modal = document.getElementById('serviceDetailModal');
+            if (modal && !modal.classList.contains('hidden') && currentOpenedServiceId) {
+                openDetailModal(currentOpenedServiceId);
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+            if (savedLang === 'en' || savedLang === 'ar') {
+                currentLang = savedLang;
+            }
             document.getElementById('currentYear').textContent = new Date().getFullYear();
             loadSiteLogo();
             loadServices();
+            applyLanguageUI();
             renderServices();
         });
 
@@ -615,7 +1119,13 @@
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) {
                 try {
-                    services = JSON.parse(saved);
+                    const parsed = JSON.parse(saved);
+                    services = Array.isArray(parsed) && parsed.length > 0
+                        ? parsed.map(item => {
+                            const matchedDefault = defaultServices.find(d => d.id === item.id) || {};
+                            return { ...matchedDefault, ...item };
+                        })
+                        : [...defaultServices];
                 } catch (e) {
                     services = [...defaultServices];
                 }
@@ -631,13 +1141,13 @@
 
         function getCategoryBadgeStyle(category) {
             switch (category) {
-                case 'التراخيص والإنشاءات':
+                case 'الخدمات الهندسية وتصاريح البناء':
                     return 'bg-[#2E1A47]/10 text-[#2E1A47] border border-[#2E1A47]/20';
                 case 'التصاريح والتشغيل':
-                    return 'bg-[#B04A5A]/10 text-[#B04A5A] border border-[#B04A5A]/20';
-                case 'تسجيل المؤسسات الخاصة بالمقاوليين والاستشاريين':
+                    return 'bg-[#B04A5A]/15 text-[#913846] border border-[#B04A5A]/30';
+                case 'المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ':
                     return 'bg-[#E59E6D]/25 text-[#7A3E16] border border-[#E59E6D]/50';
-                case 'البدء في الاستثمار':
+                case 'اجراءات العقود':
                     return 'bg-[#432866]/10 text-[#432866] border border-[#432866]/25';
                 default:
                     return 'bg-slate-100 text-madayn-purple border border-slate-200';
@@ -655,11 +1165,21 @@
             }
 
             const filtered = services.filter(srv => {
+                const loc = getLocalizedService(srv);
                 const matchesCat = currentCategory === 'all' || srv.category === currentCategory;
+                const serviceKeywords = Array.isArray(srv.keywords) ? srv.keywords.join(' ').toLowerCase() : '';
                 const matchesSearch =
-                    srv.title.toLowerCase().includes(searchTerm) ||
-                    srv.description.toLowerCase().includes(searchTerm) ||
-                    srv.category.toLowerCase().includes(searchTerm);
+                    !searchTerm ||
+                    (srv.title && srv.title.toLowerCase().includes(searchTerm)) ||
+                    (srv.titleEn && srv.titleEn.toLowerCase().includes(searchTerm)) ||
+                    (srv.description && srv.description.toLowerCase().includes(searchTerm)) ||
+                    (srv.descriptionEn && srv.descriptionEn.toLowerCase().includes(searchTerm)) ||
+                    (srv.category && srv.category.toLowerCase().includes(searchTerm)) ||
+                    (srv.categoryEn && srv.categoryEn.toLowerCase().includes(searchTerm)) ||
+                    serviceKeywords.includes(searchTerm) ||
+                    loc.displayTitle.toLowerCase().includes(searchTerm) ||
+                    loc.displayDescription.toLowerCase().includes(searchTerm) ||
+                    loc.displayCategory.toLowerCase().includes(searchTerm);
                 return matchesCat && matchesSearch;
             });
 
@@ -675,8 +1195,12 @@
             emptyState.classList.add('hidden');
 
             filtered.forEach(srv => {
+                const loc = getLocalizedService(srv);
                 const badgeColor = getCategoryBadgeStyle(srv.category);
                 const iconClass = srv.icon || 'fa-gear';
+                const firstStepText = loc.displaySteps && loc.displaySteps.length > 0
+                    ? loc.displaySteps[0]
+                    : t('cardFallbackStep');
 
                 const card = document.createElement('div');
                 card.className = 'bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-madayn-peach hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group';
@@ -688,24 +1212,24 @@
                                 <i class="fa-solid ${iconClass}"></i>
                             </div>
                             <span class="px-3 py-1 rounded-lg text-xs font-bold ${badgeColor}">
-                                ${srv.category}
+                                ${loc.displayCategory}
                             </span>
                         </div>
 
                         <h4 class="text-xl font-extrabold text-madayn-purple mb-2 leading-snug group-hover:text-madayn-burgundy transition-colors">
-                            ${srv.title}
+                            ${loc.displayTitle}
                         </h4>
                         <p class="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4">
-                            ${srv.description}
+                            ${loc.displayDescription}
                         </p>
 
                         <div class="bg-madayn-surface rounded-xl p-3.5 border border-madayn-purple/10">
-                            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
-                                <span class="font-bold text-madayn-purple"><i class="fa-solid fa-shoe-prints text-madayn-burgundy ml-1"></i> خطوة التقديم الأولى:</span>
-                                <span class="font-semibold text-madayn-purple/80"><i class="fa-regular fa-clock text-madayn-peach ml-1"></i>${srv.duration || 'حسب الطلب'}</span>
+                            <div class="flex items-center justify-between gap-2 text-xs text-slate-500 mb-2">
+                                <span class="font-bold text-madayn-purple"><i class="fa-solid fa-shoe-prints text-madayn-burgundy"></i> ${t('cardFirstStepLabel')}</span>
+                                <span class="font-semibold text-madayn-purple/80 shrink-0"><i class="fa-regular fa-clock text-madayn-peach"></i> ${loc.displayDuration}</span>
                             </div>
                             <p class="text-xs text-slate-600 truncate">
-                                1. ${srv.steps && srv.steps.length > 0 ? srv.steps[0] : 'التقديم عبر منصة مسار الإلكترونية'}
+                                1. ${firstStepText}
                             </p>
                         </div>
                     </div>
@@ -713,11 +1237,11 @@
                     <div class="px-6 py-4 bg-madayn-surface/90 border-t border-slate-100 flex items-center gap-2.5">
                         <button type="button" onclick="openDetailModal('${srv.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-madayn-purple/5 text-madayn-purple border border-madayn-purple/25 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-circle-info text-madayn-peach"></i>
-                            <span>طريقة التقديم</span>
+                            <span>${t('cardHowToApplyBtn')}</span>
                         </button>
-                        <a href="${srv.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-madayn-burgundy hover:bg-madayn-burgundyDark text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center justify-center gap-1.5">
-                            <span>انتقل للخدمة</span>
-                            <i class="fa-solid fa-arrow-up-left-from-square text-xs text-madayn-peach"></i>
+                        <a href="${loc.displayUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-madayn-burgundy hover:bg-madayn-burgundyDark text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center justify-center gap-1.5">
+                            <span>${t('cardGoToServiceBtn')}</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-madayn-peach"></i>
                         </a>
                     </div>
                 `;
@@ -729,9 +1253,9 @@
             currentCategory = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 if (btn.dataset.cat === category) {
-                    btn.className = 'filter-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-purple text-white shadow-sm cursor-pointer text-right';
+                    btn.className = 'filter-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-purple text-white shadow-sm cursor-pointer text-start';
                 } else {
-                    btn.className = 'filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer text-right';
+                    btn.className = 'filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer text-start';
                 }
             });
             renderServices();
@@ -740,14 +1264,38 @@
         function filterServices() {
             const input = document.getElementById('searchInput');
             const clearBtn = document.getElementById('clearSearchBtn');
-            clearBtn.classList.toggle('hidden', input.value.trim().length === 0);
+            const currentVal = input.value.trim().toLowerCase();
+            clearBtn.classList.toggle('hidden', currentVal.length === 0);
+
+            document.querySelectorAll('.quick-key-btn').forEach(btn => {
+                const arKey = (btn.dataset.keyAr || '').toLowerCase();
+                const enKey = (btn.dataset.keyEn || '').toLowerCase();
+                const isActive = currentVal.length > 0 && (currentVal === arKey || currentVal === enKey);
+                if (isActive) {
+                    btn.className = 'quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-burgundy text-white border border-madayn-burgundy text-[11px] font-bold transition cursor-pointer shadow-xs';
+                } else {
+                    btn.className = 'quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer';
+                }
+            });
+
             renderServices();
         }
 
         function clearSearch() {
             document.getElementById('searchInput').value = '';
             document.getElementById('clearSearchBtn').classList.add('hidden');
-            renderServices();
+            filterServices();
+        }
+
+        function applyQuickKey(arKeyword, enKeyword) {
+            const input = document.getElementById('searchInput');
+            const selectedKeyword = currentLang === 'en' ? enKeyword : arKeyword;
+            if (input.value.trim().toLowerCase() === selectedKeyword.toLowerCase()) {
+                clearSearch();
+                return;
+            }
+            input.value = selectedKeyword;
+            filterServices();
         }
 
         function resetFilters() {
@@ -759,19 +1307,21 @@
             const srv = services.find(s => s.id === id);
             if (!srv) return;
 
-            currentOpenedServiceUrl = srv.url;
+            const loc = getLocalizedService(srv);
+            currentOpenedServiceId = srv.id;
+            currentOpenedServiceUrl = loc.displayUrl;
 
-            document.getElementById('modalCategory').textContent = srv.category;
-            document.getElementById('modalTitle').textContent = srv.title;
-            document.getElementById('modalDescription').textContent = srv.description;
-            document.getElementById('modalDuration').textContent = srv.duration || 'حسب طبيعة الطلب';
-            document.getElementById('modalFees').textContent = srv.fees || 'وفق لائحة الرسوم';
-            document.getElementById('modalPlatform').textContent = srv.platform || 'منصة مسار (eMassar)';
-            document.getElementById('modalDirectLink').href = srv.url;
+            document.getElementById('modalCategory').textContent = loc.displayCategory;
+            document.getElementById('modalTitle').textContent = loc.displayTitle;
+            document.getElementById('modalDescription').textContent = loc.displayDescription;
+            document.getElementById('modalDuration').textContent = loc.displayDuration;
+            document.getElementById('modalFees').textContent = loc.displayFees;
+            document.getElementById('modalPlatform').textContent = loc.displayPlatform;
+            document.getElementById('modalDirectLink').href = loc.displayUrl;
 
             const stepsList = document.getElementById('modalSteps');
             stepsList.innerHTML = '';
-            (srv.steps || []).forEach((step, idx) => {
+            (loc.displaySteps || []).forEach((step, idx) => {
                 const li = document.createElement('li');
                 li.className = 'flex items-start gap-3';
                 li.innerHTML = `
@@ -783,8 +1333,8 @@
 
             const docsList = document.getElementById('modalDocs');
             docsList.innerHTML = '';
-            if (srv.docs && srv.docs.length > 0) {
-                srv.docs.forEach(doc => {
+            if (loc.displayDocs && loc.displayDocs.length > 0) {
+                loc.displayDocs.forEach(doc => {
                     const li = document.createElement('li');
                     li.className = 'flex items-start gap-2.5';
                     li.innerHTML = `
@@ -794,7 +1344,7 @@
                     docsList.appendChild(li);
                 });
             } else {
-                docsList.innerHTML = '<li class="text-slate-500">لا توجد مستندات إضافية محددة مسبقاً.</li>';
+                docsList.innerHTML = `<li class="text-slate-500">${t('noExtraDocs')}</li>`;
             }
 
             document.getElementById('serviceDetailModal').classList.remove('hidden');
@@ -826,12 +1376,18 @@
         function copyServiceLink() {
             if (!currentOpenedServiceUrl) return;
             copyTextToClipboard(currentOpenedServiceUrl);
-            showToast('تم نسخ رابط الخدمة المباشر بنجاح');
+            showToast(t('toastLinkCopied'));
         }
 
-        function copyContactValue(val, label) {
+        function copyContactValue(val, type) {
             copyTextToClipboard(val);
-            showToast(`تم نسخ ${label} بنجاح`);
+            if (type === 'phone') {
+                showToast(t('toastPhoneCopied'));
+            } else if (type === 'email') {
+                showToast(t('toastEmailCopied'));
+            } else {
+                showToast(t('toastLinkCopied'));
+            }
         }
 
         function showToast(msg) {
@@ -843,11 +1399,6 @@
                 toast.classList.add('hidden');
             }, 3000);
         }
-
-        window.onclick = function(event) {
-            const detailModal = document.getElementById('serviceDetailModal');
-            if (event.target === detailModal) closeDetailModal();
-        };
     </script>
 </body>
 </html>
