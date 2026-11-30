@@ -1554,15 +1554,18 @@ loadStats();
 
 let selectedRating = null;
 const submitRatingBtn = document.getElementById("submit-rating-btn");
+const serviceName = "بوابة خدمات مدينة عبري الصناعية";
+const todayKey = new Date().toISOString().slice(0, 10);
+const ratingStorageKey = `user_rated_${serviceName}_${todayKey}`;
 
-if (localStorage.getItem("user_rated_service") && submitRatingBtn) {
+if (localStorage.getItem(ratingStorageKey) && submitRatingBtn) {
 submitRatingBtn.disabled = true;
 }
 
 document.querySelectorAll("#star-buttons button").forEach((btn) => {
 btn.addEventListener("click", () => {
-if (localStorage.getItem("user_rated_service")) {
-document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك";
+if (localStorage.getItem(ratingStorageKey)) {
+document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً اليوم، شكراً لك";
 return;
 }
 
@@ -1575,10 +1578,9 @@ if (submitRatingBtn) {
 submitRatingBtn.disabled = false;
 }
 });
-});
 
 submitRatingBtn?.addEventListener("click", async () => {
-if (localStorage.getItem("user_rated_service")) {
+if (localStorage.getItem(ratingStorageKey)) {
 document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك";
 submitRatingBtn.disabled = true;
 return;
@@ -1598,7 +1600,7 @@ reviewer_name: reviewerNameValue
 });
 
 if (!error) {
-localStorage.setItem("user_rated_service", "1");
+localStorage.setItem(ratingStorageKey, "1");
 document.getElementById("rating-feedback").textContent = "شكراً لمشاركتك! تم حفظ تقييمك.";
 loadStats();
 
