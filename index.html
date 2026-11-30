@@ -378,7 +378,36 @@
             </div>
         </div>
     </section>
+ <!-- بداية قسم الإحصاءات وتقييم الخدمة -->
+<section class="investor-stats-box" dir="rtl">
+<div class="metrics-grid">
+<div class="metric-card">
+<span class="metric-label">إجمالي زيارات المنصة</span>
+<strong class="metric-value" id="total-visits">0</strong>
+</div>
+<div class="metric-card">
+<span class="metric-label">مرات الاستفادة من الخدمات</span>
+<strong class="metric-value" id="service-usage">0</strong>
+</div>
+<div class="metric-card">
+<span class="metric-label">متوسط تقييم المستثمرين</span>
+<strong class="metric-value" id="avg-rating">0.0 / 5</strong>
+<small id="rating-count">(0 تقييم)</small>
+</div>
+</div>
 
+<div class="rating-prompt">
+<p>قيّم تجربتك ووضوح معلومات الخدمات الإلكترونية للمدينة الصناعية:</p>
+<div class="stars" id="star-buttons">
+<button type="button" data-rate="1">★ 1</button>
+<button type="button" data-rate="2">★ 2</button>
+<button type="button" data-rate="3">★ 3</button>
+<button type="button" data-rate="4">★ 4</button>
+<button type="button" data-rate="5">★ 5</button>
+</div>
+<span id="rating-feedback" class="feedback-msg"></span>
+</div>
+</section>
     <!-- تذييل الصفحة (Footer) -->
     <footer class="bg-madayn-purple text-slate-300 py-8 border-t border-madayn-peach/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
@@ -1424,36 +1453,7 @@
             }, 3000);
         }
     </script>
-    <!-- بداية قسم الإحصاءات وتقييم الخدمة -->
-<section class="investor-stats-box" dir="rtl">
-<div class="metrics-grid">
-<div class="metric-card">
-<span class="metric-label">إجمالي زيارات المنصة</span>
-<strong class="metric-value" id="total-visits">0</strong>
-</div>
-<div class="metric-card">
-<span class="metric-label">مرات الاستفادة من الخدمات</span>
-<strong class="metric-value" id="service-usage">0</strong>
-</div>
-<div class="metric-card">
-<span class="metric-label">متوسط تقييم المستثمرين</span>
-<strong class="metric-value" id="avg-rating">0.0 / 5</strong>
-<small id="rating-count">(0 تقييم)</small>
-</div>
-</div>
-
-<div class="rating-prompt">
-<p>قيّم تجربتك ووضوح معلومات الخدمات الإلكترونية للمدينة الصناعية:</p>
-<div class="stars" id="star-buttons">
-<button type="button" data-rate="1">★ 1</button>
-<button type="button" data-rate="2">★ 2</button>
-<button type="button" data-rate="3">★ 3</button>
-<button type="button" data-rate="4">★ 4</button>
-<button type="button" data-rate="5">★ 5</button>
-</div>
-<span id="rating-feedback" class="feedback-msg"></span>
-</div>
-</section>
+   
 
 <style>
 .investor-stats-box {
