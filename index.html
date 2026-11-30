@@ -406,6 +406,7 @@
 <button type="button" data-rate="4">★ 4</button>
 <button type="button" data-rate="5">★ 5</button>
 </div>
+<button type="button" id="submit-rating-btn" disabled style="display: block; margin-top: 10px; padding: 8px 18px; cursor: pointer;">إرسال</button>
 <span id="rating-feedback" class="feedback-msg"></span>
 </div>
 </section>
@@ -1551,29 +1552,64 @@ sessionStorage.setItem("visit_recorded", "1");
 loadStats();
 }
 
-document.querySelectorAll("#star-buttons button").forEach(btn => {
-btn.addEventListener("click", async () => {
+let selectedRating = null;
+const submitRatingBtn = document.getElementById("submit-rating-btn");
+
+if (localStorage.getItem("user_rated_service") && submitRatingBtn) {
+submitRatingBtn.disabled = true;
+}
+
+document.querySelectorAll("#star-buttons button").forEach((btn) => {
+btn.addEventListener("click", () => {
 if (localStorage.getItem("user_rated_service")) {
-document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك.";
+document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك";
 return;
 }
 
-const ratingValue = Number(btn.getAttribute("data-rate"));
-document.querySelectorAll("#star-buttons button").forEach(b => b.classList.remove("active"));
+selectedRating = Number(btn.getAttribute("data-rate"));
+
+document.querySelectorAll("#star-buttons button").forEach((b) => b.classList.remove("active"));
 btn.classList.add("active");
+
+if (submitRatingBtn) {
+submitRatingBtn.disabled = false;
+}
+});
+});
+
+submitRatingBtn?.addEventListener("click", async () => {
+if (localStorage.getItem("user_rated_service")) {
+document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك";
+submitRatingBtn.disabled = true;
+return;
+}
+
+if (!selectedRating) return;
+
+submitRatingBtn.disabled = true;
+
+const reviewerNameInput = document.getElementById("reviewer-name");
+const reviewerNameValue = reviewerNameInput?.value.trim() || null;
 
 const { error } = await db.from("service_ratings").insert({
 service_name: "بوابة خدمات مدينة عبري الصناعية",
-rating: ratingValue,
-    reviewer_name: (document.getElementById("reviewer-name")?.value || "").trim() || null,
-
+rating: selectedRating,
+reviewer_name: reviewerNameValue
 });
 
 if (!error) {
 localStorage.setItem("user_rated_service", "1");
 document.getElementById("rating-feedback").textContent = "شكراً لمشاركتك! تم حفظ تقييمك.";
 loadStats();
-    if (document.getElementById("reviewer-name")) document.getElementById("reviewer-name").value = "";
+
+if (reviewerNameInput) {
+reviewerNameInput.value = "";
+}
+selectedRating = null;
+} else {
+submitRatingBtn.disabled = false;
+}
+});
 }
 });
 });
