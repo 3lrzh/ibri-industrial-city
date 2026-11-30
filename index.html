@@ -1424,5 +1424,166 @@
             }, 3000);
         }
     </script>
+    <!-- بداية قسم الإحصاءات وتقييم الخدمة -->
+<section class="investor-stats-box" dir="rtl">
+<div class="metrics-grid">
+<div class="metric-card">
+<span class="metric-label">إجمالي زيارات المنصة</span>
+<strong class="metric-value" id="total-visits">0</strong>
+</div>
+<div class="metric-card">
+<span class="metric-label">مرات الاستفادة من الخدمات</span>
+<strong class="metric-value" id="service-usage">0</strong>
+</div>
+<div class="metric-card">
+<span class="metric-label">متوسط تقييم المستثمرين</span>
+<strong class="metric-value" id="avg-rating">0.0 / 5</strong>
+<small id="rating-count">(0 تقييم)</small>
+</div>
+</div>
+
+<div class="rating-prompt">
+<p>قيّم تجربتك ووضوح معلومات الخدمات الإلكترونية للمدينة الصناعية:</p>
+<div class="stars" id="star-buttons">
+<button type="button" data-rate="1">★ 1</button>
+<button type="button" data-rate="2">★ 2</button>
+<button type="button" data-rate="3">★ 3</button>
+<button type="button" data-rate="4">★ 4</button>
+<button type="button" data-rate="5">★ 5</button>
+</div>
+<span id="rating-feedback" class="feedback-msg"></span>
+</div>
+</section>
+
+<style>
+.investor-stats-box {
+max-width: 720px;
+margin: 24px auto;
+padding: 20px;
+border: 1px solid #e2e8f0;
+border-radius: 12px;
+background: #f8fafc;
+font-family: system-ui, -apple-system, sans-serif;
+}
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 12px;
+margin-bottom: 16px;
+}
+.metric-card {
+background: #ffffff;
+padding: 16px;
+border-radius: 10px;
+text-align: center;
+border: 1px solid #e2e8f0;
+}
+.metric-label {
+display: block;
+font-size: 14px;
+color: #475569;
+margin-bottom: 6px;
+}
+.metric-value {
+font-size: 26px;
+color: #0f172a;
+}
+.rating-prompt {
+background: #ffffff;
+padding: 16px;
+border-radius: 10px;
+border: 1px solid #e2e8f0;
+text-align: center;
+}
+.stars button {
+margin: 4px;
+padding: 8px 14px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+background: #f1f5f9;
+cursor: pointer;
+font-size: 15px;
+color: #0f172a;
+}
+.stars button:hover, .stars button.active {
+background: #f59e0b;
+color: #fff;
+border-color: #f59e0b;
+}
+.feedback-msg {
+display: block;
+margin-top: 8px;
+font-size: 13px;
+color: #15803d;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://yoawvjhsuelcfohejlzy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Yci9ruEhb29kR_4KUl675w_I4ojZeak";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function loadStats() {
+const { data: metrics } = await db.from("site_metrics").select("*");
+if (metrics) {
+const visits = metrics.find(m => m.id === "total_visits")?.count || 0;
+const usage = metrics.find(m => m.id === "service_usage")?.count || 0;
+document.getElementById("total-visits").textContent = visits.toLocaleString("ar-EG");
+document.getElementById("service-usage").textContent = usage.toLocaleString("ar-EG");
+}
+
+const { data: ratings } = await db.from("service_ratings").select("rating");
+if (ratings && ratings.length > 0) {
+const sum = ratings.reduce((acc, row) => acc + row.rating, 0);
+const avg = (sum / ratings.length).toFixed(1);
+document.getElementById("avg-rating").textContent = `${avg} / 5`;
+document.getElementById("rating-count").textContent = `(${ratings.length} تقييم)`;
+}
+}
+
+async function trackVisit() {
+if (!sessionStorage.getItem("visit_recorded")) {
+await db.rpc("increment_metric", { metric_id: "total_visits" });
+sessionStorage.setItem("visit_recorded", "1");
+}
+loadStats();
+}
+
+document.querySelectorAll("#star-buttons button").forEach(btn => {
+btn.addEventListener("click", async () => {
+if (localStorage.getItem("user_rated_service")) {
+document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك.";
+return;
+}
+
+const ratingValue = Number(btn.getAttribute("data-rate"));
+document.querySelectorAll("#star-buttons button").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+
+const { error } = await db.from("service_ratings").insert({
+service_name: "بوابة خدمات مدينة عبري الصناعية",
+rating: ratingValue
+});
+
+if (!error) {
+localStorage.setItem("user_rated_service", "1");
+document.getElementById("rating-feedback").textContent = "شكراً لمشاركتك! تم حفظ تقييمك.";
+loadStats();
+}
+});
+});
+
+document.addEventListener("click", (e) => {
+const link = e.target.closest("a[href^='http']");
+if (link && !link.href.includes(window.location.hostname)) {
+db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => loadStats());
+}
+});
+
+trackVisit();
+</script>
+<!-- نهاية قسم الإحصاءات وتقييم الخدمة -->
+
 </body>
 </html>
