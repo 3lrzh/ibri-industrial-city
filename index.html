@@ -1644,9 +1644,9 @@ submitRatingBtn.disabled = false;
 }
 });
 document.addEventListener("click", (e) => {
-const link = e.target.closest("a[href^='http']");
+const link = e.target.closest('a[href^="http"]');
 if (link && !link.href.includes(window.location.hostname)) {
-db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => loadStats());
+db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => {});
 }
 });
 
