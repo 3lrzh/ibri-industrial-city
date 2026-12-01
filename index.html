@@ -1609,7 +1609,7 @@ if (submitRatingBtn) {
 submitRatingBtn.disabled = false;
 }
 });
-
+});
 submitRatingBtn?.addEventListener("click", async () => {
 if (localStorage.getItem(ratingStorageKey)) {
 document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك";
