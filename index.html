@@ -129,20 +129,22 @@ position: relative;
 z-index: 3;
 color: #FAFBFB;
 padding: 24px;
+max-width: 900px;
+margin: 0 auto;
 }
 
-.hero-content h1 {
-font-size: 2.2rem;
+.hero-content h2 {
+font-size: clamp(1.6rem, 3.5vw, 2.75rem);
 font-weight: 800;
-margin-bottom: 10px;
-text-shadow: 0 2px 10px rgba(46, 26, 71, 0.6);
+line-height: 1.45;
+text-shadow: 0 3px 12px rgba(46, 26, 71, 0.75);
 }
 
-.hero-content p {
+.hero-content .hero-city-inline {
 color: #E59E6D;
-font-weight: 600;
-font-size: 1.1rem;
-}      
+display: inline-block;
+margin-inline-start: 8px;
+}    
     </style>
 </head>
 <body class="bg-madayn-surface text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-madayn-burgundy selection:text-white">
@@ -194,9 +196,9 @@ font-size: 1.1rem;
 <div class="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-madayn-purple via-madayn-peach to-madayn-burgundy pointer-events-none z-10"></div>
 
 <!-- النص الأصلي مع الحفاظ على دعم اللغة العربية والإنجليزية -->
-<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-center">
-<h2 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-snug sm:leading-tight drop-shadow-md">
-<span data-i18n="heroWelcomePrefix">مرحباً بكم في </span><span data-i18n="heroCityName" class="text-madayn-peach block sm:inline mt-1 sm:mt-0">مدينة عبري الصناعية</span>
+<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-center hero-content">
+<h2 class="font-extrabold tracking-tight drop-shadow-md">
+<span data-i18n="heroWelcomePrefix">مرحباً بكم في</span><span data-i18n="heroCityName" class="hero-city-inline">مدينة عبري الصناعية</span>
 </h2>
 </div>
 </section>
