@@ -1804,22 +1804,28 @@ proceedToServiceUrl();
 
 document.addEventListener("click", (e) => {
 const link = e.target.closest('a[href^="http"]');
-if (link && !link.href.includes(window.location.hostname)) {
-e.preventDefault();
+if (!link || link.href.includes(window.location.hostname)) return;
+
+const linkText = link.textContent.trim();
+const isServiceActionBtn =
+linkText.includes("انتقل للخدمة") ||
+linkText.includes("Go to Service");
 
 db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => {
 loadStats();
 });
 
+if (isServiceActionBtn) {
+e.preventDefault();
+
 const card = link.closest("article, .service-card, [data-service-card], div.bg-white, div");
 const titleEl = card ? card.querySelector("h2, h3, h4") : null;
-const detectedName = (titleEl ? titleEl.textContent : link.textContent).trim();
+const detectedName = (titleEl ? titleEl.textContent : linkText).trim();
 const targetAttr = link.getAttribute("target") || "_blank";
 
 openInstantRating(detectedName, link.href, targetAttr);
 }
 });
-
 trackVisit();
 </script>
 <!-- نهاية قسم الإحصاءات وتقييم الخدمة -->
