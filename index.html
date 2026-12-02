@@ -91,6 +91,58 @@ opacity: 0.45;
 box-shadow: none;
 cursor: not-allowed;
 }
+  .hero-slider {
+position: relative;
+width: 100%;
+min-height: 450px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+overflow: hidden;
+border-radius: 16px;
+}
+
+.hero-slide {
+position: absolute;
+inset: 0;
+background-size: cover;
+background-position: center;
+opacity: 0;
+transition: opacity 1.2s ease-in-out;
+z-index: 1;
+}
+
+.hero-slide.active {
+opacity: 1;
+}
+
+.hero-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(46, 26, 71, 0.72), rgba(128, 74, 90, 0.62));
+z-index: 2;
+}
+
+.hero-content {
+position: relative;
+z-index: 3;
+color: #FAFBFB;
+padding: 24px;
+}
+
+.hero-content h1 {
+font-size: 2.2rem;
+font-weight: 800;
+margin-bottom: 10px;
+text-shadow: 0 2px 10px rgba(46, 26, 71, 0.6);
+}
+
+.hero-content p {
+color: #E59E6D;
+font-weight: 600;
+font-size: 1.1rem;
+}      
     </style>
 </head>
 <body class="bg-madayn-surface text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-madayn-burgundy selection:text-white">
@@ -131,18 +183,23 @@ cursor: not-allowed;
     </header>
 
     <!-- القسم الترحيبي والتعريفي (Hero Section) -->
-    <section id="heroSection" class="relative text-white overflow-hidden min-h-[220px] sm:min-h-[320px] lg:min-h-[400px] flex items-center justify-center bg-gradient-to-br from-madayn-purple via-[#3F2261] to-madayn-burgundy">
-        <!-- لمسات هندسية وزخرفية بألوان مدائن بدون صور -->
-        <div class="absolute -top-24 -right-24 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-madayn-peach/15 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-madayn-burgundy/35 blur-2xl pointer-events-none"></div>
-        <div class="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-madayn-purple via-madayn-peach to-madayn-burgundy pointer-events-none"></div>
+   <section id="heroSection" class="relative text-white overflow-hidden min-h-[220px] sm:min-h-[320px] lg:min-h-[400px] flex items-center justify-center text-center">
+<!-- صور السلايدر في الخلفية -->
+<div class="hero-slide active" style="background-image: url('./images/slide1.JPG');"></div>
+<div class="hero-slide" style="background-image: url('./images/slide2.JPG');"></div>
+<div class="hero-slide" style="background-image: url('./images/slide3.JPG');"></div>
 
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-center">
-            <h2 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-snug sm:leading-tight">
-                <span data-i18n="heroWelcomePrefix">مرحباً بكم في</span> <span data-i18n="heroCityName" class="text-madayn-peach block sm:inline mt-1 sm:mt-0">مدينة عبري الصناعية</span>
-            </h2>
-        </div>
-    </section>
+<!-- طبقة تظليل بألوان مدائن لضمان وضوح النص -->
+<div class="hero-overlay"></div>
+<div class="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-madayn-purple via-madayn-peach to-madayn-burgundy pointer-events-none z-10"></div>
+
+<!-- النص الأصلي مع الحفاظ على دعم اللغة العربية والإنجليزية -->
+<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-center">
+<h2 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-snug sm:leading-tight drop-shadow-md">
+<span data-i18n="heroWelcomePrefix">مرحباً بكم في </span><span data-i18n="heroCityName" class="text-madayn-peach block sm:inline mt-1 sm:mt-0">مدينة عبري الصناعية</span>
+</h2>
+</div>
+</section>
 
     <!-- القسم الرئيسي: التصفية وبطاقات الخدمات -->
     <main id="services-section" class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -1653,6 +1710,15 @@ db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => {});
 trackVisit();
 </script>
 <!-- نهاية قسم الإحصاءات وتقييم الخدمة -->
+<script>
+const heroSlides = document.querySelectorAll('.hero-slide');
+let activeSlide = 0;
 
+setInterval(() => {
+heroSlides[activeSlide].classList.remove('active');
+activeSlide = (activeSlide + 1) % heroSlides.length;
+heroSlides[activeSlide].classList.add('active');
+}, 4000);
+</script>
 </body>
 </html>
