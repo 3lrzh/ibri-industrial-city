@@ -91,19 +91,31 @@ opacity: 0.45;
 box-shadow: none;
 cursor: not-allowed;
 }
+/* السلايدر الرئيسي - متجاوب مع الهاتف والآيباد والكمبيوتر */
 .hero-slider {
 position: relative;
 width: 100%;
-min-height: 520px;
+min-height: 260px;
+height: 46vw;
+max-height: 600px;
 display: flex;
-align-items: center;
+align-items: flex-end;
 overflow: hidden;
 background-color: #2E1A47;
 }
 
+/* مقاس الآيباد والتابلت */
+@media (min-width: 640px) {
+.hero-slider {
+min-height: 380px;
+align-items: center;
+}
+}
+
+/* مقاس الكمبيوتر */
 @media (min-width: 1024px) {
 .hero-slider {
-min-height: 600px;
+min-height: 540px;
 }
 }
 
@@ -111,9 +123,10 @@ min-height: 600px;
 position: absolute;
 inset: 0;
 background-size: cover;
-background-position: center;
+background-position: center center;
+background-repeat: no-repeat;
 opacity: 0;
-transform: scale(1.03);
+transform: scale(1.02);
 transition: opacity 1.3s ease-in-out, transform 6s ease-out;
 z-index: 1;
 }
@@ -123,15 +136,15 @@ opacity: 1;
 transform: scale(1);
 }
 
-/* تدرج لوني مطابق لأسلوب مدائن الرسمي: شفاف بالأعلى ويتدرج لبنفسجي مدائن الداكن بالأسفل */
+/* تدرج لوني متناسق مع مدائن ويضمن وضوح النص على الجوال والكمبيوتر */
 .hero-overlay {
 position: absolute;
 inset: 0;
 background: linear-gradient(
 to bottom,
-rgba(46, 26, 71, 0.15) 0%,
+rgba(46, 26, 71, 0.12) 0%,
 rgba(128, 74, 90, 0.35) 45%,
-rgba(46, 26, 71, 0.88) 82%,
+rgba(46, 26, 71, 0.90) 84%,
 #2E1A47 100%
 );
 z-index: 2;
@@ -143,46 +156,67 @@ z-index: 3;
 width: 100%;
 max-width: 1280px;
 margin: 0 auto;
-padding: 40px 24px;
+padding: 20px 18px 44px;
 text-align: start;
 }
 
+@media (min-width: 640px) {
+.hero-content {
+padding: 40px 32px;
+}
+}
+
 .hero-content h2 {
-font-size: clamp(1.85rem, 3.8vw, 3.25rem);
+font-size: clamp(1.3rem, 4.2vw, 3.1rem);
 font-weight: 800;
 line-height: 1.35;
 color: #FAFBFB;
-text-shadow: 0 4px 18px rgba(20, 10, 35, 0.65);
+text-shadow: 0 3px 14px rgba(20, 10, 35, 0.75);
 }
 
 .hero-content .hero-city-line {
 display: block;
 color: #E59E6D;
-margin-top: 6px;
+margin-top: 4px;
 }
 
-/* نقاط التنقل السفلية مثل موقع مدائن */
+/* نقاط التنقل متجاوبة لكل الشاشات */
 .hero-dots {
 position: absolute;
-bottom: 24px;
-inset-inline-end: 32px;
+bottom: 14px;
+inset-inline-end: 18px;
 z-index: 4;
 display: flex;
+gap: 6px;
+}
+
+@media (min-width: 640px) {
+.hero-dots {
+bottom: 24px;
+inset-inline-end: 32px;
 gap: 8px;
+}
 }
 
 .hero-dot {
-width: 10px;
-height: 10px;
+width: 8px;
+height: 8px;
 border-radius: 9999px;
-background: rgba(255, 255, 255, 0.38);
+background: rgba(255, 255, 255, 0.4);
 border: none;
 cursor: pointer;
 transition: all 0.3s ease;
 }
 
+@media (min-width: 640px) {
+.hero-dot {
+width: 10px;
+height: 10px;
+}
+}
+
 .hero-dot.active {
-width: 26px;
+width: 22px;
 background: #FAFBFB;
 }
     </style>
