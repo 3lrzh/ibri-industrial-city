@@ -588,33 +588,36 @@ background: #FAFBFB;
 </div>
 </section>
     <!-- تذييل الصفحة (Footer) -->
-    <footer class="bg-madayn-purple text-slate-300 py-8 border-t border-madayn-peach/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
-            <div class="flex items-center gap-2.5 text-white font-bold">
-                <span class="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madayn Emblem MMM">
-                        <path d="M98 66 V47 C98 33 88 24 76 24 C67 24 61 29 58 35 L65 40 C67 36 71 33 76 33 C83 33 88 38 88 47 V52 H69 V76 L79 71 V61 H98 Z" fill="#E59E6D" />
-                        <path d="M74 66 V47 C74 33 64 24 52 24 C43 24 37 29 34 35 L41 40 C43 36 47 33 52 33 C59 33 64 38 64 47 V52 H45 V76 L55 71 V61 H74 Z" fill="#B04A5A" />
-                        <path d="M50 66 V47 C50 33 40 24 28 24 C19 24 13 29 10 35 L17 40 C19 36 23 33 28 33 C35 33 40 38 40 47 V52 H21 V84 L31 79 V61 H50 Z" fill="#2E1A47" />
-                        <text x="60" y="106" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="22" fill="#2E1A47">م م م</text>
-                    </svg>
-                </span>
-                <span data-i18n="footerTitle">بوابة خدمات مدينة عبري الصناعية الإكترونية - مدائن</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-4 text-slate-200">
-                <a href="tel:+96825788944" dir="ltr" class="hover:text-madayn-peach transition font-semibold">
-                    <i class="fa-solid fa-phone text-madayn-peach"></i> +96825788944
-                </a>
-                <span class="text-white/20">|</span>
-                <a href="mailto:Ali.Almamari@madayn.om" dir="ltr" class="hover:text-madayn-peach transition font-semibold">
-                    <i class="fa-solid fa-envelope text-madayn-peach"></i> Ali.Almamari@madayn.om
-                </a>
-            </div>
-            <p class="text-center text-slate-300">
-                <span data-i18n="copyrightText">جميع الحقوق محفوظة</span> &copy; <span id="currentYear"></span> | <span data-i18n="madaynBrand">مدائن</span>
-            </p>
-        </div>
-    </footer>
+    <footer class="bg-madayn-surface text-white mt-12 py-10 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+<!-- الشعار الجديد -->
+<a href="https://madayn.om" target="_blank" rel="noopener noreferrer" class="shrink-0">
+<img src="whitelogo-madayn.png" alt="مدائن | Madayn" class="h-12 w-auto object-contain">
+</a>
+<!-- حقوق النشر والمسمى المحدث -->
+<div class="text-center sm:text-right flex-1">
+<p class="text-sm font-bold">
+&copy; <span id="currentYear"></span> جميع الحقوق محفوظة - المؤسسة العامة للمناطق الصناعية (مدائن)
+</p>
+<p class="text-xs text-white/70 mt-1">
+البوابة الرقمية - مدينة عبري الصناعية
+</p>
+</div>
+
+<!-- العداد الاختياري -->
+<div class="shrink-0 text-center sm:text-left">
+<!-- يمكنك وضع كود العداد هنا إذا كان موجوداً في نسختك الأصلية -->
+<!-- مثال بسيط: -->
+<!-- <span class="text-3xl font-black text-madayn-burgundy">158944</span> -->
+<!-- <span class="block text-xs">زائر للموقع</span> -->
+</div>
+</div>
+
+<!-- جافا سكريبت لتحديث السنة تلقائياً -->
+<script>
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+</footer>
 
     <!-- النافذة المنبثقة: تفاصيل الخدمة وطريقة التقديم -->
     <div id="serviceDetailModal" class="fixed inset-0 z-50 hidden bg-madayn-purple/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
