@@ -606,6 +606,11 @@ background: #FAFBFB;
 </div>
 
 <p id="instantRatingStatus" class="text-sm font-bold text-madayn-purple min-h-[1.5rem] mt-2"></p>
+
+<button type="button" onclick="proceedToServiceUrl()" class="mt-3 text-xs font-semibold text-slate-500 hover:text-madayn-burgundy underline cursor-pointer">
+تخطي والانتقال للخدمة &larr;
+</button>
+
 </div>
 </div>
     <!-- النافذة المنبثقة: تفاصيل الخدمة وطريقة التقديم -->
@@ -1719,9 +1724,29 @@ loadStats();
 }
 
 let activeServiceTitle = "البوابة الرقمية - مدينة عبري الصناعية";
+let pendingServiceUrl = "";
+let pendingServiceTarget = "_blank";
 
-function openInstantRating(serviceTitle) {
+function proceedToServiceUrl() {
+const urlToOpen = pendingServiceUrl;
+const targetToUse = pendingServiceTarget || "_blank";
+pendingServiceUrl = "";
+closeInstantRating();
+
+if (urlToOpen) {
+if (targetToUse === "_blank") {
+window.open(urlToOpen, "_blank", "noopener,noreferrer");
+} else {
+window.location.href = urlToOpen;
+}
+}
+}
+
+function openInstantRating(serviceTitle, serviceUrl = "", target = "_blank") {
 activeServiceTitle = (serviceTitle && serviceTitle.trim()) ? serviceTitle.trim() : "البوابة الرقمية - مدينة عبري الصناعية";
+pendingServiceUrl = serviceUrl;
+pendingServiceTarget = target || "_blank";
+
 const nameEl = document.getElementById("instantServiceName");
 const statusEl = document.getElementById("instantRatingStatus");
 if (nameEl) nameEl.textContent = activeServiceTitle;
@@ -1761,7 +1786,7 @@ star.classList.add("text-slate-300");
 });
 
 const statusEl = document.getElementById("instantRatingStatus");
-if (statusEl) statusEl.textContent = `شكراً لتقييمك (${ratingValue} من 5)`;
+if (statusEl) statusEl.textContent = `شكراً لتقييمك (${ratingValue} من 5) — جاري نقلك للخدمة...`;
 
 const { error } = await db.from("service_ratings").insert({
 service_name: activeServiceTitle,
@@ -1773,21 +1798,25 @@ loadStats();
 }
 
 setTimeout(() => {
-closeInstantRating();
-}, 1000);
+proceedToServiceUrl();
+}, 800);
 }
 
 document.addEventListener("click", (e) => {
 const link = e.target.closest('a[href^="http"]');
 if (link && !link.href.includes(window.location.hostname)) {
+e.preventDefault();
+
 db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => {
 loadStats();
 });
 
-const card = link.closest("article, .service-card, [data-service-card], div");
+const card = link.closest("article, .service-card, [data-service-card], div.bg-white, div");
 const titleEl = card ? card.querySelector("h2, h3, h4") : null;
 const detectedName = (titleEl ? titleEl.textContent : link.textContent).trim();
-openInstantRating(detectedName);
+const targetAttr = link.getAttribute("target") || "_blank";
+
+openInstantRating(detectedName, link.href, targetAttr);
 }
 });
 
