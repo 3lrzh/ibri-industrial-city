@@ -318,31 +318,22 @@ background: #FAFBFB;
                         </button>
                     </div>
                     <!-- مفاتيح الخدمات السريعة -->
-                    <div id="serviceQuickKeys" class="flex flex-wrap items-center gap-1.5 mt-2.5">
-                        <span data-i18n="quickKeysLabel" class="text-[11px] font-bold text-slate-500">مفاتيح الخدمات:</span>
-                        <button type="button" data-key-ar="إباحة البناء" data-key-en="Building Permit" onclick="applyQuickKey('إباحة البناء', 'Building Permit')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
-                            <span data-i18n="keyBuildingPermit">إباحة البناء</span>
-                        </button>
-                        <button type="button" data-key-ar="تصريح العمل" data-key-en="Work Permit" onclick="applyQuickKey('تصريح العمل', 'Work Permit')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
-                            <span data-i18n="keyWorkPermit">تصريح العمل</span>
-                        </button>
-                        <button type="button" data-key-ar="تسجيل المؤسسات الخاصة" data-key-en="Private Enterprise" onclick="applyQuickKey('تسجيل المؤسسات الخاصة', 'Private Enterprise')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
-                            <span data-i18n="keyPrivateEnterprise">تسجيل المؤسسات</span>
-                        </button>
-                        <button type="button" data-key-ar="استثمار جديد" data-key-en="New Investment" onclick="applyQuickKey('استثمار جديد', 'New Investment')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
-                            <span data-i18n="keyNewInvestment">استثمار جديد</span>
-                        </button>
-                        <button type="button" data-key-ar="توصيل المياه" data-key-en="Water Connection" onclick="applyQuickKey('توصيل المياه', 'Water Connection')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
-                            <span data-i18n="keyWaterConnection">توصيل المياه</span>
-                        </button>
-                        <button type="button" data-key-ar="إتمام بناء" data-key-en="Completion Certificate" onclick="applyQuickKey('إتمام بناء', 'Completion Certificate')" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-surface hover:bg-madayn-burgundy/10 text-madayn-purple hover:text-madayn-burgundy border border-madayn-purple/15 text-[11px] font-bold transition cursor-pointer">
-                            <span data-i18n="keyCompletionCert">إتمام بناء</span>
-                        </button>
-                        <a href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="quick-key-btn px-2.5 py-1 rounded-lg bg-madayn-burgundy/10 hover:bg-madayn-burgundy text-madayn-burgundy hover:text-white border border-madayn-burgundy/25 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1">
-                            <span data-i18n="keyOtherServices">الخدمات الاخرى</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
-                    </div>
+<div id="serviceQuickKeys" class="flex flex-wrap items-center gap-1.5 mt-2.5">
+<span data-i18n="quickKeysLabel" class="text-[11px] font-bold text-slate-500">مفاتيح الخدمات:</span>
+<button type="button" data-key-ar="إباحة البناء" data-key-en="Building Permit" onclick="applyQuickKey(this)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:border-madayn-burgundy hover:text-madayn-burgundy transition cursor-pointer">
+<span data-i18n="keyBuildingPermit">إباحة البناء</span>
+</button>
+<button type="button" data-key-ar="استثمار جديد" data-key-en="New Investment" onclick="applyQuickKey(this)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:border-madayn-burgundy hover:text-madayn-burgundy transition cursor-pointer">
+<span data-i18n="keyNewInvestment">استثمار جديد</span>
+</button>
+<button type="button" data-key-ar="توصيل المياه" data-key-en="Water Connection" onclick="applyQuickKey(this)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:border-madayn-burgundy hover:text-madayn-burgundy transition cursor-pointer">
+<span data-i18n="keyWaterConnection">توصيل المياه</span>
+</button>
+<a href="https://eservices.emassar.om/e-services" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-madayn-burgundy/10 text-madayn-burgundy border border-madayn-burgundy/25 hover:bg-madayn-burgundy hover:text-white transition">
+<span data-i18n="keyOtherServices">الخدمات الأخرى</span>
+<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+</a>
+</div>
                 </div>
             </div>
 
@@ -358,7 +349,7 @@ background: #FAFBFB;
                     التصاريح والتشغيل
                 </button>
                 <button type="button" onclick="setCategory('المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ')" data-cat="المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ" data-i18n="catRegistration" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
-                    المؤسسات الخاصة المقاولات والأعمال الاستشارية ...الخ
+                    المؤسسات الخاصة و المقاولات 
                 </button>
                 <button type="button" onclick="setCategory('اجراءات العقود')" data-cat="اجراءات العقود" data-i18n="catInvestment" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-surface text-madayn-purple hover:bg-madayn-purple/5 border border-slate-200 cursor-pointer">
                     اجراءات العقود
