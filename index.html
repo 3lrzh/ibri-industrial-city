@@ -91,16 +91,20 @@ opacity: 0.45;
 box-shadow: none;
 cursor: not-allowed;
 }
-  .hero-slider {
+.hero-slider {
 position: relative;
 width: 100%;
-min-height: 450px;
+min-height: 520px;
 display: flex;
 align-items: center;
-justify-content: center;
-text-align: center;
 overflow: hidden;
-border-radius: 16px;
+background-color: #2E1A47;
+}
+
+@media (min-width: 1024px) {
+.hero-slider {
+min-height: 600px;
+}
 }
 
 .hero-slide {
@@ -109,42 +113,78 @@ inset: 0;
 background-size: cover;
 background-position: center;
 opacity: 0;
-transition: opacity 1.2s ease-in-out;
+transform: scale(1.03);
+transition: opacity 1.3s ease-in-out, transform 6s ease-out;
 z-index: 1;
 }
 
 .hero-slide.active {
 opacity: 1;
+transform: scale(1);
 }
 
+/* تدرج لوني مطابق لأسلوب مدائن الرسمي: شفاف بالأعلى ويتدرج لبنفسجي مدائن الداكن بالأسفل */
 .hero-overlay {
 position: absolute;
 inset: 0;
-background: linear-gradient(135deg, rgba(46, 26, 71, 0.72), rgba(128, 74, 90, 0.62));
+background: linear-gradient(
+to bottom,
+rgba(46, 26, 71, 0.15) 0%,
+rgba(128, 74, 90, 0.35) 45%,
+rgba(46, 26, 71, 0.88) 82%,
+#2E1A47 100%
+);
 z-index: 2;
 }
 
 .hero-content {
 position: relative;
 z-index: 3;
-color: #FAFBFB;
-padding: 24px;
-max-width: 900px;
+width: 100%;
+max-width: 1280px;
 margin: 0 auto;
+padding: 40px 24px;
+text-align: start;
 }
 
 .hero-content h2 {
-font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+font-size: clamp(1.85rem, 3.8vw, 3.25rem);
 font-weight: 800;
-line-height: 1.45;
-text-shadow: 0 3px 12px rgba(46, 26, 71, 0.75);
+line-height: 1.35;
+color: #FAFBFB;
+text-shadow: 0 4px 18px rgba(20, 10, 35, 0.65);
 }
 
-.hero-content .hero-city-inline {
+.hero-content .hero-city-line {
+display: block;
 color: #E59E6D;
-display: inline-block;
-margin-inline-start: 8px;
-}    
+margin-top: 6px;
+}
+
+/* نقاط التنقل السفلية مثل موقع مدائن */
+.hero-dots {
+position: absolute;
+bottom: 24px;
+inset-inline-end: 32px;
+z-index: 4;
+display: flex;
+gap: 8px;
+}
+
+.hero-dot {
+width: 10px;
+height: 10px;
+border-radius: 9999px;
+background: rgba(255, 255, 255, 0.38);
+border: none;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.hero-dot.active {
+width: 26px;
+background: #FAFBFB;
+}
     </style>
 </head>
 <body class="bg-madayn-surface text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-madayn-burgundy selection:text-white">
@@ -185,21 +225,28 @@ margin-inline-start: 8px;
     </header>
 
     <!-- القسم الترحيبي والتعريفي (Hero Section) -->
-   <section id="heroSection" class="relative text-white overflow-hidden min-h-[220px] sm:min-h-[320px] lg:min-h-[400px] flex items-center justify-center text-center">
-<!-- صور السلايدر في الخلفية -->
+  <section id="heroSection" class="hero-slider text-white">
+<!-- صور السلايدر في الخلفية مع حركة زووم ناعمة -->
 <div class="hero-slide active" style="background-image: url('./images/slide1.JPG');"></div>
 <div class="hero-slide" style="background-image: url('./images/slide2.JPG');"></div>
 <div class="hero-slide" style="background-image: url('./images/slide3.JPG');"></div>
 
-<!-- طبقة تظليل بألوان مدائن لضمان وضوح النص -->
+<!-- التدرج اللوني الرسمي لمدائن -->
 <div class="hero-overlay"></div>
-<div class="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-madayn-purple via-madayn-peach to-madayn-burgundy pointer-events-none z-10"></div>
 
-<!-- النص الأصلي مع الحفاظ على دعم اللغة العربية والإنجليزية -->
-<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-center hero-content">
-<h2 class="font-extrabold tracking-tight drop-shadow-md">
-<span data-i18n="heroWelcomePrefix">مرحباً بكم في</span><span data-i18n="heroCityName" class="hero-city-inline">مدينة عبري الصناعية</span>
+<!-- النص الجانبي على سطرين بأسلوب مدائن -->
+<div class="hero-content">
+<h2>
+<span data-i18n="heroWelcomePrefix">مرحباً بكم في</span>
+<span data-i18n="heroCityName" class="hero-city-line">مدينة عبري الصناعية</span>
 </h2>
+</div>
+
+<!-- نقاط التنقل السفلية -->
+<div class="hero-dots" aria-label="التنقل بين الشرائح">
+<button type="button" class="hero-dot active" onclick="goToHeroSlide(0)" aria-label="الشريحة 1"></button>
+<button type="button" class="hero-dot" onclick="goToHeroSlide(1)" aria-label="الشريحة 2"></button>
+<button type="button" class="hero-dot" onclick="goToHeroSlide(2)" aria-label="الشريحة 3"></button>
 </div>
 </section>
 
@@ -1714,13 +1761,21 @@ trackVisit();
 <!-- نهاية قسم الإحصاءات وتقييم الخدمة -->
 <script>
 const heroSlides = document.querySelectorAll('.hero-slide');
+const heroDots = document.querySelectorAll('.hero-dot');
 let activeSlide = 0;
 
-setInterval(() => {
+function goToHeroSlide(index) {
 heroSlides[activeSlide].classList.remove('active');
-activeSlide = (activeSlide + 1) % heroSlides.length;
+heroDots[activeSlide].classList.remove('active');
+activeSlide = index;
 heroSlides[activeSlide].classList.add('active');
-}, 4000);
+heroDots[activeSlide].classList.add('active');
+}
+
+setInterval(() => {
+const nextSlide = (activeSlide + 1) % heroSlides.length;
+goToHeroSlide(nextSlide);
+}, 4500);
 </script>
 </body>
 </html>
