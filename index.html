@@ -573,19 +573,6 @@ background: #FAFBFB;
 </div>
 </div>
 
-<div class="rating-prompt">
-<p>قيّم تجربتك ووضوح معلومات الخدمات الإلكترونية للمدينة الصناعية:</p>
-    <input type="text" id="reviewer-name" placeholder="الاسم أو الجهة (اختياري)" style="display: block; margin-bottom: 10px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; max-width: 320px;" />
-<div class="stars" id="star-buttons">
-<button type="button" data-rate="1">★ 1</button>
-<button type="button" data-rate="2">★ 2</button>
-<button type="button" data-rate="3">★ 3</button>
-<button type="button" data-rate="4">★ 4</button>
-<button type="button" data-rate="5">★ 5</button>
-</div>
-<button type="button" id="submit-rating-btn" disabled style="display: block; margin-top: 10px;">إرسال</button>
-<span id="rating-feedback" class="feedback-msg"></span>
-</div>
 </section>
     <!-- تذييل الصفحة (Footer) -->
    <footer class="bg-madayn-purple text-slate-200 mt-12 py-5 border-t border-madayn-peach/20">
@@ -598,7 +585,29 @@ background: #FAFBFB;
 </p>
 </div>
 </footer>
+<!-- نافذة التقييم الفوري للخدمات بنقرة واحدة -->
+<div id="instantRatingModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+<div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200 text-center">
+<div class="flex justify-end">
+<button type="button" onclick="closeInstantRating()" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer" aria-label="إغلاق">
+&times;
+</button>
+</div>
 
+<p class="text-xs font-bold text-madayn-burgundy mb-1" id="instantServiceName">الخدمة الإلكترونية</p>
+<h3 class="text-lg font-extrabold text-slate-900 mb-3">قيّم تجربتك للخدمة</h3>
+
+<div class="flex items-center justify-center gap-2 sm:gap-3 my-4" id="instantStarsGroup">
+<button type="button" onclick="submitInstantStar(1)" class="instant-star text-3xl sm:text-4xl text-slate-300 hover:text-amber-400 transition transform hover:scale-110 cursor-pointer" title="1 - غير راضٍ">★</button>
+<button type="button" onclick="submitInstantStar(2)" class="instant-star text-3xl sm:text-4xl text-slate-300 hover:text-amber-400 transition transform hover:scale-110 cursor-pointer" title="2 - مقبول">★</button>
+<button type="button" onclick="submitInstantStar(3)" class="instant-star text-3xl sm:text-4xl text-slate-300 hover:text-amber-400 transition transform hover:scale-110 cursor-pointer" title="3 - جيد">★</button>
+<button type="button" onclick="submitInstantStar(4)" class="instant-star text-3xl sm:text-4xl text-slate-300 hover:text-amber-400 transition transform hover:scale-110 cursor-pointer" title="4 - جيد جداً">★</button>
+<button type="button" onclick="submitInstantStar(5)" class="instant-star text-3xl sm:text-4xl text-slate-300 hover:text-amber-400 transition transform hover:scale-110 cursor-pointer" title="5 - ممتاز">★</button>
+</div>
+
+<p id="instantRatingStatus" class="text-sm font-bold text-madayn-purple min-h-[1.5rem] mt-2"></p>
+</div>
+</div>
     <!-- النافذة المنبثقة: تفاصيل الخدمة وطريقة التقديم -->
     <div id="serviceDetailModal" class="fixed inset-0 z-50 hidden bg-madayn-purple/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-madayn-peach/30 overflow-hidden my-8">
@@ -1709,70 +1718,76 @@ sessionStorage.setItem("visit_recorded", "1");
 loadStats();
 }
 
-let selectedRating = null;
-const submitRatingBtn = document.getElementById("submit-rating-btn");
-const serviceName = "بوابة خدمات مدينة عبري الصناعية";
-const todayKey = new Date().toISOString().slice(0, 10);
-const ratingStorageKey = `user_rated_${serviceName}_${todayKey}`;
+let activeServiceTitle = "البوابة الرقمية - مدينة عبري الصناعية";
 
-if (localStorage.getItem(ratingStorageKey) && submitRatingBtn) {
-submitRatingBtn.disabled = true;
+function openInstantRating(serviceTitle) {
+activeServiceTitle = (serviceTitle && serviceTitle.trim()) ? serviceTitle.trim() : "البوابة الرقمية - مدينة عبري الصناعية";
+const nameEl = document.getElementById("instantServiceName");
+const statusEl = document.getElementById("instantRatingStatus");
+if (nameEl) nameEl.textContent = activeServiceTitle;
+if (statusEl) statusEl.textContent = "";
+
+document.querySelectorAll("#instantStarsGroup .instant-star").forEach((star) => {
+star.classList.remove("text-amber-400");
+star.classList.add("text-slate-300");
+star.disabled = false;
+});
+
+const modal = document.getElementById("instantRatingModal");
+if (modal) {
+modal.classList.remove("hidden");
+modal.classList.add("flex");
+}
 }
 
-document.querySelectorAll("#star-buttons button").forEach((btn) => {
-btn.addEventListener("click", () => {
-if (localStorage.getItem(ratingStorageKey)) {
-document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً اليوم، شكراً لك";
-return;
+function closeInstantRating() {
+const modal = document.getElementById("instantRatingModal");
+if (modal) {
+modal.classList.add("hidden");
+modal.classList.remove("flex");
+}
 }
 
-selectedRating = Number(btn.getAttribute("data-rate"));
-
-document.querySelectorAll("#star-buttons button").forEach((b) => b.classList.remove("active"));
-btn.classList.add("active");
-
-if (submitRatingBtn) {
-submitRatingBtn.disabled = false;
+async function submitInstantStar(ratingValue) {
+document.querySelectorAll("#instantStarsGroup .instant-star").forEach((star, idx) => {
+star.disabled = true;
+if (idx < ratingValue) {
+star.classList.remove("text-slate-300");
+star.classList.add("text-amber-400");
+} else {
+star.classList.remove("text-amber-400");
+star.classList.add("text-slate-300");
 }
 });
-});
-submitRatingBtn?.addEventListener("click", async () => {
-if (localStorage.getItem(ratingStorageKey)) {
-document.getElementById("rating-feedback").textContent = "تم تسجيل تقييمك مسبقاً، شكراً لك";
-submitRatingBtn.disabled = true;
-return;
-}
 
-if (!selectedRating) return;
-
-submitRatingBtn.disabled = true;
-
-const reviewerNameInput = document.getElementById("reviewer-name");
-const reviewerNameValue = reviewerNameInput?.value.trim() || null;
+const statusEl = document.getElementById("instantRatingStatus");
+if (statusEl) statusEl.textContent = `شكراً لتقييمك (${ratingValue} من 5)`;
 
 const { error } = await db.from("service_ratings").insert({
-service_name: "بوابة خدمات مدينة عبري الصناعية",
-rating: selectedRating,
-reviewer_name: reviewerNameValue
+service_name: activeServiceTitle,
+rating: ratingValue
 });
 
 if (!error) {
-localStorage.setItem(ratingStorageKey, "1");
-document.getElementById("rating-feedback").textContent = "شكراً لمشاركتك! تم حفظ تقييمك.";
 loadStats();
+}
 
-if (reviewerNameInput) {
-reviewerNameInput.value = "";
+setTimeout(() => {
+closeInstantRating();
+}, 1000);
 }
-selectedRating = null;
-} else {
-submitRatingBtn.disabled = false;
-}
-});
+
 document.addEventListener("click", (e) => {
 const link = e.target.closest('a[href^="http"]');
 if (link && !link.href.includes(window.location.hostname)) {
-db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => {});
+db.rpc("increment_metric", { metric_id: "service_usage" }).then(() => {
+loadStats();
+});
+
+const card = link.closest("article, .service-card, [data-service-card], div");
+const titleEl = card ? card.querySelector("h2, h3, h4") : null;
+const detectedName = (titleEl ? titleEl.textContent : link.textContent).trim();
+openInstantRating(detectedName);
 }
 });
 
