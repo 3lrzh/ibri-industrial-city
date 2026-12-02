@@ -1206,25 +1206,22 @@ background: #FAFBFB;
         }
 
         function buildLocalizedUrl(baseUrl, explicitArUrl, explicitEnUrl) {
-            const targetRaw = currentLang === 'en'
-                ? (explicitEnUrl || baseUrl)
-                : (explicitArUrl || baseUrl);
+const isEnglish = currentLang === 'en';
+const targetRaw = isEnglish
+? (explicitEnUrl || baseUrl)
+: (explicitArUrl || baseUrl);
 
-            if (!targetRaw) return '#';
-            if (targetRaw.startsWith('#') || targetRaw.startsWith('mailto:') || targetRaw.startsWith('tel:')) {
-                return targetRaw;
-            }
+if (!targetRaw) return '#';
+if (
+targetRaw.startsWith('#') ||
+targetRaw.startsWith('mailto:') ||
+targetRaw.startsWith('tel:')
+) {
+return targetRaw;
+}
 
-            try {
-                const parsedUrl = new URL(targetRaw);
-                parsedUrl.searchParams.set('lang', currentLang);
-                return parsedUrl.toString();
-            } catch (err) {
-                const separator = targetRaw.includes('?') ? '&' : '?';
-                return `${targetRaw}${separator}lang=${currentLang}`;
-            }
-        }
-
+return targetRaw;
+}
         function getLocalizedService(srv) {
             const localizedUrl = buildLocalizedUrl(srv.url, srv.urlAr, srv.urlEn);
 
