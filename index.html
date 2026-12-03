@@ -338,8 +338,7 @@ background: #FAFBFB;
 </div>
 
 <!-- حاوية الخدمات الإلكترونية -->
-<div id="tabPanelServices">
-
+<div id="tabPanelServices" class="hidden" style="display: none;">
             <!-- أزرار الفلاتر -->
             <div class="flex flex-wrap items-center gap-2 mt-4 sm:mt-5 pt-4 border-t border-slate-100" id="categoryFilters">
                 <button type="button" onclick="setCategory('all')" data-cat="all" data-i18n="catAll" class="filter-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-madayn-purple text-white shadow-sm cursor-pointer">
@@ -1987,7 +1986,7 @@ setInterval(() => {
 const nextSlide = (activeSlide + 1) % heroSlides.length;
 goToHeroSlide(nextSlide);
 }, 4500);
-   function switchPortalTab(tab) {
+function switchPortalTab(tab) {
 const servicesPanel = document.getElementById('tabPanelServices');
 const calcPanel = document.getElementById('tabPanelCalculator');
 const btnServices = document.getElementById('tabBtnServices');
@@ -1997,6 +1996,7 @@ if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
 
 if (tab === 'calculator') {
 servicesPanel.style.display = 'none';
+servicesPanel.classList.add('hidden');
 calcPanel.style.display = 'block';
 calcPanel.classList.remove('hidden');
 
@@ -2006,6 +2006,7 @@ btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn
 calculateIbriCosts();
 } else {
 calcPanel.style.display = 'none';
+calcPanel.classList.add('hidden');
 servicesPanel.style.display = 'block';
 servicesPanel.classList.remove('hidden');
 
