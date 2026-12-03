@@ -2103,6 +2103,11 @@ document.addEventListener('DOMContentLoaded', calculateIbriCosts);
 window.addEventListener('DOMContentLoaded', () => {
 const servicesPanel = document.getElementById('tabPanelServices');
 const calcPanel = document.getElementById('tabPanelCalculator');
+const btnServices = document.getElementById('tabBtnServices');
+const btnCalc = document.getElementById('tabBtnCalculator');
+
+const inactiveClass = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
+
 if (servicesPanel) {
 servicesPanel.style.display = 'none';
 servicesPanel.classList.add('hidden');
@@ -2111,6 +2116,8 @@ if (calcPanel) {
 calcPanel.style.display = 'none';
 calcPanel.classList.add('hidden');
 }
+if (btnServices) btnServices.className = inactiveClass;
+if (btnCalc) btnCalc.className = inactiveClass;
 });
 </script>
 </body>
