@@ -335,12 +335,121 @@ background: #FAFBFB;
   <i class="fa-solid fa-robot text-madayn-purple"></i>
   <span>مستشار الاستثمار الذكي</span>
 </button>
+ <button type="button" id="tabBtnMap" onclick="switchPortalTab('map')" class="px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 hover:bg-slate-100">
+            <i class="fa-solid fa-map-location-dot text-madayn-peach"></i>
+            <span>خريطة الفرص الاستثمارية</span>
+          </button>   
 </div>
 <span class="text-xs font-semibold text-slate-500 px-2">
 مدينة عبري الصناعية — حوافز تخفيض الإيجار 50% لأول 5 سنوات
 </span>
 </div>
+<!-- حاوية خريطة الفرص الاستثمارية والقطع الجاهزة التفاعلية -->
+        <div id="tabPanelMap" class="hidden" style="display: none;">
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-madayn-purple">خريطة الفرص الاستثمارية والقطع الجاهزة — المرحلة الأولى</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  مخطط عام لمدينة عبري الصناعية مزوّد ببنية أساسية متكاملة (طرق، شبكات، كهرباء، مياه وخدمات مساندة). القطع ذات اللون الغامق غير شاغرة/مستثمرة، والقطع الفاتحة شاغرة.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span>
+                  قطع شاغرة
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-white flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span>
+                  غير شاغرة / مستثمرة (لون غامق)
+                </span>
+              </div>
+            </div>
 
+            <!-- أزرار فلترة القطاعات الاستثمارية الخمسة المعتمدة -->
+            <div id="mapSectorFilters" class="flex flex-wrap items-center gap-2">
+              <button type="button" data-sector="all" onclick="selectMapSector('all')" class="map-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-madayn-purple text-white transition-all">
+                الكل (5 قطاعات)
+              </button>
+              <button type="button" data-sector="warehouses" onclick="selectMapSector('warehouses')" class="map-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                قطاع المخازن التجارية
+              </button>
+              <button type="button" data-sector="building-material" onclick="selectMapSector('building-material')" class="map-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                قطاع مواد البناء
+              </button>
+              <button type="button" data-sector="food" onclick="selectMapSector('food')" class="map-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                قطاع المواد الغذائية
+              </button>
+              <button type="button" data-sector="manufacturing" onclick="selectMapSector('manufacturing')" class="map-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                قطاع الصناعات التحويلية
+              </button>
+              <button type="button" data-sector="oil-gas" onclick="selectMapSector('oil-gas')" class="map-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                قطاع النفط والغاز
+              </button>
+            </div>
+
+            <!-- منطقة المخطط وبطاقة التفاصيل -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+                <img src="images/masterplan-phase1.png" alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى" class="w-full h-auto object-contain select-none" />
+
+                <!-- نقاط تفاعلية للقطاعات الخمسة المعتمدة -->
+                <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')" title="قطاع مواد البناء" class="map-pin absolute top-[14%] left-[56%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-madayn-purple text-white text-[11px] font-extrabold shadow-md ring-2 ring-white hover:scale-105 transition">
+                  مواد البناء
+                </button>
+                <button type="button" id="mapPin-food" onclick="selectMapSector('food')" title="قطاع المواد الغذائية" class="map-pin absolute top-[28%] left-[61%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-madayn-purple text-white text-[11px] font-extrabold shadow-md ring-2 ring-white hover:scale-105 transition">
+                  المواد الغذائية
+                </button>
+                <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')" title="قطاع الصناعات التحويلية" class="map-pin absolute top-[21%] left-[37%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-madayn-purple text-white text-[11px] font-extrabold shadow-md ring-2 ring-white hover:scale-105 transition">
+                  الصناعات التحويلية
+                </button>
+                <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')" title="قطاع النفط والغاز" class="map-pin absolute top-[34%] left-[38%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-madayn-purple text-white text-[11px] font-extrabold shadow-md ring-2 ring-white hover:scale-105 transition">
+                  النفط والغاز
+                </button>
+                <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')" title="قطاع المخازن التجارية" class="map-pin absolute top-[57%] left-[24%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-madayn-purple text-white text-[11px] font-extrabold shadow-md ring-2 ring-white hover:scale-105 transition">
+                  المخازن التجارية
+                </button>
+              </div>
+
+              <!-- بطاقة معلومات القطاع المختار -->
+              <div id="mapSectorCard" class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="mapCardBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-madayn-purple/10 text-madayn-purple">
+                    المرحلة الأولى — قطاع معتمد
+                  </span>
+                  <span id="mapCardStatus" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">
+                    توجد قطع شاغرة وفاتحة
+                  </span>
+                </div>
+
+                <div>
+                  <h4 id="mapCardTitle" class="text-base font-extrabold text-slate-900">اختر قطاعاً من الخريطة أو الفلاتر</h4>
+                  <p id="mapCardDesc" class="text-xs text-slate-600 leading-relaxed mt-1">
+                    اضغط على أي قطاع أو زر فلترة لاستعراض حالة التوفر (القطع الفاتحة شاغرة والغامقة مستثمرة/غير شاغرة) والانتقال مباشرة إلى حاسبة التكاليف أو طلب استثمار جديد.
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1.5 text-xs">
+                  <div class="font-bold text-madayn-purple">البنية الأساسية والمزايا:</div>
+                  <p class="text-slate-600 leading-relaxed">
+                    بنية أساسية كاملة مجهزة بكافة الخدمات مثل الطرق، الشبكات، الكهرباء، المياه وغيرها، مع إمكانية التقدير المالي الفوري.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-1">
+                  <button type="button" onclick="applyMapSectorToCalculator()" class="w-full py-2.5 px-4 rounded-xl bg-white border border-madayn-purple text-madayn-purple hover:bg-madayn-purple/5 text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>احسب التكلفة في الحاسبة</span>
+                  </button>
+                  <button type="button" onclick="openNewInvestmentModal()" class="w-full py-2.5 px-4 rounded-xl bg-madayn-burgundy hover:opacity-95 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span>تقديم طلب استثمار جديد</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 <!-- حاوية الخدمات الإلكترونية -->
 <div id="tabPanelServices" class="hidden" style="display: none;">
             <!-- أزرار الفلاتر -->
@@ -2023,14 +2132,16 @@ goToHeroSlide(nextSlide);
 }, 4500);
 function switchPortalTab(tab) {
   const servicesPanel = document.getElementById('tabPanelServices');
-  const calcPanel = document.getElementById('tabPanelCalculator');
-  const conciergePanel = document.getElementById('tabPanelConcierge');
-  const servicesGrid = document.getElementById('servicesGrid');
-  const btnServices = document.getElementById('tabBtnServices');
-  const btnCalc = document.getElementById('tabBtnCalculator');
-  const btnConcierge = document.getElementById('tabBtnConcierge');
+      const calcPanel = document.getElementById('tabPanelCalculator');
+      const conciergePanel = document.getElementById('tabPanelConcierge');
+      const mapPanel = document.getElementById('tabPanelMap');
+      const servicesGrid = document.getElementById('servicesGrid');
+      const btnServices = document.getElementById('tabBtnServices');
+      const btnCalc = document.getElementById('tabBtnCalculator');
+      const btnConcierge = document.getElementById('tabBtnConcierge');
+      const btnMap = document.getElementById('tabBtnMap');
 
-  if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
+      if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
 
   const activeBtnClass = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white flex items-center gap-2 transition-all';
   const inactiveBtnClass = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-slate-700 flex items-center gap-2 transition-all';
@@ -2046,7 +2157,13 @@ function switchPortalTab(tab) {
       conciergePanel.style.setProperty('display', 'none', 'important');
       conciergePanel.classList.add('hidden');
     }
-
+if (mapPanel) {
+          mapPanel.style.setProperty('display', 'none', 'important');
+          mapPanel.classList.add('hidden');
+        }
+        if (btnMap) {
+          btnMap.className = 'px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 hover:bg-slate-100';
+        }
     calcPanel.style.setProperty('display', 'block', 'important');
     calcPanel.classList.remove('hidden');
 
@@ -2075,7 +2192,13 @@ function switchPortalTab(tab) {
         conciergePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 50);
     }
-
+if (mapPanel) {
+          mapPanel.style.setProperty('display', 'none', 'important');
+          mapPanel.classList.add('hidden');
+        }
+        if (btnMap) {
+          btnMap.className = 'px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 hover:bg-slate-100';
+        }
     if (btnConcierge) btnConcierge.className = activeBtnClass;
     btnServices.className = inactiveBtnClass;
     btnCalc.className = inactiveBtnClass;
@@ -2093,12 +2216,130 @@ function switchPortalTab(tab) {
       servicesGrid.style.setProperty('display', 'grid', 'important');
       servicesGrid.classList.remove('hidden');
     }
-
+if (mapPanel) {
+          mapPanel.style.setProperty('display', 'none', 'important');
+          mapPanel.classList.add('hidden');
+        }
+        if (btnMap) {
+          btnMap.className = 'px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 hover:bg-slate-100';
+        }
     btnServices.className = activeBtnClass;
     btnCalc.className = inactiveBtnClass;
     if (btnConcierge) btnConcierge.className = inactiveBtnClass;
   }
+    } else if (tab === 'map') {
+        servicesPanel.style.setProperty('display', 'none', 'important');
+        servicesPanel.classList.add('hidden');
+        if (servicesGrid) {
+          servicesGrid.style.setProperty('display', 'none', 'important');
+          servicesGrid.classList.add('hidden');
+        }
+        calcPanel.style.setProperty('display', 'none', 'important');
+        calcPanel.classList.add('hidden');
+        if (conciergePanel) {
+          conciergePanel.style.setProperty('display', 'none', 'important');
+          conciergePanel.classList.add('hidden');
+        }
+        if (mapPanel) {
+          mapPanel.style.setProperty('display', 'block', 'important');
+          mapPanel.classList.remove('hidden');
+        }
+        if (btnMap) btnMap.className = activeBtnClass;
+        btnServices.className = inactiveBtnClass;
+        btnCalc.className = inactiveBtnClass;
+        if (btnConcierge) btnConcierge.className = inactiveBtnClass;
 }
+   const MAP_SECTORS_DATA = {
+        all: {
+          badge: 'المرحلة الأولى — 5 قطاعات استثمارية',
+          status: 'قطع شاغرة وقطع مستثمرة غامقة',
+          title: 'الفرص الاستثمارية في مدينة عبري الصناعية',
+          desc: 'تضم المرحلة الأولى 5 قطاعات استثمارية رئيسية: المخازن التجارية، مواد البناء، المواد الغذائية، الصناعات التحويلية، والنفط والغاز. القطع ذات اللون الغامق غير شاغرة/مستثمرة، والقطع الفاتحة شاغرة.',
+          calcSector: 'industrial'
+        },
+        warehouses: {
+          badge: 'قطاع المخازن التجارية',
+          status: 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+          title: 'قطاع المخازن التجارية والأنشطة التخزينية',
+          desc: 'مخصص للمخازن التجارية وسلاسل الإمداد والتخزين المنظّم ضمن بنية أساسية كاملة (طرق، شبكات، كهرباء، مياه). القطع ذات اللون الغامق غير شاغرة/مستثمرة.',
+          calcSector: 'logistics'
+        },
+        'building-material': {
+          badge: 'قطاع مواد البناء',
+          status: 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+          title: 'قطاع مواد البناء والتشييد',
+          desc: 'مخصص لأنشطة ومشاريع مواد البناء والتجهيزات الإنشائية في موقع مجهز ببنية أساسية متكاملة من طرق وشبكات وكهرباء ومياه.',
+          calcSector: 'industrial'
+        },
+        food: {
+          badge: 'قطاع المواد الغذائية',
+          status: 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+          title: 'قطاع المواد الغذائية والصناعات المرتبطة بها',
+          desc: 'مخصص للمشاريع والأنشطة الغذائية ضمن بيئة صناعية متكاملة الخدمات والمرافق مع وضوح القطع الشاغرة والغامقة المستثمرة.',
+          calcSector: 'industrial'
+        },
+        manufacturing: {
+          badge: 'قطاع الصناعات التحويلية',
+          status: 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+          title: 'قطاع الصناعات التحويلية',
+          desc: 'مخصص للصناعات التحويلية والأنشطة الإنتاجية المتنوعة في مدينة عبري الصناعية ضمن بنية أساسية متكاملة.',
+          calcSector: 'industrial'
+        },
+        'oil-gas': {
+          badge: 'قطاع النفط والغاز',
+          status: 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+          title: 'قطاع خدمات ومنتجات النفط والغاز',
+          desc: 'مخصص للأنشطة والخدمات الداعمة لقطاع النفط والغاز ضمن بنية أساسية كاملة (طرق، شبكات، كهرباء، مياه وغيرها).',
+          calcSector: 'industrial'
+        }
+      };
+
+      let selectedMapSectorKey = 'all';
+
+      function selectMapSector(sectorKey) {
+        const info = MAP_SECTORS_DATA[sectorKey] || MAP_SECTORS_DATA.all;
+        selectedMapSectorKey = sectorKey;
+
+        document.querySelectorAll('.map-filter-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-sector') === sectorKey;
+          btn.className = isMatch
+            ? 'map-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-madayn-purple text-white transition-all'
+            : 'map-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+        });
+
+        document.querySelectorAll('.map-pin').forEach((pin) => {
+          const pinSector = pin.id.replace('mapPin-', '');
+          const isHighlighted = sectorKey === 'all' || pinSector === sectorKey;
+          pin.style.opacity = isHighlighted ? '1' : '0.45';
+          pin.style.transform = pinSector === sectorKey
+            ? 'translate(-50%, -50%) scale(1.12)'
+            : 'translate(-50%, -50%) scale(1)';
+        });
+
+        const badgeEl = document.getElementById('mapCardBadge');
+        const statusEl = document.getElementById('mapCardStatus');
+        const titleEl = document.getElementById('mapCardTitle');
+        const descEl = document.getElementById('mapCardDesc');
+        if (badgeEl) badgeEl.textContent = info.badge;
+        if (statusEl) statusEl.textContent = info.status;
+        if (titleEl) titleEl.textContent = info.title;
+        if (descEl) descEl.textContent = info.desc;
+      }
+
+      function applyMapSectorToCalculator() {
+        const info = MAP_SECTORS_DATA[selectedMapSectorKey] || MAP_SECTORS_DATA.all;
+        switchPortalTab('calculator');
+        const sectorSelect = document.getElementById('calcSector') || document.getElementById('sectorSelect');
+        if (sectorSelect && info.calcSector) {
+          const matchingOption = Array.from(sectorSelect.options).find((opt) =>
+            opt.value.toLowerCase().includes(info.calcSector)
+          );
+          if (matchingOption) {
+            sectorSelect.value = matchingOption.value;
+            sectorSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      } 
     function appendConciergeMessage(sender, htmlContent, actionBtnText, actionCallback) {
   const messagesBox = document.getElementById('conciergeMessages');
   if (!messagesBox) return;
