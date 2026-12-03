@@ -1704,11 +1704,11 @@ loadStats();
 
 let activeServiceTitle = "البوابة الرقمية - مدينة عبري الصناعية";
 let pendingServiceUrl = "";
-let pendingServiceTarget = "_blank";
+let pendingServiceTarget = "_self";
 
 function proceedToServiceUrl() {
 const urlToOpen = pendingServiceUrl;
-const targetToUse = pendingServiceTarget || "_blank";
+const targetToUse = pendingServiceTarget || "_self";
 pendingServiceUrl = "";
 closeInstantRating();
 
@@ -1721,10 +1721,10 @@ window.location.href = urlToOpen;
 }
 }
 
-function openInstantRating(serviceTitle, serviceUrl = "", target = "_blank") {
+function openInstantRating(serviceTitle, serviceUrl = "", target = "_self") {
 activeServiceTitle = (serviceTitle && serviceTitle.trim()) ? serviceTitle.trim() : "البوابة الرقمية - مدينة عبري الصناعية";
 pendingServiceUrl = serviceUrl;
-pendingServiceTarget = target || "_blank";
+pendingServiceTarget = target || "_self";
 
 const nameEl = document.getElementById("instantServiceName");
 const statusEl = document.getElementById("instantRatingStatus");
@@ -1767,6 +1767,7 @@ star.classList.add("text-slate-300");
 const statusEl = document.getElementById("instantRatingStatus");
 if (statusEl) statusEl.textContent = `شكراً لتقييمك (${ratingValue} من 5) — جاري نقلك للخدمة...`;
 
+try {
 const { error } = await db.from("service_ratings").insert({
 service_name: activeServiceTitle,
 rating: ratingValue
@@ -1775,10 +1776,13 @@ rating: ratingValue
 if (!error) {
 loadStats();
 }
-
+} catch (err) {
+console.error("Rating insert error:", err);
+} finally {
 setTimeout(() => {
 proceedToServiceUrl();
-}, 800);
+}, 250);
+}
 }
 
 document.addEventListener("click", (e) => {
