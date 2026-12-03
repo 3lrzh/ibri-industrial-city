@@ -2100,7 +2100,18 @@ resubmitRow.classList.add('hidden');
 }
 
 document.addEventListener('DOMContentLoaded', calculateIbriCosts);
-
+window.addEventListener('DOMContentLoaded', () => {
+const servicesPanel = document.getElementById('tabPanelServices');
+const calcPanel = document.getElementById('tabPanelCalculator');
+if (servicesPanel) {
+servicesPanel.style.display = 'none';
+servicesPanel.classList.add('hidden');
+}
+if (calcPanel) {
+calcPanel.style.display = 'none';
+calcPanel.classList.add('hidden');
+}
+});
 </script>
 </body>
 </html>
