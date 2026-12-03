@@ -320,6 +320,25 @@ background: #FAFBFB;
                   
                 </div>
             </div>
+<!-- شريط التبديل بين الخدمات الإلكترونية وحاسبة التكاليف -->
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200/90 shadow-sm">
+<div class="flex flex-wrap items-center gap-2">
+<button type="button" id="tabBtnServices" onclick="switchPortalTab('services')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white shadow-sm transition-all flex items-center gap-2">
+<i class="fa-solid fa-grid-2"></i>
+<span>الخدمات الإلكترونية (مسار)</span>
+</button>
+<button type="button" id="tabBtnCalculator" onclick="switchPortalTab('calculator')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2">
+<i class="fa-solid fa-calculator text-madayn-burgundy"></i>
+<span>حاسبة التكاليف والجدوى التقديرية</span>
+</button>
+</div>
+<span class="text-xs font-semibold text-slate-500 px-2">
+مدينة عبري الصناعية — حوافز تخفيض الإيجار 50% لأول 5 سنوات
+</span>
+</div>
+
+<!-- حاوية الخدمات الإلكترونية -->
+<div id="tabPanelServices">
 
             <!-- أزرار الفلاتر -->
             <div class="flex flex-wrap items-center gap-2 mt-4 sm:mt-5 pt-4 border-t border-slate-100" id="categoryFilters">
@@ -379,7 +398,113 @@ background: #FAFBFB;
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
         </div>
-    </main>
+  
+</div> <!-- نهاية حاوية الخدمات الإلكترونية -->
+  </main>
+<!-- قسم حاسبة التكاليف والجدوى التقديرية -->
+<div id="tabPanelCalculator" class="hidden space-y-6">
+<div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+<div>
+<span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-madayn-purple/10 text-madayn-purple mb-1.5">
+أداة التقدير المالي للمستثمر
+</span>
+<h3 class="text-xl font-extrabold text-madayn-purple">حاسبة التكاليف والرسوم التقديرية — مدينة عبري الصناعية</h3>
+<p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+تحتسب الإيجار السنوي مع حافز تخفيض 50% لأول 5 سنوات، والرسم المساحي، واعتماد الخرائط، وشهادة مزاولة النشاط.
+</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+<!-- مدخلات الحاسبة -->
+<div class="lg:col-span-7 space-y-4">
+<div>
+<label for="calcSector" class="block text-xs font-extrabold text-madayn-purple mb-1.5">القطاع الاستثماري المستهدف</label>
+<select id="calcSector" onchange="onSectorChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-madayn-purple focus:outline-none">
+<option value="oil_gas" data-type="industrial">قطاع النفط والغاز (صناعي)</option>
+<option value="building_materials" data-type="industrial">قطاع مواد البناء (صناعي)</option>
+<option value="manufacturing" data-type="industrial">قطاع الصناعات التحويلية (صناعي)</option>
+<option value="food" data-type="industrial">قطاع المواد الغذائية (صناعي)</option>
+<option value="light_medium" data-type="industrial">قطاع الصناعات الخفيفة والمتوسطة (صناعي)</option>
+<option value="logistics" data-type="logistics">قطاع المخازن والمستودعات والخدمات اللوجستية (خدمي / لوجستي)</option>
+</select>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label for="calcLandType" class="block text-xs font-extrabold text-madayn-purple mb-1.5">نوع استخدام الأرض</label>
+<select id="calcLandType" onchange="calculateIbriCosts()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-madayn-purple focus:outline-none">
+<option value="industrial">صناعي (الحد الأدنى 5,000 م²)</option>
+<option value="logistics">خدمي / لوجستي (الحد الأدنى 2,000 م²)</option>
+</select>
+</div>
+
+<div>
+<label for="calcArea" class="block text-xs font-extrabold text-madayn-purple mb-1.5">المساحة المطلوبة (م²)</label>
+<input type="number" id="calcArea" value="5000" min="100" step="100" oninput="calculateIbriCosts()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-madayn-purple focus:outline-none">
+</div>
+</div>
+
+<div id="calcAreaNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs font-semibold text-amber-900"></div>
+
+<label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
+<input type="checkbox" id="calcResubmit" onchange="calculateIbriCosts()" class="w-4 h-4 rounded border-slate-300 text-madayn-burgundy focus:ring-madayn-burgundy">
+<span class="text-xs font-bold text-slate-700">
+تضمين إعادة مراجعة الرسومات الهندسية للمرة الثانية (75 بيسة / م² بحد أدنى 100 ر.ع)
+</span>
+</label>
+</div>
+
+<!-- ملخص النتائج -->
+<div class="lg:col-span-5 bg-madayn-surface rounded-2xl border border-madayn-purple/15 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+<div class="space-y-2.5 text-xs sm:text-sm">
+<div class="flex items-center justify-between py-1.5 border-b border-slate-200/80">
+<span class="text-slate-600 font-semibold">الإيجار السنوي (أول 5 سنوات — خصم 50%):</span>
+<span id="resRentDiscounted" class="font-extrabold text-madayn-purple">0.000 ر.ع</span>
+</div>
+
+<div class="flex items-center justify-between py-1.5 border-b border-slate-200/80">
+<span class="text-slate-600 font-semibold">الإيجار السنوي بعد 5 سنوات (السعر الأساسي):</span>
+<span id="resRentStandard" class="font-bold text-slate-700">0.000 ر.ع</span>
+</div>
+
+<div class="flex items-center justify-between py-1.5 border-b border-slate-200/80">
+<span class="text-slate-600 font-semibold">الرسم المساحي للكروكي (30 بيسة / م²):</span>
+<span id="resSurveyFee" class="font-bold text-slate-800">0.000 ر.ع</span>
+</div>
+
+<div class="flex items-center justify-between py-1.5 border-b border-slate-200/80">
+<span class="text-slate-600 font-semibold">مراجعة واعتماد الخرائط الهندسية:</span>
+<span id="resDrawingFee" class="font-bold text-slate-800">0.000 ر.ع</span>
+</div>
+
+<div id="resResubmitRow" class="hidden flex items-center justify-between py-1.5 border-b border-slate-200/80">
+<span class="text-slate-600 font-semibold">إعادة مراجعة الرسومات (المرة الثانية):</span>
+<span id="resResubmitFee" class="font-bold text-slate-800">0.000 ر.ع</span>
+</div>
+
+<div class="flex items-center justify-between py-1.5">
+<span class="text-slate-600 font-semibold">شهادة مزاولة النشاط السنوية:</span>
+<span id="resLicenseFee" class="font-extrabold text-madayn-burgundy">0.000 ر.ع</span>
+</div>
+</div>
+
+<div class="pt-3 border-t border-madayn-purple/15 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-extrabold text-madayn-purple">التقدير السنوي التشغيلي (إيجار مخفّض + مزاولة):</span>
+<span id="resAnnualTotal" class="text-base font-black text-madayn-burgundy">0.000 ر.ع</span>
+</div>
+
+<button type="button" onclick="switchPortalTab('services')" class="w-full py-2.5 px-4 rounded-xl bg-madayn-burgundy hover:bg-madayn-burgundy-dark text-white text-xs sm:text-sm font-extrabold transition-colors flex items-center justify-center gap-2">
+<span>الانتقال لخدمات مسار لبدء طلب الاستثمار</span>
+<i class="fa-solid fa-arrow-left text-madayn-peach"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
 
     <!-- قسم آلية التقديم العامة -->
     <section id="how-it-works" class="bg-white border-y border-slate-200/80 py-14">
@@ -1861,6 +1986,114 @@ setInterval(() => {
 const nextSlide = (activeSlide + 1) % heroSlides.length;
 goToHeroSlide(nextSlide);
 }, 4500);
+    function switchPortalTab(tab) {
+const servicesPanel = document.getElementById('tabPanelServices');
+const calcPanel = document.getElementById('tabPanelCalculator');
+const btnServices = document.getElementById('tabBtnServices');
+const btnCalc = document.getElementById('tabBtnCalculator');
+
+if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
+
+if (tab === 'calculator') {
+servicesPanel.classList.add('hidden');
+calcPanel.classList.remove('hidden');
+
+btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white shadow-sm transition-all flex items-center gap-2';
+btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
+
+calculateIbriCosts();
+} else {
+calcPanel.classList.add('hidden');
+servicesPanel.classList.remove('hidden');
+
+btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white shadow-sm transition-all flex items-center gap-2';
+btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
+}
+}
+
+function onSectorChange() {
+const sectorEl = document.getElementById('calcSector');
+const landTypeEl = document.getElementById('calcLandType');
+const areaEl = document.getElementById('calcArea');
+if (!sectorEl || !landTypeEl || !areaEl) return;
+
+const selectedOption = sectorEl.options[sectorEl.selectedIndex];
+const recommendedType = selectedOption ? selectedOption.getAttribute('data-type') : 'industrial';
+landTypeEl.value = recommendedType;
+
+if (recommendedType === 'logistics' && Number(areaEl.value) >= 5000) {
+areaEl.value = 2000;
+} else if (recommendedType === 'industrial' && Number(areaEl.value) < 5000) {
+areaEl.value = 5000;
+}
+
+calculateIbriCosts();
+}
+
+function formatOMR(val) {
+return Number(val || 0).toFixed(3) + ' ر.ع';
+}
+
+function calculateIbriCosts() {
+const landTypeEl = document.getElementById('calcLandType');
+const areaEl = document.getElementById('calcArea');
+const resubmitEl = document.getElementById('calcResubmit');
+const noticeEl = document.getElementById('calcAreaNotice');
+if (!landTypeEl || !areaEl || !noticeEl) return;
+
+const landType = landTypeEl.value;
+const area = Math.max(0, Number(areaEl.value) || 0);
+const minArea = landType === 'industrial' ? 5000 : 2000;
+
+if (area > 0 && area < minArea) {
+noticeEl.classList.remove('hidden');
+noticeEl.textContent = `تنبيه: الحد الأدنى المعتمد لمساحة الأراضي (${landType === 'industrial' ? 'الصناعية' : 'الخدمية واللوجستية'}) هو ${minArea.toLocaleString()} م²؛ تم احتساب التقدير بناءً على المساحة المدخلة.`;
+} else {
+noticeEl.classList.add('hidden');
+noticeEl.textContent = '';
+}
+
+const baseRentRate = landType === 'industrial' ? 1.0 : 3.0;
+const discountedRentRate = baseRentRate * 0.5;
+
+const rentDiscounted = area * discountedRentRate;
+const rentStandard = area * baseRentRate;
+const surveyFee = area * 0.03;
+const drawingFee = Math.max(200, area * 0.15);
+
+const hasResubmit = Boolean(resubmitEl && resubmitEl.checked);
+const resubmitFee = hasResubmit ? Math.max(100, area * 0.075) : 0;
+
+let licenseFee = 0;
+if (landType === 'industrial') {
+licenseFee = area <= 5000 ? 400 : 800;
+} else {
+licenseFee = area <= 5000 ? 800 : 1800;
+}
+
+const annualOperationalTotal = rentDiscounted + licenseFee;
+
+document.getElementById('resRentDiscounted').textContent = formatOMR(rentDiscounted);
+document.getElementById('resRentStandard').textContent = formatOMR(rentStandard);
+document.getElementById('resSurveyFee').textContent = formatOMR(surveyFee);
+document.getElementById('resDrawingFee').textContent = formatOMR(drawingFee);
+document.getElementById('resLicenseFee').textContent = formatOMR(licenseFee);
+document.getElementById('resAnnualTotal').textContent = formatOMR(annualOperationalTotal);
+
+const resubmitRow = document.getElementById('resResubmitRow');
+const resubmitVal = document.getElementById('resResubmitFee');
+if (resubmitRow && resubmitVal) {
+if (hasResubmit) {
+resubmitRow.classList.remove('hidden');
+resubmitVal.textContent = formatOMR(resubmitFee);
+} else {
+resubmitRow.classList.add('hidden');
+}
+}
+}
+
+document.addEventListener('DOMContentLoaded', calculateIbriCosts);
+
 </script>
 </body>
 </html>
