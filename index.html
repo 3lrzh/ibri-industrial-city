@@ -2136,7 +2136,37 @@ function switchPortalTab(tab) {
 
 function generateConciergeReply(queryText) {
   const q = (queryText || '').toLowerCase();
+if (q.includes('مدة') || q.includes('مده') || q.includes('30') || q.includes('ثلاثين') || q.includes('تجديد') || q.includes('عقد')) {
+    return {
+      html: '<strong>مدة عقد الإيجار وتجديده:</strong> تمتد مدة عقد الإيجار في مدينة عبري الصناعية إلى <strong>30 سنة</strong> قابلة للتجديد تلقائياً، وذلك وفقاً لأحكام لائحة الاستثمار الخاصة بالمؤسسة العامة للمناطق الصناعية - مدائن.',
+      ctaText: 'الانتقال لبدء طلب استثمار جديد',
+      ctaAction: () => openNewInvestmentModal()
+    };
+  }
 
+  if (q.includes('مهلة') || q.includes('مهله') || q.includes('6 أشهر') || q.includes('6 اشهر') || q.includes('ستة أشهر') || q.includes('مباشرة') || q.includes('تشييد') || q.includes('تشيد') || q.includes('ينتهي')) {
+    return {
+      html: '<strong>مهلة مباشرة أعمال البناء والتشييد:</strong> ينتهي عقد الإيجار في حال عدم مباشرة المستثمر أعمال البناء والتشييد وتجهيز الموقع خلال <strong>6 أشهر</strong> من تاريخ حصوله على الموافقات والتصاريح اللازمة لذلك، ويجوز تجديد هذه المدة لمدة ثانية بقرار من مدير عام المدينة الصناعية، وفقاً للائحة الاستثمار الخاصة بمدائن.',
+      ctaText: 'استعراض خدمات إباحة البناء',
+      ctaAction: () => switchPortalTab('services')
+    };
+  }
+
+  if (q.includes('تنازل') || q.includes('تأجير') || q.includes('تاجير') || q.includes('بيع') || q.includes('باطن') || q.includes('منشأة') || q.includes('منشاه')) {
+    return {
+      html: '<strong>التنازل أو التأجير أو بيع المنشأة:</strong> يُشترط للموافقة على التنازل أو التأجير أو بيع المنشأة أن يكون المستثمر قد مارس النشاط المرخص له فعلياً لفترة <strong>لا تقل عن عام واحد</strong>، وتُطبق باقي الضوابط الواردة في لائحة الاستثمار الخاصة بالمؤسسة العامة للمناطق الصناعية - مدائن.',
+      ctaText: 'استعراض خدمات العقود',
+      ctaAction: () => switchPortalTab('services')
+    };
+  }
+
+  if (q.includes('لائحة') || q.includes('لائحه') || q.includes('شروط') || q.includes('ضوابط') || q.includes('قانون')) {
+    return {
+      html: '<strong>أبرز أحكام لائحة الاستثمار (مدائن):</strong><br>• <strong>مدة العقد:</strong> 30 سنة قابلة للتجديد تلقائياً.<br>• <strong>مهلة البناء:</strong> 6 أشهر من استلام الموافقات والتصاريح (قابلة للتجديد لمدة ثانية بقرار مدير عام المدينة الصناعية).<br>• <strong>التنازل/البيع/التأجير:</strong> يشترط ممارسة النشاط فعلياً لمدة لا تقل عن عام.<br><span class="text-xs text-slate-500 block mt-1">تخضع باقي التفاصيل والأحكام للائحة الاستثمار الخاصة بالمؤسسة العامة للمناطق الصناعية - مدائن.</span>',
+      ctaText: 'بدء طلب استثمار جديد',
+      ctaAction: () => openNewInvestmentModal()
+    };
+  }
   if (q.includes('إيجار') || q.includes('ايجار') || q.includes('خصم') || q.includes('50') || q.includes('تكلف') || q.includes('حاسب')) {
     return {
       html: 'تحتسب مدينة عبري الصناعية الإيجار السنوي حسب نوع استخدام الأرض والمساحة المطلوبة، مع <strong>حافز تخفيض 50% لأول 5 سنوات</strong> ثم السعر الأساسي بعد ذلك، ويمكنك تجربة التقدير الفوري مباشرة في الحاسبة.',
