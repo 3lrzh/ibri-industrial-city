@@ -2103,6 +2103,7 @@ document.addEventListener('DOMContentLoaded', calculateIbriCosts);
 window.addEventListener('DOMContentLoaded', () => {
 const servicesPanel = document.getElementById('tabPanelServices');
 const calcPanel = document.getElementById('tabPanelCalculator');
+const servicesGrid = document.getElementById('servicesGrid');
 const btnServices = document.getElementById('tabBtnServices');
 const btnCalc = document.getElementById('tabBtnCalculator');
 
@@ -2112,12 +2113,14 @@ if (servicesPanel) {
 servicesPanel.style.setProperty('display', 'none', 'important');
 servicesPanel.classList.add('hidden');
 }
-
-if (servicesPanel) {
-servicesPanel.style.setProperty('display', 'none', 'important');
-servicesPanel.classList.add('hidden');
+if (servicesGrid) {
+servicesGrid.style.setProperty('display', 'none', 'important');
+servicesGrid.classList.add('hidden');
 }
-
+if (calcPanel) {
+calcPanel.style.setProperty('display', 'none', 'important');
+calcPanel.classList.add('hidden');
+}
 if (btnServices) btnServices.className = inactiveClass;
 if (btnCalc) btnCalc.className = inactiveClass;
 });
