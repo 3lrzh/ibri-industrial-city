@@ -331,6 +331,10 @@ background: #FAFBFB;
 <i class="fa-solid fa-calculator text-madayn-burgundy"></i>
 <span>حاسبة التكاليف والجدوى التقديرية</span>
 </button>
+    <button type="button" id="tabBtnConcierge" onclick="switchPortalTab('concierge')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-slate-700 flex items-center gap-2 transition-all">
+  <i class="fa-solid fa-robot text-madayn-purple"></i>
+  <span>مستشار الاستثمار الذكي</span>
+</button>
 </div>
 <span class="text-xs font-semibold text-slate-500 px-2">
 مدينة عبري الصناعية — حوافز تخفيض الإيجار 50% لأول 5 سنوات
@@ -480,6 +484,63 @@ background: #FAFBFB;
 </div>
 </div>
 </div>
+</div>
+    <!-- حاوية مستشار الاستثمار الذكي -->
+<div id="tabPanelConcierge" class="hidden" style="display: none;">
+  <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-madayn-purple/10 text-madayn-purple mb-1.5">
+          المساعد الاستثماري التفاعلي
+        </span>
+        <h3 class="text-xl font-extrabold text-madayn-purple">
+          مستشار الاستثمار الذكي — مدينة عبري الصناعية
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          استفسر عن الإيجارات وحافز خصم 50%، الحدود الدنيا للمساحات، القطاعات المستهدفة، وخدمات منصة مسار.
+        </p>
+      </div>
+      <button type="button" onclick="switchPortalTab('calculator')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-madayn-surface hover:bg-madayn-purple/10 text-madayn-purple border border-madayn-purple/20 transition-all self-start sm:self-auto">
+        فتح حاسبة التكاليف
+      </button>
+    </div>
+
+    <!-- أسئلة سريعة جاهزة -->
+    <div>
+      <p class="text-xs font-bold text-slate-500 mb-2">أسئلة شائعة بضغطة زر:</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="askConciergePreset('rent')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-madayn-surface hover:bg-madayn-purple hover:text-white text-madayn-purple border border-madayn-purple/15 transition-all">
+          الإيجار وحافز خصم 50%
+        </button>
+        <button type="button" onclick="askConciergePreset('areas')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-madayn-surface hover:bg-madayn-purple hover:text-white text-madayn-purple border border-madayn-purple/15 transition-all">
+          الحد الأدنى للمساحات
+        </button>
+        <button type="button" onclick="askConciergePreset('sectors')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-madayn-surface hover:bg-madayn-purple hover:text-white text-madayn-purple border border-madayn-purple/15 transition-all">
+          القطاعات المستهدفة
+        </button>
+        <button type="button" onclick="askConciergePreset('permit')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-madayn-surface hover:bg-madayn-purple hover:text-white text-madayn-purple border border-madayn-purple/15 transition-all">
+          إباحة البناء وبدء الاستثمار
+        </button>
+      </div>
+    </div>
+
+    <!-- سجل المحادثة -->
+    <div id="conciergeMessages" class="space-y-3 max-h-80 overflow-y-auto p-4 rounded-2xl bg-madayn-surface/70 border border-slate-200/80 text-sm">
+      <div class="p-3.5 rounded-xl bg-white border border-madayn-purple/15 text-slate-700 leading-relaxed">
+        <span class="font-extrabold text-madayn-purple block mb-1">مستشار مدينة عبري الصناعية:</span>
+        أهلاً بك! يمكنني مساعدتك في معرفة تفاصيل الإيجار وحافز التخفيض (50% لأول 5 سنوات)، والحد الأدنى لمساحات الأراضي الصناعية والخدمية/اللوجستية، والقطاعات المعتمدة، والانتقال السريع للخدمات الإلكترونية في منصة مسار. اختر سؤالاً جاهزاً أو اكتب سؤالك بالأسفل.
+      </div>
+    </div>
+
+    <!-- حقل إدخال السؤال -->
+    <form onsubmit="handleConciergeSubmit(event)" class="flex items-center gap-2">
+      <input type="text" id="conciergeInput" placeholder="اكتب استفسارك هنا (مثال: كم الحد الأدنى للأرض الصناعية أو كيف أطلب استثمار جديد؟)..." class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-madayn-purple focus:outline-none" />
+      <button type="submit" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple hover:bg-madayn-burgundy text-white transition-all flex items-center gap-2">
+        <span>إرسال</span>
+        <i class="fa-solid fa-paper-plane text-xs"></i>
+      </button>
+    </form>
+  </div>
 </div>
     <!-- قسم آلية التقديم العامة -->
     <section id="how-it-works" class="bg-white border-y border-slate-200/80 py-14">
@@ -1962,44 +2023,192 @@ const nextSlide = (activeSlide + 1) % heroSlides.length;
 goToHeroSlide(nextSlide);
 }, 4500);
 function switchPortalTab(tab) {
-const servicesPanel = document.getElementById('tabPanelServices');
-const calcPanel = document.getElementById('tabPanelCalculator');
-const servicesGrid = document.getElementById('servicesGrid');
-const btnServices = document.getElementById('tabBtnServices');
-const btnCalc = document.getElementById('tabBtnCalculator');
+  const servicesPanel = document.getElementById('tabPanelServices');
+  const calcPanel = document.getElementById('tabPanelCalculator');
+  const conciergePanel = document.getElementById('tabPanelConcierge');
+  const servicesGrid = document.getElementById('servicesGrid');
+  const btnServices = document.getElementById('tabBtnServices');
+  const btnCalc = document.getElementById('tabBtnCalculator');
+  const btnConcierge = document.getElementById('tabBtnConcierge');
 
-if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
+  if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
 
-if (tab === 'calculator') {
-servicesPanel.style.setProperty('display', 'none', 'important');
-servicesPanel.classList.add('hidden');
-if (servicesGrid) {
-servicesGrid.style.setProperty('display', 'none', 'important');
-servicesGrid.classList.add('hidden');
+  const activeBtnClass = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white flex items-center gap-2 transition-all';
+  const inactiveBtnClass = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-slate-700 flex items-center gap-2 transition-all';
+
+  if (tab === 'calculator') {
+    servicesPanel.style.setProperty('display', 'none', 'important');
+    servicesPanel.classList.add('hidden');
+    if (servicesGrid) {
+      servicesGrid.style.setProperty('display', 'none', 'important');
+      servicesGrid.classList.add('hidden');
+    }
+    if (conciergePanel) {
+      conciergePanel.style.setProperty('display', 'none', 'important');
+      conciergePanel.classList.add('hidden');
+    }
+
+    calcPanel.style.setProperty('display', 'block', 'important');
+    calcPanel.classList.remove('hidden');
+
+    btnCalc.className = activeBtnClass;
+    btnServices.className = inactiveBtnClass;
+    if (btnConcierge) btnConcierge.className = inactiveBtnClass;
+
+    calculateIbriCosts();
+    setTimeout(() => {
+      calcPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  } else if (tab === 'concierge') {
+    servicesPanel.style.setProperty('display', 'none', 'important');
+    servicesPanel.classList.add('hidden');
+    if (servicesGrid) {
+      servicesGrid.style.setProperty('display', 'none', 'important');
+      servicesGrid.classList.add('hidden');
+    }
+    calcPanel.style.setProperty('display', 'none', 'important');
+    calcPanel.classList.add('hidden');
+
+    if (conciergePanel) {
+      conciergePanel.style.setProperty('display', 'block', 'important');
+      conciergePanel.classList.remove('hidden');
+      setTimeout(() => {
+        conciergePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+
+    if (btnConcierge) btnConcierge.className = activeBtnClass;
+    btnServices.className = inactiveBtnClass;
+    btnCalc.className = inactiveBtnClass;
+  } else {
+    calcPanel.style.setProperty('display', 'none', 'important');
+    calcPanel.classList.add('hidden');
+    if (conciergePanel) {
+      conciergePanel.style.setProperty('display', 'none', 'important');
+      conciergePanel.classList.add('hidden');
+    }
+
+    servicesPanel.style.setProperty('display', 'block', 'important');
+    servicesPanel.classList.remove('hidden');
+    if (servicesGrid) {
+      servicesGrid.style.setProperty('display', 'grid', 'important');
+      servicesGrid.classList.remove('hidden');
+    }
+
+    btnServices.className = activeBtnClass;
+    btnCalc.className = inactiveBtnClass;
+    if (btnConcierge) btnConcierge.className = inactiveBtnClass;
+  }
 }
-calcPanel.style.setProperty('display', 'block', 'important');
-calcPanel.classList.remove('hidden');
+    function appendConciergeMessage(sender, htmlContent, actionBtnText, actionCallback) {
+  const messagesBox = document.getElementById('conciergeMessages');
+  if (!messagesBox) return;
 
-btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white transition-all flex items-center gap-2';
-btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
+  const isUser = sender === 'user';
+  const card = document.createElement('div');
+  card.className = isUser
+    ? 'p-3 rounded-xl bg-madayn-purple text-white text-sm leading-relaxed ml-6'
+    : 'p-3.5 rounded-xl bg-white border border-madayn-purple/15 text-slate-700 leading-relaxed space-y-2';
 
-calculateIbriCosts();
-setTimeout(() => {
-calcPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}, 50);
-} else {
-calcPanel.style.setProperty('display', 'none', 'important');
-calcPanel.classList.add('hidden');
-servicesPanel.style.setProperty('display', 'block', 'important');
-servicesPanel.classList.remove('hidden');
-if (servicesGrid) {
-servicesGrid.style.setProperty('display', 'grid', 'important');
-servicesGrid.classList.remove('hidden');
+  const title = document.createElement('span');
+  title.className = isUser
+    ? 'font-extrabold text-white/90 text-xs block mb-0.5'
+    : 'font-extrabold text-madayn-purple block';
+  title.textContent = isUser ? 'استفسارك:' : 'مستشار مدينة عبري الصناعية:';
+
+  const body = document.createElement('div');
+  body.innerHTML = htmlContent;
+
+  card.appendChild(title);
+  card.appendChild(body);
+
+  if (!isUser && actionBtnText && typeof actionCallback === 'function') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-madayn-purple/10 hover:bg-madayn-purple hover:text-white text-madayn-purple transition-all';
+    btn.textContent = actionBtnText;
+    btn.onclick = actionCallback;
+    card.appendChild(btn);
+  }
+
+  messagesBox.appendChild(card);
+  messagesBox.scrollTop = messagesBox.scrollHeight;
 }
 
-btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white transition-all flex items-center gap-2';
-btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
+function generateConciergeReply(queryText) {
+  const q = (queryText || '').toLowerCase();
+
+  if (q.includes('إيجار') || q.includes('ايجار') || q.includes('خصم') || q.includes('50') || q.includes('تكلف') || q.includes('حاسب')) {
+    return {
+      html: 'تحتسب مدينة عبري الصناعية الإيجار السنوي حسب نوع استخدام الأرض والمساحة المطلوبة، مع <strong>حافز تخفيض 50% لأول 5 سنوات</strong> ثم السعر الأساسي بعد ذلك، ويمكنك تجربة التقدير الفوري مباشرة في الحاسبة.',
+      ctaText: 'الانتقال إلى حاسبة التكاليف',
+      ctaAction: () => switchPortalTab('calculator')
+    };
+  }
+
+  if (q.includes('مساح') || q.includes('حد أدنى') || q.includes('حد ادنى') || q.includes('5000') || q.includes('2000')) {
+    return {
+      html: 'الحد الأدنى للمساحة يختلف حسب نوع الاستخدام: <strong>5,000 م²</strong> للأراضي الصناعية، و<strong>2,000 م²</strong> للأراضي الخدمية / اللوجستية والمستودعات.',
+      ctaText: 'ضبط المساحة في الحاسبة',
+      ctaAction: () => switchPortalTab('calculator')
+    };
+  }
+
+  if (q.includes('قطاع') || q.includes('صناع') || q.includes('لوجست') || q.includes('مستودع') || q.includes('مخازن')) {
+    return {
+      html: 'تدعم مدينة عبري الصناعية القطاعات <strong>الصناعية</strong> (مثل مواد البناء، الصناعات التحويلية، المواد الغذائية، النفط والغاز، والصناعات الخفيفة والمتوسطة) وكذلك قطاع <strong>المخازن والمستودعات والخدمات اللوجستية</strong>.',
+      ctaText: 'استعراض الحاسبة والقطاعات',
+      ctaAction: () => switchPortalTab('calculator')
+    };
+  }
+
+  if (q.includes('إباح') || q.includes('اباح') || q.includes('بناء') || q.includes('استثمار') || q.includes('تقديم') || q.includes('مسار') || q.includes('خدم')) {
+    return {
+      html: 'يمكنك الاطلاع على متطلبات وخطوات الخدمات الإلكترونية (مثل طلب استثمار جديد، طلبات إباحة البناء، وغيرها) والانتقال مباشرة إلى منصة <strong>مسار (eMassar)</strong> من تبويب الخدمات الإلكترونية.',
+      ctaText: 'الانتقال إلى الخدمات الإلكترونية',
+      ctaAction: () => switchPortalTab('services')
+    };
+  }
+
+  return {
+    html: 'يمكنني إفادتك حول <strong>الإيجارات وحافز خصم 50%</strong>، <strong>الحد الأدنى للمساحات</strong> (5,000 م² للصناعي و2,000 م² للخدمي/اللوجستي)، <strong>القطاعات المستهدفة</strong>، أو التوجيه إلى <strong>الخدمات الإلكترونية</strong> في منصة مسار.',
+    ctaText: 'فتح حاسبة التكاليف',
+    ctaAction: () => switchPortalTab('calculator')
+  };
 }
+
+function askConciergePreset(topic) {
+  const presets = {
+    rent: 'ما هي آلية احتساب الإيجار وحافز خصم 50% لأول 5 سنوات؟',
+    areas: 'ما هو الحد الأدنى لمساحة الأراضي الصناعية والخدمية/اللوجستية؟',
+    sectors: 'ما هي القطاعات الاستثمارية المستهدفة في مدينة عبري الصناعية؟',
+    permit: 'كيف أبدأ طلب استثمار أو أطلع على خدمات إباحة البناء في مسار؟'
+  };
+
+  const question = presets[topic] || 'استفسار عام عن الاستثمار في مدينة عبري الصناعية';
+  appendConciergeMessage('user', question);
+
+  const reply = generateConciergeReply(question);
+  setTimeout(() => {
+    appendConciergeMessage('bot', reply.html, reply.ctaText, reply.ctaAction);
+  }, 150);
+}
+
+function handleConciergeSubmit(event) {
+  if (event) event.preventDefault();
+  const inputEl = document.getElementById('conciergeInput');
+  if (!inputEl) return;
+
+  const text = inputEl.value.trim();
+  if (!text) return;
+
+  appendConciergeMessage('user', text);
+  inputEl.value = '';
+
+  const reply = generateConciergeReply(text);
+  setTimeout(() => {
+    appendConciergeMessage('bot', reply.html, reply.ctaText, reply.ctaAction);
+  }, 150);
 }
 function onLandTypeChange() {
   const landTypeEl = document.getElementById('calcLandType');
