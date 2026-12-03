@@ -2202,30 +2202,27 @@ if (mapPanel) {
     if (btnConcierge) btnConcierge.className = activeBtnClass;
     btnServices.className = inactiveBtnClass;
     btnCalc.className = inactiveBtnClass;
-} else if (tab === 'services') {    calcPanel.style.setProperty('display', 'none', 'important');
-    calcPanel.classList.add('hidden');
-    if (conciergePanel) {
-      conciergePanel.style.setProperty('display', 'none', 'important');
-      conciergePanel.classList.add('hidden');
-    }
-
-    servicesPanel.style.setProperty('display', 'block', 'important');
-    servicesPanel.classList.remove('hidden');
-    if (servicesGrid) {
-      servicesGrid.style.setProperty('display', 'grid', 'important');
-      servicesGrid.classList.remove('hidden');
-    }
-if (mapPanel) {
+} else if (tab === 'services') {
+        calcPanel.style.setProperty('display', 'none', 'important');
+        calcPanel.classList.add('hidden');
+        if (conciergePanel) {
+          conciergePanel.style.setProperty('display', 'none', 'important');
+          conciergePanel.classList.add('hidden');
+        }
+        servicesPanel.style.setProperty('display', 'block', 'important');
+        servicesPanel.classList.remove('hidden');
+        if (servicesGrid) {
+          servicesGrid.style.setProperty('display', 'grid', 'important');
+          servicesGrid.classList.remove('hidden');
+        }
+        if (mapPanel) {
           mapPanel.style.setProperty('display', 'none', 'important');
           mapPanel.classList.add('hidden');
         }
-        if (btnMap) {
-          btnMap.className = 'px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 hover:bg-slate-100';
-        }
-    btnServices.className = activeBtnClass;
-    btnCalc.className = inactiveBtnClass;
-    if (btnConcierge) btnConcierge.className = inactiveBtnClass;
-  }
+        if (btnMap) btnMap.className = inactiveBtnClass;
+        btnServices.className = activeBtnClass;
+        btnCalc.className = inactiveBtnClass;
+        if (btnConcierge) btnConcierge.className = inactiveBtnClass;
     } else if (tab === 'map') {
         servicesPanel.style.setProperty('display', 'none', 'important');
         servicesPanel.classList.add('hidden');
