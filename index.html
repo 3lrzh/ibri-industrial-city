@@ -1989,31 +1989,40 @@ goToHeroSlide(nextSlide);
 function switchPortalTab(tab) {
 const servicesPanel = document.getElementById('tabPanelServices');
 const calcPanel = document.getElementById('tabPanelCalculator');
+const servicesGrid = document.getElementById('servicesGrid');
 const btnServices = document.getElementById('tabBtnServices');
 const btnCalc = document.getElementById('tabBtnCalculator');
 
 if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
 
 if (tab === 'calculator') {
-servicesPanel.style.display = 'none';
+servicesPanel.style.setProperty('display', 'none', 'important');
 servicesPanel.classList.add('hidden');
-calcPanel.style.display = 'block';
+if (servicesGrid) {
+servicesGrid.style.setProperty('display', 'none', 'important');
+servicesGrid.classList.add('hidden');
+}
+calcPanel.style.setProperty('display', 'block', 'important');
 calcPanel.classList.remove('hidden');
 
-btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white shadow-sm transition-all flex items-center gap-2';
+btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white transition-all flex items-center gap-2';
 btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
 
 calculateIbriCosts();
-    setTimeout(() => {
+setTimeout(() => {
 calcPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }, 50);
 } else {
-calcPanel.style.display = 'none';
+calcPanel.style.setProperty('display', 'none', 'important');
 calcPanel.classList.add('hidden');
-servicesPanel.style.display = 'block';
+servicesPanel.style.setProperty('display', 'block', 'important');
 servicesPanel.classList.remove('hidden');
+if (servicesGrid) {
+servicesGrid.style.setProperty('display', 'grid', 'important');
+servicesGrid.classList.remove('hidden');
+}
 
-btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white shadow-sm transition-all flex items-center gap-2';
+btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white transition-all flex items-center gap-2';
 btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
 }
 }
