@@ -469,11 +469,7 @@ background: #FAFBFB;
 
 </div>
 
-<div class="pt-3 border-t border-madayn-purple/15 space-y-2">
-<div class="flex items-center justify-between">
-<span class="text-xs font-extrabold text-madayn-purple">التقدير السنوي التشغيلي (إيجار مخفّض + مزاولة):</span>
-<span id="resAnnualTotal" class="text-base font-black text-madayn-burgundy">0.000 ر.ع</span>
-</div>
+
 
 <button type="button" onclick="switchPortalTab('services')" class="w-full py-2.5 px-4 rounded-xl bg-madayn-burgundy hover:bg-madayn-burgundy-dark text-white text-xs sm:text-sm font-extrabold transition-colors flex items-center justify-center gap-2">
 <span>الانتقال لخدمات مسار لبدء طلب الاستثمار</span>
@@ -2066,10 +2062,8 @@ licenseFee = area <= 5000 ? 400 : 800;
 licenseFee = area <= 5000 ? 800 : 1800;
 }
 
-const fiveYearTotalRent = rentDiscounted * 5;
 document.getElementById('resRentDiscounted').textContent = formatOMR(rentDiscounted);
 document.getElementById('resRentStandard').textContent = formatOMR(rentStandard);
-document.getElementById('resAnnualTotal').textContent = formatOMR(fiveYearTotalRent);
 
 }
 
