@@ -401,6 +401,7 @@ background: #FAFBFB;
   
 </div> <!-- نهاية حاوية الخدمات الإلكترونية -->
   </main>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 <!-- قسم حاسبة التكاليف والجدوى التقديرية -->
 <div id="tabPanelCalculator" class="hidden space-y-6">
 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
@@ -505,7 +506,7 @@ background: #FAFBFB;
 </div>
 </div>
 </div>
-
+</div>
     <!-- قسم آلية التقديم العامة -->
     <section id="how-it-works" class="bg-white border-y border-slate-200/80 py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1986,7 +1987,7 @@ setInterval(() => {
 const nextSlide = (activeSlide + 1) % heroSlides.length;
 goToHeroSlide(nextSlide);
 }, 4500);
-    function switchPortalTab(tab) {
+   function switchPortalTab(tab) {
 const servicesPanel = document.getElementById('tabPanelServices');
 const calcPanel = document.getElementById('tabPanelCalculator');
 const btnServices = document.getElementById('tabBtnServices');
@@ -1995,7 +1996,8 @@ const btnCalc = document.getElementById('tabBtnCalculator');
 if (!servicesPanel || !calcPanel || !btnServices || !btnCalc) return;
 
 if (tab === 'calculator') {
-servicesPanel.classList.add('hidden');
+servicesPanel.style.display = 'none';
+calcPanel.style.display = 'block';
 calcPanel.classList.remove('hidden');
 
 btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white shadow-sm transition-all flex items-center gap-2';
@@ -2003,11 +2005,13 @@ btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn
 
 calculateIbriCosts();
 } else {
-calcPanel.classList.add('hidden');
+calcPanel.style.display = 'none';
+servicesPanel.style.display = 'block';
 servicesPanel.classList.remove('hidden');
 
 btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-purple text-white shadow-sm transition-all flex items-center gap-2';
 btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
+}
 }
 }
 
