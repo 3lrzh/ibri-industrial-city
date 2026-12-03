@@ -2209,32 +2209,35 @@ function handleConciergeSubmit(event) {
     appendConciergeMessage('bot', reply.html, reply.ctaText, reply.ctaAction);
   }, 150);
 }
-   function openNewInvestmentModal() {
-  if (typeof openServiceModal === 'function') {
-    if (Array.isArray(window.SERVICES_DATA)) {
-      const idx = window.SERVICES_DATA.findIndex((s) =>
-        (s.id && String(s.id).includes('investment')) ||
-        (s.title && s.title.includes('طلب استثمار جديد'))
-      );
-      if (idx !== -1) {
+ function openNewInvestmentModal() {
+  const targetId = 'srv-new-investment-request';
+
+  const candidateArrays = [
+    typeof window !== 'undefined' ? window.SERVICES_DATA : null,
+    typeof SERVICES !== 'undefined' ? SERVICES : null,
+    typeof servicesData !== 'undefined' ? servicesData : null,
+    typeof SERVICES_LIST !== 'undefined' ? SERVICES_LIST : null
+  ].filter((arr) => Array.isArray(arr));
+
+  for (const list of candidateArrays) {
+    const idx = list.findIndex(
+      (s) => s && (s.id === targetId || (s.title && String(s.title).includes('طلب استثمار جديد')))
+    );
+    if (idx !== -1 && typeof openServiceModal === 'function') {
+      try {
         openServiceModal(idx);
         return;
-      }
-    }
-    if (typeof SERVICES !== 'undefined' && Array.isArray(SERVICES)) {
-      const idx = SERVICES.findIndex((s) =>
-        (s.id && String(s.id).includes('investment')) ||
-        (s.title && s.title.includes('طلب استثمار جديد'))
-      );
-      if (idx !== -1) {
-        openServiceModal(idx);
-        return;
+      } catch (e) {
+        try {
+          openServiceModal(targetId);
+          return;
+        } catch (err) {}
       }
     }
   }
 
   switchPortalTab('services');
-} 
+}
 function onLandTypeChange() {
   const landTypeEl = document.getElementById('calcLandType');
   const sectorEl = document.getElementById('calcSector');
