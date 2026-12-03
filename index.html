@@ -475,8 +475,7 @@ background: #FAFBFB;
 
 
 
-<button type="button" onclick="switchPortalTab('services')" class="w-full py-2.5 px-4 rounded-xl bg-madayn-burgundy hover:bg-madayn-burgundy-dark text-white text-xs sm:text-sm font-extrabold transition-colors flex items-center justify-center gap-2">
-<span>الانتقال لخدمات مسار لبدء طلب الاستثمار</span>
+<button type="button" onclick="openNewInvestmentModal()" class="w-full py-2.5 px-4 rounded-xl bg-madayn-purple hover:bg-madayn-burgundy text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-all"><span>الانتقال لخدمات مسار لبدء طلب الاستثمار</span>
 <i class="fa-solid fa-arrow-left text-madayn-peach"></i>
 </button>
 </div>
@@ -2210,6 +2209,32 @@ function handleConciergeSubmit(event) {
     appendConciergeMessage('bot', reply.html, reply.ctaText, reply.ctaAction);
   }, 150);
 }
+   function openNewInvestmentModal() {
+  if (typeof openServiceModal === 'function') {
+    if (Array.isArray(window.SERVICES_DATA)) {
+      const idx = window.SERVICES_DATA.findIndex((s) =>
+        (s.id && String(s.id).includes('investment')) ||
+        (s.title && s.title.includes('طلب استثمار جديد'))
+      );
+      if (idx !== -1) {
+        openServiceModal(idx);
+        return;
+      }
+    }
+    if (typeof SERVICES !== 'undefined' && Array.isArray(SERVICES)) {
+      const idx = SERVICES.findIndex((s) =>
+        (s.id && String(s.id).includes('investment')) ||
+        (s.title && s.title.includes('طلب استثمار جديد'))
+      );
+      if (idx !== -1) {
+        openServiceModal(idx);
+        return;
+      }
+    }
+  }
+
+  switchPortalTab('services');
+} 
 function onLandTypeChange() {
   const landTypeEl = document.getElementById('calcLandType');
   const sectorEl = document.getElementById('calcSector');
