@@ -418,26 +418,26 @@ background: #FAFBFB;
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
 <!-- مدخلات الحاسبة -->
 <div class="lg:col-span-7 space-y-4">
+    <div>
+<label for="calcLandType" class="block text-xs font-extrabold text-madayn-purple mb-1.5">نوع استخدام الأرض</label>
+<select id="calcLandType" onchange="onLandTypeChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:border-madayn-purple focus:outline-none"><option value="industrial">صناعي (الحد الأدنى 5,000 م²)</option>
+<option value="logistics">خدمي / لوجستي (الحد الأدنى 2,000 م²)</option>
+</select>
+</div>
+
 <div>
 <label for="calcSector" class="block text-xs font-extrabold text-madayn-purple mb-1.5">القطاع الاستثماري المستهدف</label>
 <select id="calcSector" onchange="onSectorChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-madayn-purple focus:outline-none">
-<option value="oil_gas" data-type="industrial">قطاع النفط والغاز (صناعي)</option>
-<option value="building_materials" data-type="industrial">قطاع مواد البناء (صناعي)</option>
-<option value="manufacturing" data-type="industrial">قطاع الصناعات التحويلية (صناعي)</option>
-<option value="food" data-type="industrial">قطاع المواد الغذائية (صناعي)</option>
-<option value="light_medium" data-type="industrial">قطاع الصناعات الخفيفة والمتوسطة (صناعي)</option>
-<option value="logistics" data-type="logistics">قطاع المخازن والمستودعات والخدمات اللوجستية (خدمي / لوجستي)</option>
+<option value="oil_gas" data-type="industrial">قطاع النفط والغاز </option>
+<option value="building_materials" data-type="industrial">قطاع مواد البناء </option>
+<option value="manufacturing" data-type="industrial">قطاع الصناعات التحويلية </option>
+<option value="food" data-type="industrial">قطاع المواد الغذائية </option>
+<option value="light_medium" data-type="industrial">قطاع الصناعات الخفيفة والمتوسطة </option>
+<option value="logistics" data-type="logistics">قطاع المخازن التجارية العامة والمستودعات والخدمات اللوجستية (خدمي / لوجستي)</option>
 </select>
 </div>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<label for="calcLandType" class="block text-xs font-extrabold text-madayn-purple mb-1.5">نوع استخدام الأرض</label>
-<select id="calcLandType" onchange="calculateIbriCosts()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-madayn-purple focus:outline-none">
-<option value="industrial">صناعي (الحد الأدنى 5,000 م²)</option>
-<option value="logistics">خدمي / لوجستي (الحد الأدنى 2,000 م²)</option>
-</select>
-</div>
 
 <div>
 <label for="calcArea" class="block text-xs font-extrabold text-madayn-purple mb-1.5">المساحة المطلوبة (م²)</label>
@@ -2001,7 +2001,56 @@ btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn
 btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
 }
 }
+function onLandTypeChange() {
+  const landTypeEl = document.getElementById('calcLandType');
+  const sectorEl = document.getElementById('calcSector');
+  const areaEl = document.getElementById('calcArea');
+  if (!landTypeEl || !sectorEl || !areaEl) return;
 
+  const landType = landTypeEl.value;
+  sectorEl.innerHTML = '';
+
+  if (landType === 'industrial') {
+    const industrialSectors = [
+      { value: 'oil_gas', label: 'قطاع النفط والغاز' },
+      { value: 'building_materials', label: 'قطاع مواد البناء' },
+      { value: 'manufacturing', label: 'قطاع الصناعات التحويلية' },
+      { value: 'food', label: 'قطاع المواد الغذائية' },
+      { value: 'light_medium', label: 'قطاع الصناعات الخفيفة والمتوسطة' }
+    ];
+
+    industrialSectors.forEach((sec) => {
+      const opt = document.createElement('option');
+      opt.value = sec.value;
+      opt.setAttribute('data-type', 'industrial');
+      opt.textContent = sec.label;
+      sectorEl.appendChild(opt);
+    });
+
+    if (Number(areaEl.value) < 5000) {
+      areaEl.value = 5000;
+    }
+  } else {
+    const logisticsSectors = [
+      { value: 'logistics', label: 'قطاع المخازن والمستودعات والخدمات اللوجستية' },
+      { value: 'warehouses', label: 'قطاع المستودعات والمخازن التجارية العامة' }
+    ];
+
+    logisticsSectors.forEach((sec) => {
+      const opt = document.createElement('option');
+      opt.value = sec.value;
+      opt.setAttribute('data-type', 'logistics');
+      opt.textContent = sec.label;
+      sectorEl.appendChild(opt);
+    });
+
+    if (Number(areaEl.value) > 5000 || Number(areaEl.value) < 2000) {
+      areaEl.value = 2000;
+    }
+  }
+
+  calculateIbriCosts();
+}
 function onSectorChange() {
 const sectorEl = document.getElementById('calcSector');
 const landTypeEl = document.getElementById('calcLandType');
