@@ -2202,8 +2202,7 @@ if (mapPanel) {
     if (btnConcierge) btnConcierge.className = activeBtnClass;
     btnServices.className = inactiveBtnClass;
     btnCalc.className = inactiveBtnClass;
-  } else {
-    calcPanel.style.setProperty('display', 'none', 'important');
+} else if (tab === 'services') {    calcPanel.style.setProperty('display', 'none', 'important');
     calcPanel.classList.add('hidden');
     if (conciergePanel) {
       conciergePanel.style.setProperty('display', 'none', 'important');
@@ -2248,7 +2247,28 @@ if (mapPanel) {
         btnServices.className = inactiveBtnClass;
         btnCalc.className = inactiveBtnClass;
         if (btnConcierge) btnConcierge.className = inactiveBtnClass;
-}
+} else {
+        servicesPanel.style.setProperty('display', 'none', 'important');
+        servicesPanel.classList.add('hidden');
+        if (servicesGrid) {
+          servicesGrid.style.setProperty('display', 'none', 'important');
+          servicesGrid.classList.add('hidden');
+        }
+        calcPanel.style.setProperty('display', 'none', 'important');
+        calcPanel.classList.add('hidden');
+        if (conciergePanel) {
+          conciergePanel.style.setProperty('display', 'none', 'important');
+          conciergePanel.classList.add('hidden');
+        }
+        if (mapPanel) {
+          mapPanel.style.setProperty('display', 'none', 'important');
+          mapPanel.classList.add('hidden');
+        }
+        btnServices.className = inactiveBtnClass;
+        btnCalc.className = inactiveBtnClass;
+        if (btnConcierge) btnConcierge.className = inactiveBtnClass;
+        if (btnMap) btnMap.className = inactiveBtnClass;
+      }
    const MAP_SECTORS_DATA = {
         all: {
           badge: 'المرحلة الأولى — 5 قطاعات استثمارية',
