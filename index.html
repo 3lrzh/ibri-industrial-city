@@ -411,8 +411,7 @@ background: #FAFBFB;
 </span>
 <h3 class="text-xl font-extrabold text-madayn-purple">حاسبة التكاليف والرسوم التقديرية — مدينة عبري الصناعية</h3>
 <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-تحتسب الإيجار السنوي مع حافز تخفيض 50% لأول 5 سنوات، والرسم المساحي، واعتماد الخرائط، وشهادة مزاولة النشاط.
-</p>
+تحتسب الإيجار السنوي مع حافز تخفيض 50% لأول 5 سنوات حسب المساحة المطلوبة</p>
 </div>
 </div>
 
@@ -448,12 +447,10 @@ background: #FAFBFB;
 
 <div id="calcAreaNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs font-semibold text-amber-900"></div>
 
-<label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
-<input type="checkbox" id="calcResubmit" onchange="calculateIbriCosts()" class="w-4 h-4 rounded border-slate-300 text-madayn-burgundy focus:ring-madayn-burgundy">
-<span class="text-xs font-bold text-slate-700">
-تضمين إعادة مراجعة الرسومات الهندسية للمرة الثانية (75 بيسة / م² بحد أدنى 100 ر.ع)
-</span>
-</label>
+<div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed">
+  <span class="font-bold text-madayn-purple">ملاحظة:</span>
+  تحتسب هذه الحاسبة <strong>الإيجار السنوي للأرض</strong> فقط. تُحتسب الرسوم الأخرى (الرسم المساحي، اعتماد الخرائط حسب مساحة البناء، وشهادة مزاولة النشاط) وفق ضوابطها المستقلة.
+</div>
 </div>
 
 <!-- ملخص النتائج -->
@@ -469,25 +466,7 @@ background: #FAFBFB;
 <span id="resRentStandard" class="font-bold text-slate-700">0.000 ر.ع</span>
 </div>
 
-<div class="flex items-center justify-between py-1.5 border-b border-slate-200/80">
-<span class="text-slate-600 font-semibold">الرسم المساحي للكروكي (30 بيسة / م²):</span>
-<span id="resSurveyFee" class="font-bold text-slate-800">0.000 ر.ع</span>
-</div>
 
-<div class="flex items-center justify-between py-1.5 border-b border-slate-200/80">
-<span class="text-slate-600 font-semibold">مراجعة واعتماد الخرائط الهندسية:</span>
-<span id="resDrawingFee" class="font-bold text-slate-800">0.000 ر.ع</span>
-</div>
-
-<div id="resResubmitRow" class="hidden flex items-center justify-between py-1.5 border-b border-slate-200/80">
-<span class="text-slate-600 font-semibold">إعادة مراجعة الرسومات (المرة الثانية):</span>
-<span id="resResubmitFee" class="font-bold text-slate-800">0.000 ر.ع</span>
-</div>
-
-<div class="flex items-center justify-between py-1.5">
-<span class="text-slate-600 font-semibold">شهادة مزاولة النشاط السنوية:</span>
-<span id="resLicenseFee" class="font-extrabold text-madayn-burgundy">0.000 ر.ع</span>
-</div>
 </div>
 
 <div class="pt-3 border-t border-madayn-purple/15 space-y-2">
@@ -2087,26 +2066,14 @@ licenseFee = area <= 5000 ? 400 : 800;
 licenseFee = area <= 5000 ? 800 : 1800;
 }
 
-const annualOperationalTotal = rentDiscounted + licenseFee;
-
+const fiveYearTotalRent = rentDiscounted * 5;
 document.getElementById('resRentDiscounted').textContent = formatOMR(rentDiscounted);
 document.getElementById('resRentStandard').textContent = formatOMR(rentStandard);
-document.getElementById('resSurveyFee').textContent = formatOMR(surveyFee);
-document.getElementById('resDrawingFee').textContent = formatOMR(drawingFee);
-document.getElementById('resLicenseFee').textContent = formatOMR(licenseFee);
-document.getElementById('resAnnualTotal').textContent = formatOMR(annualOperationalTotal);
+document.getElementById('resAnnualTotal').textContent = formatOMR(fiveYearTotalRent);
 
-const resubmitRow = document.getElementById('resResubmitRow');
-const resubmitVal = document.getElementById('resResubmitFee');
-if (resubmitRow && resubmitVal) {
-if (hasResubmit) {
-resubmitRow.classList.remove('hidden');
-resubmitVal.textContent = formatOMR(resubmitFee);
-} else {
-resubmitRow.classList.add('hidden');
 }
 }
-}
+
 
 document.addEventListener('DOMContentLoaded', calculateIbriCosts);
 window.addEventListener('DOMContentLoaded', () => {
