@@ -2349,9 +2349,9 @@ if (mapPanel) {
         switchPortalTab('calculator');
         const sectorSelect = document.getElementById('calcSector') || document.getElementById('sectorSelect');
         if (sectorSelect && info.calcSector) {
-          const matchingOption = Array.from(sectorSelect.options).find((opt) =>
-            opt.value.toLowerCase().includes(info.calcSector)
-          );
+         const matchingOption = Array.from(sectorSelect.options).find(opt =>
+  opt.value.toLowerCase().includes(info.calcSector)
+);
           if (matchingOption) {
             sectorSelect.value = matchingOption.value;
             sectorSelect.dispatchEvent(new Event('change', { bubbles: true }));
