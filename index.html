@@ -2004,6 +2004,9 @@ btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-pur
 btnServices.className = 'px-4 py-2.5 rounded-xl text-sm font-extrabold bg-madayn-surface hover:bg-slate-200/70 text-madayn-purple transition-all flex items-center gap-2';
 
 calculateIbriCosts();
+    setTimeout(() => {
+calcPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}, 50);
 } else {
 calcPanel.style.display = 'none';
 calcPanel.classList.add('hidden');
