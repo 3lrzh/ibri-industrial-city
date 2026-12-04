@@ -1670,31 +1670,49 @@ function applyPhase1MapLanguage() {
     }
     const currentData = sectorCardI18n[activeKey] || sectorCardI18n.all;
 
-    panel.querySelectorAll('h2, h3, h4, p, span, button, a').forEach((el) => {
-      if (el.children.length > 0) return;
-      const t0 = el.textContent.trim();
-      if (t0 === 'خريطة الفرص الاستثمارية والقطع الجاهزة — المرحلة الأولى' || t0 === 'Investment Opportunities & Ready Plots Map — Phase 1') {
-        el.textContent = isEn ? 'Investment Opportunities & Ready Plots Map — Phase 1' : 'خريطة الفرص الاستثمارية والقطع الجاهزة — المرحلة الأولى';
-      } else if (t0 === 'قطع شاغرة' || t0 === 'Vacant Plots') {
-        el.textContent = isEn ? 'Vacant Plots' : 'قطع شاغرة';
-      } else if (t0.includes('غير شاغرة') || t0.includes('Occupied / Leased')) {
-        el.textContent = isEn ? 'Occupied / Leased (Dark)' : 'غير شاغرة / مستثمرة (لون غامق)';
-      } else if (t0.includes('توجد قطع شاغرة') || t0.includes('Vacant & available plots exist') || t0.includes('متابعة حسب حالة القطع') || t0.includes('Reviewed by plot status')) {
-        el.textContent = currentData.status;
-      } else if (t0.includes('البنية الأساسية والمزايا') || t0.includes('Infrastructure & Advantages')) {
-        el.textContent = isEn ? 'Infrastructure & Advantages:' : 'البنية الأساسية والمزايا:';
-      } else if (t0.startsWith('بنية أساسية كاملة مجهزة') || t0.startsWith('Full infrastructure ready')) {
-        el.textContent = isEn
-          ? 'Full infrastructure ready with utilities, plus 50% rent reduction for the first 5 years and instant cost estimation.'
-          : 'بنية أساسية كاملة مجهزة بكافة الخدمات مثل الطرق، الشبكات، الكهرباء، المياه وغيرها، مع إمكانية التقدير المالي الفوري.';
-      } else if (t0 === 'احسب التكلفة في الحاسبة' || t0 === 'Calculate Cost in Calculator') {
-        el.textContent = isEn ? 'Calculate Cost in Calculator' : 'احسب التكلفة في الحاسبة';
-      } else if (t0 === 'تقديم طلب استثمار جديد' || t0 === 'Submit New Investment Request') {
-        el.textContent = isEn ? 'Submit New Investment Request' : 'تقديم طلب استثمار جديد';
-      } else if (el.tagName === 'SPAN' && t0.length < 60 && (t0.includes('المرحلة الأولى') || t0.includes('Phase 1') || t0.includes('Sector') || t0.includes('قطاع'))) {
-        el.textContent = currentData.badge;
-      }
-    });
+    const translateLeafOrIconText = (rootEl) => {
+      rootEl.querySelectorAll('h2, h3, h4, p, span, button, a').forEach((el) => {
+        const textNodes = [...el.childNodes].filter(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0);
+        const targetNode = textNodes[textNodes.length - 1] || (el.children.length === 0 ? el : null);
+        if (!targetNode) return;
+
+        const raw = targetNode.textContent;
+        const t0 = raw.trim();
+        const setText = (val) => {
+          targetNode.textContent = raw.replace(t0, val);
+        };
+
+        if (t0 === 'مستشار الاستثمار الذكي' || t0 === 'Smart Investment Advisor') {
+          setText(isEn ? 'Smart Investment Advisor' : 'مستشار الاستثمار الذكي');
+        } else if (t0 === 'حاسبة التكاليف والجدوى التقديرية' || t0 === 'Cost & Feasibility Calculator') {
+          setText(isEn ? 'Cost & Feasibility Calculator' : 'حاسبة التكاليف والجدوى التقديرية');
+        } else if (t0 === 'خريطة الفرص الاستثمارية' || t0 === 'Investment Opportunities Map') {
+          setText(isEn ? 'Investment Opportunities Map' : 'خريطة الفرص الاستثمارية');
+        } else if (t0 === 'خريطة الفرص الاستثمارية والقطع الجاهزة — المرحلة الأولى' || t0 === 'Investment Opportunities & Ready Plots Map — Phase 1') {
+          setText(isEn ? 'Investment Opportunities & Ready Plots Map — Phase 1' : 'خريطة الفرص الاستثمارية والقطع الجاهزة — المرحلة الأولى');
+        } else if (t0 === 'قطع شاغرة' || t0 === 'Vacant Plots') {
+          setText(isEn ? 'Vacant Plots' : 'قطع شاغرة');
+        } else if (t0.includes('غير شاغرة') || t0.includes('Occupied / Leased')) {
+          setText(isEn ? 'Occupied / Leased (Dark)' : 'غير شاغرة / مستثمرة (لون غامق)');
+        } else if (t0.includes('توجد قطع شاغرة') || t0.includes('Vacant & available plots exist') || t0.includes('متابعة حسب حالة القطع') || t0.includes('Reviewed by plot status')) {
+          setText(currentData.status);
+        } else if (t0.includes('البنية الأساسية والمزايا') || t0.includes('Infrastructure & Advantages')) {
+          setText(isEn ? 'Infrastructure & Advantages:' : 'البنية الأساسية والمزايا:');
+        } else if (t0.startsWith('بنية أساسية كاملة مجهزة') || t0.startsWith('Full infrastructure ready')) {
+          setText(isEn
+            ? 'Full infrastructure ready with utilities, plus 50% rent reduction for the first 5 years and instant cost estimation.'
+            : 'بنية أساسية كاملة مجهزة بكافة الخدمات مثل الطرق، الشبكات، الكهرباء، المياه وغيرها، مع إمكانية التقدير المالي الفوري.');
+        } else if (t0 === 'احسب التكلفة في الحاسبة' || t0 === 'Calculate Cost in Calculator') {
+          setText(isEn ? 'Calculate Cost in Calculator' : 'احسب التكلفة في الحاسبة');
+        } else if (t0 === 'تقديم طلب استثمار جديد' || t0 === 'Submit New Investment Request') {
+          setText(isEn ? 'Submit New Investment Request' : 'تقديم طلب استثمار جديد');
+        } else if (el.tagName === 'SPAN' && t0.length < 60 && (t0.includes('المرحلة الأولى') || t0.includes('Phase 1') || t0.includes('Sector') || t0.includes('قطاع'))) {
+          setText(currentData.badge);
+        }
+      });
+    };
+
+    translateLeafOrIconText(document.body);
 
     const calcBtn = [...panel.querySelectorAll('button, a')].find(el =>
       el.textContent.includes('احسب التكلفة') || el.textContent.includes('Calculate Cost')
