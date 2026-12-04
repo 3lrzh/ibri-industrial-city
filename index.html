@@ -1542,7 +1542,145 @@ return targetRaw;
                 displayDocs: srv.docs || []
             };
         }
+function applyPhase1MapLanguage() {
+  const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+  const panel = document.getElementById('tabPanelMap');
+  if (!panel) return;
 
+  const pins = {
+    'mapPin-building-material': isEn ? { text: 'Building Materials', title: 'Building Materials Sector' } : { text: 'مواد البناء', title: 'قطاع مواد البناء' },
+    'mapPin-manufacturing': isEn ? { text: 'Manufacturing', title: 'Manufacturing Sector' } : { text: 'الصناعات التحويلية', title: 'قطاع الصناعات التحويلية' },
+    'mapPin-food': isEn ? { text: 'Food Products', title: 'Food Products Sector' } : { text: 'المواد الغذائية', title: 'قطاع المواد الغذائية' },
+    'mapPin-oil-gas': isEn ? { text: 'Oil & Gas', title: 'Oil & Gas Sector' } : { text: 'النفط والغاز', title: 'قطاع النفط والغاز' },
+    'mapPin-warehouses': isEn ? { text: 'Warehouses', title: 'Commercial Warehouses Sector' } : { text: 'المخازن التجارية', title: 'قطاع المخازن التجارية' }
+  };
+
+  Object.entries(pins).forEach(([id, item]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = item.text;
+      el.setAttribute('title', item.title);
+    }
+  });
+
+  const filterLabels = {
+    'all': isEn ? 'All (5 Sectors)' : 'الكل (5 قطاعات)',
+    'warehouses': isEn ? 'Warehouses Sector' : 'قطاع المخازن التجارية',
+    'building-material': isEn ? 'Building Materials Sector' : 'قطاع مواد البناء',
+    'food': isEn ? 'Food Products Sector' : 'قطاع المواد الغذائية',
+    'manufacturing': isEn ? 'Manufacturing Sector' : 'قطاع الصناعات التحويلية',
+    'oil-gas': isEn ? 'Oil & Gas Sector' : 'قطاع النفط والغاز'
+  };
+
+  panel.querySelectorAll('button').forEach((btn) => {
+    const oc = btn.getAttribute('onclick') || '';
+    const match = oc.match(/selectMapSector\(['"]([^'"]+)['"]\)/);
+    if (match && filterLabels[match[1]]) btn.textContent = filterLabels[match[1]];
+  });
+
+  const sectorCardI18n = {
+    'all': {
+      badge: isEn ? 'Phase 1 — 5 Investment Sectors' : 'المرحلة الأولى — 5 قطاعات استثمارية',
+      status: isEn ? 'Vacant & available plots exist' : 'توجد قطع شاغرة وفاتحة',
+      title: isEn ? 'Investment Opportunities in Ibri Industrial City' : 'الفرص الاستثمارية في مدينة عبري الصناعية',
+      desc: isEn
+        ? 'Integrated infrastructure covering roads, utility networks, electricity, water, and support services. Dark-shaded plots are non-vacant/leased, and lighter plots are available/vacant.'
+        : 'بنية أساسية متكاملة تشمل الطرق، الشبكات، الكهرباء، المياه والخدمات المساندة. القطع ذات اللون الغامق غير شاغرة/مستثمرة، والقطع الفاتحة شاغرة.'
+    },
+    'warehouses': {
+      badge: isEn ? 'Commercial Warehouses Sector' : 'قطاع المخازن التجارية',
+      status: isEn ? 'Reviewed by plot status (light = vacant)' : 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+      title: isEn ? 'Commercial Warehouses & Storage Sector' : 'قطاع المخازن التجارية والأنشطة التخزينية',
+      desc: isEn
+        ? 'Dedicated to commercial storage, logistics distribution, and general warehousing with full road and utility access.'
+        : 'مخصص للأنشطة التخزينية والمخازن التجارية ضمن بنية أساسية كاملة (طرق، شبكات، كهرباء، مياه). القطع ذات اللون الغامق غير شاغرة/مستثمرة.'
+    },
+    'building-material': {
+      badge: isEn ? 'Building Materials Sector' : 'قطاع مواد البناء',
+      status: isEn ? 'Reviewed by plot status (light = vacant)' : 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+      title: isEn ? 'Building & Construction Materials Sector' : 'قطاع مواد البناء والإنشاءات',
+      desc: isEn
+        ? 'Supports construction material production, processing, and supply within Phase 1 industrial plots.'
+        : 'مخصص لأنشطة ومواد البناء والإنشاءات ضمن المرحلة الأولى للمدينة الصناعية.'
+    },
+    'food': {
+      badge: isEn ? 'Food Products Sector' : 'قطاع المواد الغذائية',
+      status: isEn ? 'Reviewed by plot status (light = vacant)' : 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+      title: isEn ? 'Food Industries & Processing Sector' : 'قطاع المواد الغذائية والصناعات الغذائية',
+      desc: isEn
+        ? 'Designed for food manufacturing, packaging, cold/dry storage, and regional distribution.'
+        : 'مخصص للأنشطة الغذائية والتصنيع والتخزين والتوزيع.'
+    },
+    'manufacturing': {
+      badge: isEn ? 'Manufacturing Sector' : 'قطاع الصناعات التحويلية',
+      status: isEn ? 'Reviewed by plot status (light = vacant)' : 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+      title: isEn ? 'Manufacturing Industries Sector' : 'قطاع الصناعات التحويلية',
+      desc: isEn
+        ? 'Supports light and medium manufacturing industries with ready infrastructure and investor services.'
+        : 'مخصص للصناعات التحويلية والأنشطة الإنتاجية المتنوعة.'
+    },
+    'oil-gas': {
+      badge: isEn ? 'Oil & Gas Sector' : 'قطاع النفط والغاز',
+      status: isEn ? 'Reviewed by plot status (light = vacant)' : 'متابعة حسب حالة القطع (الفاتحة شاغرة)',
+      title: isEn ? 'Oil & Gas Services & Products Sector' : 'قطاع خدمات ومنتجات النفط والغاز',
+      desc: isEn
+        ? 'Dedicated to services, equipment, and supporting activities serving the oil and gas value chain.'
+        : 'مخصص للأنشطة والخدمات الداعمة لقطاع النفط والغاز.'
+    }
+  };
+
+  let activeKey = 'all';
+  const activeFilterBtn = [...panel.querySelectorAll('button')].find(b =>
+    (b.className || '').includes('bg-madayn-purple') || (b.className || '').includes('bg-madayn-green')
+  );
+  if (activeFilterBtn) {
+    const m = (activeFilterBtn.getAttribute('onclick') || '').match(/selectMapSector\(['"]([^'"]+)['"]\)/);
+    if (m && sectorCardI18n[m[1]]) activeKey = m[1];
+  }
+  const currentData = sectorCardI18n[activeKey] || sectorCardI18n.all;
+
+  panel.querySelectorAll('h2, h3, h4, p, span, button, a').forEach((el) => {
+    const t0 = el.textContent.trim();
+    if (t0 === 'خريطة الفرص الاستثمارية والقطع الجاهزة — المرحلة الأولى' || t0 === 'Investment Opportunities & Ready Plots Map — Phase 1') {
+      el.textContent = isEn ? 'Investment Opportunities & Ready Plots Map — Phase 1' : 'خريطة الفرص الاستثمارية والقطع الجاهزة — المرحلة الأولى';
+    } else if (t0 === 'قطع شاغرة' || t0 === 'Vacant Plots') {
+      el.textContent = isEn ? 'Vacant Plots' : 'قطع شاغرة';
+    } else if (t0.includes('غير شاغرة') || t0.includes('Occupied / Leased')) {
+      el.textContent = isEn ? 'Occupied / Leased (Dark)' : 'غير شاغرة / مستثمرة (لون غامق)';
+    } else if (t0.includes('توجد قطع شاغرة') || t0.includes('Vacant & available plots exist') || t0.includes('متابعة حسب حالة القطع') || t0.includes('Reviewed by plot status')) {
+      el.textContent = currentData.status;
+    } else if (t0.includes('البنية الأساسية والمزايا') || t0.includes('Infrastructure & Advantages')) {
+      el.textContent = isEn ? 'Infrastructure & Advantages' : 'البنية الأساسية والمزايا';
+    } else if (t0.startsWith('بنية أساسية كاملة مجهزة') || t0.startsWith('Full infrastructure ready')) {
+      el.textContent = isEn
+        ? 'Full infrastructure ready with utilities, plus 50% rent reduction for the first 5 years and instant cost estimation.'
+        : 'بنية أساسية كاملة مجهزة بكافة الخدمات مثل الطرق، الشبكات، الكهرباء، المياه وغيرها، مع إمكانية التقدير المالي الفوري.';
+    } else if (t0 === 'احسب التكلفة في الحاسبة' || t0 === 'Calculate Cost in Calculator') {
+      el.textContent = isEn ? 'Calculate Cost in Calculator' : 'احسب التكلفة في الحاسبة';
+    } else if (t0 === 'تقديم طلب استثمار جديد' || t0 === 'Submit New Investment Request') {
+      el.textContent = isEn ? 'Submit New Investment Request' : 'تقديم طلب استثمار جديد';
+    } else if (el.tagName === 'SPAN' && t0.length < 60 && (t0.includes('المرحلة الأولى') || t0.includes('Phase 1') || t0.includes('Sector') || t0.includes('قطاع'))) {
+      el.textContent = currentData.badge;
+    }
+  });
+
+  const calcBtn = [...panel.querySelectorAll('button, a')].find(el =>
+    el.textContent.includes('احسب التكلفة') || el.textContent.includes('Calculate Cost')
+  );
+  const sideCard = calcBtn ? calcBtn.closest('div.bg-white, div.rounded-2xl, div.border') || calcBtn.parentElement?.parentElement : null;
+  if (sideCard) {
+    const h = sideCard.querySelector('h3, h4');
+    const descP = [...sideCard.querySelectorAll('p')].find(p =>
+      !p.textContent.includes('البنية الأساسية') &&
+      !p.textContent.includes('Infrastructure') &&
+      !p.textContent.includes('بنية أساسية كاملة') &&
+      !p.textContent.includes('Full infrastructure') &&
+      p.textContent.trim().length > 20
+    );
+    if (h) h.textContent = currentData.title;
+    if (descP) descP.textContent = currentData.desc;
+  }
+}
         function applyLanguageUI() {
             const isEn = currentLang === 'en';
             document.documentElement.lang = isEn ? 'en' : 'ar';
@@ -1581,6 +1719,7 @@ return targetRaw;
                     el.href = buildLocalizedUrl('https://madayn.om/');
                 }
             });
+           if (typeof applyPhase1MapLanguage === 'function') applyPhase1MapLanguage(); 
         }
 
         function toggleLanguage() {
