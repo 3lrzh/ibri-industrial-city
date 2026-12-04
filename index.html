@@ -414,51 +414,137 @@ background: #FAFBFB;
 
     <!-- المساحة القابلة للتكبير والسحب بالماوس واللمس -->
    <div id="mapZoomCanvas"
-     class="relative w-full origin-center cursor-grab active:cursor-grabbing bg-[#181424] rounded-2xl overflow-hidden"
-     style="transform: translate(0px, 0px) scale(1);">
-  <img src="images/masterplan-outline.svg"
-       alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
-       class="w-full h-auto block mx-auto pointer-events-none" />
+     class="relative w-full min-h-[540px] origin-center cursor-grab active:cursor-grabbing rounded-2xl overflow-hidden border border-slate-700/70 shadow-2xl"
+     style="background: radial-gradient(circle at 55% 45%, #132a33 0%, #0b161d 65%, #070e13 100%); transform: translate(0px, 0px) scale(1);">
 
-  <!-- مواد البناء (03) -->
-  <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')"
-          title="قطاع مواد البناء"
-          class="map-pin z-20 absolute top-[19%] left-[41%] -translate-x-1/2 -translate-y-1/2">
-    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-    <span>مواد البناء</span>
-  </button>
+  <style>
+    /* إصلاح وضوح نصوص أزرار الفلاتر */
+    .ibri-filter-bar button,
+    [data-sector-filter],
+    .sector-filter-btn {
+      color: #f8fafc !important;
+    }
 
-  <!-- الاستخدام المختلط (05) -->
-  <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')"
-          title="قطاع الاستخدام المختلط"
-          class="map-pin z-20 absolute top-[28%] left-[41%] -translate-x-1/2 -translate-y-1/2">
-    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-    <span>الاستخدام المختلط</span>
-  </button>
+    /* ستايل البلوكات المتجهة المضيئة بأسلوب الصورة المرجعية */
+    .live-block {
+      fill-opacity: 0.14;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill-opacity 0.22s ease, stroke-width 0.22s ease, filter 0.22s ease;
+    }
+    .live-block:hover,
+    .live-block.is-selected {
+      fill-opacity: 0.36;
+      stroke-width: 3;
+    }
 
-  <!-- النفط والغاز (06) -->
-  <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')"
-          title="قطاع النفط والغاز"
-          class="map-pin z-20 absolute top-[38%] left-[41%] -translate-x-1/2 -translate-y-1/2">
-    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-    <span>النفط والغاز</span>
-  </button>
+    .block-light {
+      fill: #3b82f6;
+      stroke: #60a5fa;
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.45));
+    }
+    .block-logistics {
+      fill: #f59e0b;
+      stroke: #fbbf24;
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+    }
+    .block-building {
+      fill: #0ea5e9;
+      stroke: #38bdf8;
+      filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.45));
+    }
+    .block-food {
+      fill: #22c55e;
+      stroke: #4ade80;
+      filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.45));
+    }
+    .block-oilgas {
+      fill: #f97316;
+      stroke: #fb923c;
+      filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.45));
+    }
 
-  <!-- المواد الغذائية (04) -->
-  <button type="button" id="mapPin-food" onclick="selectMapSector('food')"
-          title="قطاع المواد الغذائية"
-          class="map-pin z-20 absolute top-[32%] left-[55%] -translate-x-1/2 -translate-y-1/2">
-    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-    <span>المواد الغذائية</span>
-  </button>
+    .block-label {
+      fill: #f8fafc;
+      font-size: 15px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .block-sublabel {
+      fill: #cbd5e1;
+      font-size: 11px;
+      font-weight: 500;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+  </style>
 
-  <!-- اللوجستيات (02) -->
-  <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')"
-          title="قطاع اللوجستيات والمخازن"
-          class="map-pin z-20 absolute top-[69%] left-[40%] -translate-x-1/2 -translate-y-1/2">
-    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-    <span>اللوجستيات (02)</span>
-  </button>
+  <!-- خريطة البلوكات المتجهة التفاعلية (Phase 1) -->
+  <svg id="ibriLiveBlocksSvg"
+       viewBox="0 0 1000 650"
+       preserveAspectRatio="xMidYMid meet"
+       class="w-full h-[540px] block select-none">
+
+    <!-- شبكة طرق وبنية تحتية خفيفة في الخلفية -->
+    <g stroke="#294857" stroke-width="1.2" fill="none" opacity="0.65">
+      <rect x="170" y="70" width="660" height="510" rx="18" />
+      <line x1="170" y1="335" x2="830" y2="335" stroke-width="4" stroke="#1e3642" />
+      <line x1="515" y1="70" x2="515" y2="580" stroke-width="4" stroke="#1e3642" />
+    </g>
+
+    <!-- قطاع الصناعات الخفيفة (Light Industry) -->
+    <g onclick="selectMapSector('manufacturing')">
+      <rect x="240" y="135" width="210" height="155" rx="12" class="live-block block-light" data-sector="manufacturing" />
+      <rect x="268" y="162" width="154" height="100" rx="8" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none" />
+      <text x="345" y="204" class="block-label">Light Industry</text>
+      <text x="345" y="225" class="block-sublabel">الصناعات الخفيفة</text>
+    </g>
+
+    <!-- قطاع اللوجستيات (Logistics) -->
+    <g onclick="selectMapSector('warehouses')">
+      <rect x="475" y="105" width="215" height="165" rx="12" class="live-block block-logistics" data-sector="warehouses" />
+      <text x="582" y="180" class="block-label">Logistics</text>
+      <text x="582" y="201" class="block-sublabel">التخزين واللوجستيات</text>
+    </g>
+
+    <!-- قطاع مواد البناء (Building Materials) -->
+    <g onclick="selectMapSector('building-material')">
+      <rect x="535" y="295" width="135" height="115" rx="10" class="live-block block-building" data-sector="building-material" />
+      <text x="602" y="346" class="block-label">Building</text>
+      <text x="602" y="365" class="block-label">Materials</text>
+    </g>
+
+    <!-- قطاع النفط والغاز (Oil & Gas) -->
+    <g onclick="selectMapSector('oil-gas')">
+      <rect x="575" y="422" width="195" height="52" rx="8" class="live-block block-oilgas" data-sector="oil-gas" />
+      <text x="672" y="448" class="block-label">Oil &amp; Gas</text>
+
+      <rect x="550" y="484" width="185" height="54" rx="8" class="live-block block-oilgas" data-sector="oil-gas" />
+      <text x="642" y="511" class="block-label">Oil &amp; Gas</text>
+    </g>
+
+    <!-- قطاع المواد الغذائية (Food) -->
+    <g onclick="selectMapSector('food')">
+      <rect x="330" y="365" width="185" height="175" rx="12" class="live-block block-food" data-sector="food" />
+      <text x="422" y="445" class="block-label">Food</text>
+      <text x="422" y="466" class="block-sublabel">الصناعات الغذائية</text>
+    </g>
+  </svg>
+
+  <!-- مفتاح الألوان (Legend) في أسفل اليمين مثل الصورة المرجعية -->
+  <div class="hidden sm:block absolute bottom-4 right-4 z-20 rounded-xl bg-slate-950/85 border border-slate-700/80 px-3.5 py-2.5 text-xs text-slate-200 backdrop-blur-md">
+    <div class="font-bold text-slate-100 mb-1.5">Legend / القطاعات</div>
+    <div class="space-y-1">
+      <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500 inline-block"></span><span>Light Industry</span></div>
+      <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span><span>Logistics</span></div>
+      <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400 inline-block"></span><span>Building Materials</span></div>
+      <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-green-500 inline-block"></span><span>Food Products</span></div>
+      <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500 inline-block"></span><span>Oil &amp; Gas</span></div>
+    </div>
+  </div>
 </div>
               <!-- بطاقة معلومات القطاع المختار -->
               <div id="mapSectorCard" class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
