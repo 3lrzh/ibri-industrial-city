@@ -2536,6 +2536,7 @@ if (mapPanel) {
         if (statusEl) statusEl.textContent = info.status;
         if (titleEl) titleEl.textContent = info.title;
         if (descEl) descEl.textContent = info.desc;
+          if (typeof applyPhase1MapLanguage === 'function') applyPhase1MapLanguage();
       }
 
       function applyMapSectorToCalculator() {
