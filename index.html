@@ -1782,37 +1782,36 @@ function applyFullPageLanguage() {
     const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en') || document.documentElement.lang === 'en';
     if (typeof applyPhase1MapLanguage === 'function') applyPhase1MapLanguage();
 
-    const exactMap = {
-      'المساعد الاستعلامي التفاعلي': 'Interactive Inquiry Assistant',
-      'مستشار الاستثمار الذكي — مدينة عبري الصناعية': 'Smart Investment Advisor — Ibri Industrial City',
-      'استفسر عن الإيجارات وحافز خصم 50%، الحد الأدنى للمساحات، القطاعات المستهدفة وخدمات منصة مسار': 'Ask about lease rates, 50% discount incentive, minimum plot areas, target sectors, and Masar platform services',
-      'أسئلة شائعة بتغطية فورية': 'Instant-Coverage FAQs',
-      'الإيجار وحافز خصم 50%': 'Rent & 50% Discount',
-      'الحد الأدنى للمساحات': 'Minimum Plot Areas',
-      'القطاعات المستهدفة': 'Target Sectors',
-      'إباحة البناء وبدء الاستثمار': 'Building Permit & Launch',
-      'مستشار مدينة عبري الصناعية': 'Ibri Industrial City Advisor',
-      'استفسر عن الإيجار السنوي (أول 5 سنوات وبعدها)، حافز خصم 50%، الحد الأدنى لمساحات الأراضي الصناعية والخدمية/اللوجستية، القطاعات المعتمدة، والانتقال السريع للخدمات الإلكترونية في منصة مسار. اختر سؤالاً جاهزاً أو اكتب سؤالك بالتفصيل.': 'Ask about annual rent (first 5 years and after), the 50% discount incentive, minimum plot areas for industrial and service/logistics land, approved sectors, and quick access to e-services on Masar. Pick a ready question or type your question in detail.',
-      'أهلاً بك! يمكنني مساعدتك في معرفة تفاصيل الإيجار وحافز التخفيض (50% لأول 5 سنوات)، والحد الأدنى لمساحات الأراضي الصناعية والخدمية/اللوجستية والقطاعات المستهدفة وخدمات منصة مسار': 'Welcome! I can help you with lease details and the 50% reduction incentive (for the first 5 years), minimum plot areas for industrial and service/logistics land, target sectors, and Masar platform services',
-      'إرسال': 'Send',
-      'نوع استخدام الأرض': 'Land Use Type',
-      'القطاع الاستثماري المستهدف': 'Target Investment Sector',
-      'المساحة المطلوبة (م²)': 'Required Area (sqm)',
-      'لحساب الإيجار السنوي مع حافز تخفيض 50% لأول 5 سنوات حسب المساحة المطلوبة': 'Calculate annual rent with a 50% discount incentive for the first 5 years based on required area',
-      'الإيجار السنوي (أول 5 سنوات — خصم 50%)': 'Annual Rent (First 5 Years — 50% Discount)',
-      'الإيجار السنوي بعد 5 سنوات (السعر الأساسي)': 'Annual Rent After 5 Years (Base Rate)',
-      '← الانتقال لخدمات مسار لبدء طلب الاستثمار': '← Go to Masar Services to Start Investment Request',
-      'الانتقال لخدمات مسار لبدء طلب الاستثمار': 'Go to Masar Services to Start Investment Request'
-    };
-
-    const reverseMap = Object.fromEntries(Object.entries(exactMap).map(([ar, en]) => [en, ar]));
+    const pairList = [
+      ['المساعد الاستعلامي التفاعلي', 'Interactive Inquiry Assistant'],
+      ['مستشار الاستثمار الذكي', 'Smart Investment Advisor — Ibri Industrial City'],
+      ['استفسر عن الإيجارات وحافز خصم 50%', 'Ask about lease rates, 50% discount incentive, minimum plot areas, target sectors, and Masar platform services'],
+      ['أسئلة شائعة بتغطية فورية', 'Instant-Coverage FAQs'],
+      ['الإيجار وحافز خصم 50%', 'Rent & 50% Discount'],
+      ['الحد الأدنى للمساحات', 'Minimum Plot Areas'],
+      ['القطاعات المستهدفة', 'Target Sectors'],
+      ['إباحة البناء وبدء الاستثمار', 'Building Permit & Launch'],
+      ['مستشار مدينة عبري الصناعية', 'Ibri Industrial City Advisor'],
+      ['اختر سؤالاً جاهزاً أو اكتب سؤالك بالتفصيل', 'Ask about annual rent (first 5 years and after), the 50% discount incentive, minimum plot areas for industrial and service/logistics land, approved sectors, and quick access to e-services on Masar. Pick a ready question or type your question in detail.'],
+      ['أهلاً بك! يمكنني مساعدتك في معرفة تفاصيل الإيجار', 'Welcome! I can help you with lease details and the 50% reduction incentive (for the first 5 years), minimum plot areas for industrial and service/logistics land, target sectors, and Masar platform services'],
+      ['إرسال', 'Send'],
+      ['أداة التقدير المالي للمستثمر', 'Investor Financial Estimation Tool'],
+      ['حاسبة التكاليف والرسوم التقديرية', 'Estimated Costs & Fees Calculator — Ibri Industrial City'],
+      ['تحتسب الإيجار السنوي مع حافز تخفيض 50%', 'Calculates annual rent with a 50% discount incentive for the first 5 years based on required area'],
+      ['نوع استخدام الأرض', 'Land Use Type'],
+      ['القطاع الاستثماري المستهدف', 'Target Investment Sector'],
+      ['المساحة المطلوبة (م²)', 'Required Area (sqm)'],
+      ['الإيجار السنوي (أول 5 سنوات', 'Annual Rent (First 5 Years — 50% Discount)'],
+      ['الإيجار السنوي بعد 5 سنوات', 'Annual Rent After 5 Years (Base Rate)'],
+      ['الانتقال لخدمات مسار لبدء طلب الاستثمار', '← Go to Masar Services to Start Investment Request']
+    ];
 
     const walkAndTranslate = (root) => {
       if (!root) return;
 
       root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((inp) => {
         const ph = (inp.getAttribute('placeholder') || '').trim();
-        if (isEn && (ph.includes('اكتب استفسارك') || ph.includes('اكتب سؤالك'))) {
+        if (isEn && (ph.includes('اكتب استفسارك') || ph.includes('اكتب سؤالك') || ph.includes('استفسارك'))) {
           inp.setAttribute('placeholder', 'Type your inquiry here, e.g., What is the minimum industrial plot area or how do I submit an investment request?');
         } else if (!isEn && (ph.includes('Type your inquiry') || ph.includes('minimum industrial plot'))) {
           inp.setAttribute('placeholder', 'اكتب استفسارك هنا مثال: كم الحد الأدنى للأرض الصناعية أو كيف أقدم طلب استثمار جديد؟');
@@ -1850,19 +1849,29 @@ function applyFullPageLanguage() {
         const trimmed = raw.trim();
 
         if (isEn) {
-          if (exactMap[trimmed]) {
-            node.nodeValue = raw.replace(trimmed, exactMap[trimmed]);
-          } else if (trimmed.startsWith('ملاحظة:') || trimmed.includes('تحتسب هذه الحاسبة الإيجار السنوي للأرض فقط')) {
+          if (trimmed.includes('تحتسب هذه الحاسبة الإيجار السنوي للأرض فقط') || trimmed.startsWith('ملاحظة:')) {
             node.nodeValue = raw.replace(trimmed, 'Note: This calculator estimates annual land rent only, excluding other fees (surveying, drawing review, building permit, and activity license) according to approved schedules.');
-          } else if (trimmed.endsWith('ر.ع')) {
+            continue;
+          }
+          const hit = pairList.find(([ar]) => trimmed.includes(ar));
+          if (hit) {
+            node.nodeValue = raw.replace(trimmed, hit[1]);
+            continue;
+          }
+          if (trimmed.includes('ر.ع')) {
             node.nodeValue = raw.replace(/\s*ر\.ع/g, ' OMR');
           }
         } else {
-          if (reverseMap[trimmed]) {
-            node.nodeValue = raw.replace(trimmed, reverseMap[trimmed]);
-          } else if (trimmed.startsWith('Note:') && trimmed.includes('calculator estimates annual land rent only')) {
+          if (trimmed.includes('calculator estimates annual land rent only') || trimmed.startsWith('Note:')) {
             node.nodeValue = raw.replace(trimmed, 'ملاحظة: تحتسب هذه الحاسبة الإيجار السنوي للأرض فقط (لا تحتسب الرسوم الأخرى كالرسم المساحي، اعتماد الخرائط، إباحة البناء، وشهادة مزاولة النشاط) وفق اللوائح المعتمدة.');
-          } else if (trimmed.endsWith('OMR')) {
+            continue;
+          }
+          const hit = pairList.find(([, en]) => trimmed.includes(en));
+          if (hit) {
+            node.nodeValue = raw.replace(trimmed, hit[0]);
+            continue;
+          }
+          if (trimmed.includes('OMR')) {
             node.nodeValue = raw.replace(/\s*OMR/g, ' ر.ع');
           }
         }
