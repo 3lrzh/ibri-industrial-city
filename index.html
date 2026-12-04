@@ -430,7 +430,7 @@ background: #FAFBFB;
                 </div>
 
                 <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1.5 text-xs">
-                  <div class="font-bold text-madayn-purple">البنية الأساسية والمزايا:</div>
+                  <div id="mapInfraHeading" class="font-bold text-madayn-purple">:البنية الأساسية والمزايا</div>
                   <p class="text-slate-600 leading-relaxed">
                     بنية أساسية كاملة مجهزة بكافة الخدمات مثل الطرق، الشبكات، الكهرباء، المياه وغيرها، مع إمكانية التقدير المالي الفوري.
                   </p>
@@ -1711,7 +1711,8 @@ function applyPhase1MapLanguage() {
         }
       });
     };
-
+const infraHeading = document.getElementById('mapInfraHeading');
+if (infraHeading) infraHeading.textContent = isEn ? 'Infrastructure & Advantages:' : 'البنية الأساسية والمزايا:';
     translateLeafOrIconText(document.body);
 
     const calcBtn = [...panel.querySelectorAll('button, a')].find(el =>
