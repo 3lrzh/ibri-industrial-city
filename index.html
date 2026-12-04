@@ -391,32 +391,69 @@ background: #FAFBFB;
             <!-- منطقة المخطط وبطاقة التفاصيل -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
              <div class="lg:col-span-8 relative rounded-2xl p-3 sm:p-4 bg-transparent">
-  <div id="phase1OutlineMap" class="relative w-full overflow-hidden rounded-xl border border-slate-300/70 bg-transparent">
-    <img src="images/masterplan-outline.svg"
-         alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
-         class="w-full h-auto block mx-auto select-none"
-         style="mix-blend-mode: multiply; filter: hue-rotate(245deg) saturate(1.25) contrast(1.08);" />
+  <div id="phase1OutlineMap" class="relative w-full overflow-hidden rounded-xl border border-slate-300/70 bg-transparent select-none">
 
-    <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')" title="مواد البناء"
-            class="map-pin absolute top-[18%] left-[36%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
-      مواد البناء
-    </button>
-    <button type="button" id="mapPin-food" onclick="selectMapSector('food')" title="المواد الغذائية"
-            class="map-pin absolute top-[26%] left-[55%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
-      المواد الغذائية
-    </button>
-    <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')" title="الصناعات التحويلية"
-            class="map-pin absolute top-[22%] left-[63%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
-      الصناعات التحويلية
-    </button>
-    <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')" title="النفط والغاز"
-            class="map-pin absolute top-[38%] left-[36%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
-      النفط والغاز
-    </button>
-    <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')" title="المخازن التجارية"
-            class="map-pin absolute top-[58%] left-[36%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
-      المخازن التجارية
-    </button>
+    <!-- شريط تحكم التكبير والتصغير (Zoom Controls) -->
+    <div class="absolute top-3 left-3 z-20 flex items-center gap-1 rounded-xl bg-white/95 border border-slate-200 p-1 shadow-sm">
+      <button type="button" onclick="zoomMap(0.2)" title="تكبير"
+              class="w-7 h-7 rounded-lg text-xs font-extrabold text-[#4a1d6e] hover:bg-purple-50 transition flex items-center justify-center">
+        +
+      </button>
+      <span id="mapZoomLabel" class="px-1.5 text-[11px] font-bold text-slate-700 min-w-[42px] text-center">
+        100%
+      </span>
+      <button type="button" onclick="zoomMap(-0.2)" title="تصغير"
+              class="w-7 h-7 rounded-lg text-xs font-extrabold text-[#4a1d6e] hover:bg-purple-50 transition flex items-center justify-center">
+        −
+      </button>
+      <button type="button" onclick="resetMapZoom()" title="إعادة ضبط"
+              class="px-2 h-7 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-100 transition">
+        ضبط
+      </button>
+    </div>
+
+    <!-- الحاوية القابلة للتكبير والتصغير -->
+    <div id="mapZoomCanvas" class="relative w-full origin-center transition-transform duration-200 ease-out" style="transform: scale(1);">
+      <img src="images/masterplan-outline.svg"
+           alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
+           class="w-full h-auto block mx-auto" />
+
+      <!-- 03: مواد البناء (أعلى اليسار) -->
+      <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')" title="قطاع مواد البناء"
+              class="map-pin absolute top-[18%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+        <span>مواد البناء</span>
+      </button>
+
+      <!-- 05: الاستخدام المختلط (تحت مواد البناء في العمود الأيسر) -->
+      <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')" title="قطاع الاستخدام المختلط"
+              class="map-pin absolute top-[26%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+        <span>الاستخدام المختلط</span>
+      </button>
+
+      <!-- 06: النفط والغاز (أسفل الاستخدام المختلط في العمود الأيسر) -->
+      <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')" title="قطاع النفط والغاز"
+              class="map-pin absolute top-[35%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+        <span>النفط والغاز</span>
+      </button>
+
+      <!-- 04: المواد الغذائية (العمود الأوسط العلوي) -->
+      <button type="button" id="mapPin-food" onclick="selectMapSector('food')" title="قطاع المواد الغذائية"
+              class="map-pin absolute top-[27%] left-[54%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+        <span>المواد الغذائية</span>
+      </button>
+
+      <!-- 02: قطاع اللوجستيات / المخازن (عند المثلث رقم 02 أسفل اليسار) -->
+      <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')" title="قطاع اللوجستيات والمخازن"
+              class="map-pin absolute top-[69%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+        <span>اللوجستيات (02)</span>
+      </button>
+    </div>
+
   </div>
 </div>
 
@@ -3007,7 +3044,30 @@ window.addEventListener('DOMContentLoaded', () => {
 if (btnServices) btnServices.className = inactiveClass;
   if (btnCalc) btnCalc.className = inactiveClass;
 });
+let currentMapZoom = 1;
+  const MIN_MAP_ZOOM = 0.8;
+  const MAX_MAP_ZOOM = 2.2;
 
+  function applyMapZoom() {
+    const canvas = document.getElementById('mapZoomCanvas');
+    const label = document.getElementById('mapZoomLabel');
+    if (canvas) {
+      canvas.style.transform = `scale(${currentMapZoom.toFixed(2)})`;
+    }
+    if (label) {
+      label.textContent = `${Math.round(currentMapZoom * 100)}%`;
+    }
+  }
+
+  function zoomMap(delta) {
+    currentMapZoom = Math.min(MAX_MAP_ZOOM, Math.max(MIN_MAP_ZOOM, currentMapZoom + delta));
+    applyMapZoom();
+  }
+
+  function resetMapZoom() {
+    currentMapZoom = 1;
+    applyMapZoom();
+  }
 </script>
 </body>
 </html>
