@@ -2537,6 +2537,38 @@ if (mapPanel) {
         if (titleEl) titleEl.textContent = info.title;
         if (descEl) descEl.textContent = info.desc;
           if (typeof applyPhase1MapLanguage === 'function') applyPhase1MapLanguage();
+      const currentLangVal = (typeof currentLang !== 'undefined' && currentLang === 'en') || document.documentElement.lang === 'en';
+if (currentLangVal) {
+  const sectorDescEn = {
+    'all': 'Integrated infrastructure covering roads, utility networks, electricity, water, and support services. Dark-shaded plots are non-vacant/leased, and lighter plots are available/vacant.',
+    'warehouses': 'Dedicated to commercial storage, logistics distribution, and general warehousing with full road and utility access.',
+    'building-material': 'Supports construction material production, processing, and supply within Phase 1 industrial plots.',
+    'food': 'Designed for food manufacturing, packaging, cold/dry storage, and regional distribution.',
+    'manufacturing': 'Supports light and medium manufacturing industries with ready infrastructure and investor services.',
+    'oil-gas': 'Dedicated to services, equipment, and supporting activities serving the oil and gas value chain.'
+  };
+  const sectorTitleEn = {
+    'all': 'Investment Opportunities in Ibri Industrial City',
+    'warehouses': 'Commercial Warehouses & Storage Sector',
+    'building-material': 'Building & Construction Materials Sector',
+    'food': 'Food Industries & Processing Sector',
+    'manufacturing': 'Manufacturing Industries Sector',
+    'oil-gas': 'Oil & Gas Services & Products Sector'
+  };
+  const sectorBadgeEn = {
+    'all': 'Phase 1 — 5 Investment Sectors',
+    'warehouses': 'Warehouses Sector',
+    'building-material': 'Building Materials Sector',
+    'food': 'Food Products Sector',
+    'manufacturing': 'Manufacturing Sector',
+    'oil-gas': 'Oil & Gas Sector'
+  };
+  const key = selectedMapSectorKey || sectorKey || 'all';
+  if (badgeEl && sectorBadgeEn[key]) badgeEl.textContent = sectorBadgeEn[key];
+  if (statusEl) statusEl.textContent = key === 'all' ? 'Vacant & available plots exist' : 'Reviewed by plot status (light = vacant)';
+  if (titleEl && sectorTitleEn[key]) titleEl.textContent = sectorTitleEn[key];
+  if (descEl && sectorDescEn[key]) descEl.textContent = sectorDescEn[key];
+}    
       }
 
       function applyMapSectorToCalculator() {
