@@ -390,10 +390,10 @@ background: #FAFBFB;
 
             <!-- منطقة المخطط وبطاقة التفاصيل -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-             <div class="lg:col-span-8 relative rounded-2xl p-3 sm:p-4 bg-transparent">
-  <div id="phase1OutlineMap" class="relative w-full overflow-hidden rounded-xl border border-slate-300/70 bg-transparent select-none">
+            <div class="lg:col-span-8 relative rounded-2xl p-3 sm:p-4 bg-transparent">
+  <div id="phase1OutlineMap" class="relative w-full overflow-hidden rounded-xl border border-slate-300/70 bg-transparent select-none touch-none">
 
-    <!-- شريط تحكم التكبير والتصغير (Zoom Controls) -->
+    <!-- شريط تحكم التكبير والتصغير -->
     <div class="absolute top-3 left-3 z-20 flex items-center gap-1 rounded-xl bg-white/95 border border-slate-200 p-1 shadow-sm">
       <button type="button" onclick="zoomMap(0.2)" title="تكبير"
               class="w-7 h-7 rounded-lg text-xs font-extrabold text-[#4a1d6e] hover:bg-purple-50 transition flex items-center justify-center">
@@ -412,43 +412,45 @@ background: #FAFBFB;
       </button>
     </div>
 
-    <!-- الحاوية القابلة للتكبير والتصغير -->
-    <div id="mapZoomCanvas" class="relative w-full origin-center transition-transform duration-200 ease-out" style="transform: scale(1);">
+    <!-- المساحة القابلة للتكبير والسحب بالماوس واللمس -->
+    <div id="mapZoomCanvas"
+         class="relative w-full origin-center cursor-grab active:cursor-grabbing"
+         style="transform: translate(0px, 0px) scale(1);">
       <img src="images/masterplan-outline.svg"
            alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
-           class="w-full h-auto block mx-auto" />
+           class="w-full h-auto block mx-auto pointer-events-none" />
 
-      <!-- 03: مواد البناء (أعلى اليسار) -->
+      <!-- 03: مواد البناء (داخل البلوك العلوي الأيسر) -->
       <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')" title="قطاع مواد البناء"
-              class="map-pin absolute top-[18%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+              class="map-pin absolute top-[19%] left-[41%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
         <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
         <span>مواد البناء</span>
       </button>
 
-      <!-- 05: الاستخدام المختلط (تحت مواد البناء في العمود الأيسر) -->
+      <!-- 05: الاستخدام المختلط (داخل البلوك الأوسط العلوي الأيسر) -->
       <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')" title="قطاع الاستخدام المختلط"
-              class="map-pin absolute top-[26%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+              class="map-pin absolute top-[28%] left-[41%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
         <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
         <span>الاستخدام المختلط</span>
       </button>
 
-      <!-- 06: النفط والغاز (أسفل الاستخدام المختلط في العمود الأيسر) -->
+      <!-- 06: النفط والغاز (داخل البلوك السفلي في العمود الأيسر العلوي) -->
       <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')" title="قطاع النفط والغاز"
-              class="map-pin absolute top-[35%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+              class="map-pin absolute top-[38%] left-[41%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
         <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
         <span>النفط والغاز</span>
       </button>
 
-      <!-- 04: المواد الغذائية (العمود الأوسط العلوي) -->
+      <!-- 04: المواد الغذائية (داخل البلوك الأوسط العلوي) -->
       <button type="button" id="mapPin-food" onclick="selectMapSector('food')" title="قطاع المواد الغذائية"
-              class="map-pin absolute top-[27%] left-[54%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+              class="map-pin absolute top-[32%] left-[55%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
         <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
         <span>المواد الغذائية</span>
       </button>
 
-      <!-- 02: قطاع اللوجستيات / المخازن (عند المثلث رقم 02 أسفل اليسار) -->
+      <!-- 02: قطاع اللوجستيات / المخازن (أسفل اليسار عند المثلث رقم 02) -->
       <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')" title="قطاع اللوجستيات والمخازن"
-              class="map-pin absolute top-[69%] left-[37%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
+              class="map-pin absolute top-[69%] left-[40%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
         <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
         <span>اللوجستيات (02)</span>
       </button>
@@ -456,7 +458,6 @@ background: #FAFBFB;
 
   </div>
 </div>
-
               <!-- بطاقة معلومات القطاع المختار -->
               <div id="mapSectorCard" class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2">
@@ -3045,14 +3046,31 @@ if (btnServices) btnServices.className = inactiveClass;
   if (btnCalc) btnCalc.className = inactiveClass;
 });
 let currentMapZoom = 1;
-  const MIN_MAP_ZOOM = 0.8;
-  const MAX_MAP_ZOOM = 2.2;
+  let mapPanX = 0;
+  let mapPanY = 0;
+  let isDraggingMap = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let hasMovedDuringDrag = false;
 
-  function applyMapZoom() {
+  const MIN_MAP_ZOOM = 0.85;
+  const MAX_MAP_ZOOM = 2.4;
+
+  function clampMapPan() {
+    const container = document.getElementById('phase1OutlineMap');
+    if (!container) return;
+    const maxOffsetX = Math.max(40, (container.clientWidth * (currentMapZoom - 1)) / 2 + 40);
+    const maxOffsetY = Math.max(40, (container.clientHeight * (currentMapZoom - 1)) / 2 + 40);
+    mapPanX = Math.min(maxOffsetX, Math.max(-maxOffsetX, mapPanX));
+    mapPanY = Math.min(maxOffsetY, Math.max(-maxOffsetY, mapPanY));
+  }
+
+  function applyMapTransform(smooth = false) {
     const canvas = document.getElementById('mapZoomCanvas');
     const label = document.getElementById('mapZoomLabel');
     if (canvas) {
-      canvas.style.transform = `scale(${currentMapZoom.toFixed(2)})`;
+      canvas.style.transition = smooth ? 'transform 0.2s ease-out' : 'none';
+      canvas.style.transform = `translate(${mapPanX.toFixed(1)}px, ${mapPanY.toFixed(1)}px) scale(${currentMapZoom.toFixed(2)})`;
     }
     if (label) {
       label.textContent = `${Math.round(currentMapZoom * 100)}%`;
@@ -3061,13 +3079,62 @@ let currentMapZoom = 1;
 
   function zoomMap(delta) {
     currentMapZoom = Math.min(MAX_MAP_ZOOM, Math.max(MIN_MAP_ZOOM, currentMapZoom + delta));
-    applyMapZoom();
+    if (currentMapZoom <= 1) {
+      mapPanX = 0;
+      mapPanY = 0;
+    } else {
+      clampMapPan();
+    }
+    applyMapTransform(true);
   }
 
   function resetMapZoom() {
     currentMapZoom = 1;
-    applyMapZoom();
+    mapPanX = 0;
+    mapPanY = 0;
+    applyMapTransform(true);
   }
+
+  (function initMapPanControls() {
+    const canvas = document.getElementById('mapZoomCanvas');
+    if (!canvas) return;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      isDraggingMap = true;
+      hasMovedDuringDrag = false;
+      dragStartX = e.clientX - mapPanX;
+      dragStartY = e.clientY - mapPanY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDraggingMap) return;
+      const nextX = e.clientX - dragStartX;
+      const nextY = e.clientY - dragStartY;
+      if (Math.abs(nextX - mapPanX) > 3 || Math.abs(nextY - mapPanY) > 3) {
+        hasMovedDuringDrag = true;
+      }
+      mapPanX = nextX;
+      mapPanY = nextY;
+      clampMapPan();
+      applyMapTransform(false);
+    });
+
+    const stopDragging = (e) => {
+      if (!isDraggingMap) return;
+      isDraggingMap = false;
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+      if (hasMovedDuringDrag) {
+        setTimeout(() => { hasMovedDuringDrag = false; }, 50);
+      }
+    };
+
+    canvas.addEventListener('pointerup', stopDragging);
+    canvas.addEventListener('pointercancel', stopDragging);
+  })();
 </script>
 </body>
 </html>
