@@ -390,123 +390,33 @@ background: #FAFBFB;
 
             <!-- منطقة المخطط وبطاقة التفاصيل -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <div class="lg:col-span-8 relative rounded-2xl p-3 sm:p-4 bg-transparent">
+             <div class="lg:col-span-8 relative rounded-2xl p-3 sm:p-4 bg-transparent">
   <div id="phase1OutlineMap" class="relative w-full overflow-hidden rounded-xl border border-slate-300/70 bg-transparent">
-    <svg id="phase1MasterplanSvg" viewBox="0 0 900 560" class="w-full h-auto block select-none" style="background: transparent;" role="img" aria-label="Phase 1 Interactive Outline Masterplan — Ibri Industrial City">
-      <defs>
-        <pattern id="phase1Grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-width="0.45" opacity="0.10" />
-        </pattern>
-        <style>
-          #phase1OutlineMap { color: #1e293b; }
-          .svg-zone {
-            cursor: pointer;
-            transition: fill 180ms ease, stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
-          }
-          .svg-zone:hover {
-            stroke-width: 2.4;
-            filter: brightness(0.96);
-          }
-          .svg-zone.is-active {
-            stroke-width: 2.8;
-          }
-          .svg-outline {
-            fill: none;
-            stroke: currentColor;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-          }
-          .svg-label-title {
-            font-size: 13px;
-            font-weight: 700;
-            fill: currentColor;
-          }
-          .svg-label-sub {
-            font-size: 10.5px;
-            font-weight: 500;
-            fill: currentColor;
-            opacity: 0.72;
-          }
-        </style>
-      </defs>
+    <img src="images/masterplan-outline.svg"
+         alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
+         class="w-full h-auto block mx-auto select-none"
+         style="mix-blend-mode: multiply; filter: hue-rotate(245deg) saturate(1.25) contrast(1.08);" />
 
-      <!-- شبكة هندسية خفيفة بدون خلفية مصمتة -->
-      <rect x="16" y="16" width="868" height="528" rx="14" fill="url(#phase1Grid)" />
-      <rect x="16" y="16" width="868" height="528" rx="14" class="svg-outline" stroke-width="1.5" opacity="0.35" />
-
-      <!-- ممرات وطرق رئيسية أوت لاين -->
-      <path d="M 310 38 V 522 M 615 38 V 522 M 38 195 H 862 M 38 365 H 862" class="svg-outline" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.28" />
-
-      <!-- 1. قطاع مواد البناء (Building Materials) -->
-      <g id="svgZone-building-material" class="svg-zone" onclick="selectMapSector('building-material')"
-         fill="rgba(217, 119, 6, 0.08)" stroke="#d97706" stroke-width="1.6">
-        <rect x="42" y="42" width="244" height="132" rx="10" />
-        <path d="M 58 64 H 138 V 156 H 58 Z M 150 64 H 270 V 104 H 150 Z M 150 116 H 270 V 156 H 150 Z" fill="none" stroke-width="1.1" opacity="0.65" />
-        <text x="164" y="88" text-anchor="middle" class="svg-label-title" stroke="none">01 · مواد البناء</text>
-        <text x="164" y="106" text-anchor="middle" class="svg-label-sub" stroke="none">Building Materials</text>
-      </g>
-
-      <!-- 2. قطاع المواد الغذائية (Food) -->
-      <g id="svgZone-food" class="svg-zone" onclick="selectMapSector('food')"
-         fill="rgba(16, 185, 129, 0.08)" stroke="#059669" stroke-width="1.6">
-        <rect x="334" y="42" width="256" height="132" rx="10" />
-        <path d="M 352 66 H 452 V 154 H 352 Z M 466 66 H 572 V 104 H 466 Z M 466 116 H 572 V 154 H 466 Z" fill="none" stroke-width="1.1" opacity="0.65" />
-        <text x="462" y="88" text-anchor="middle" class="svg-label-title" stroke="none">02 · المواد الغذائية</text>
-        <text x="462" y="106" text-anchor="middle" class="svg-label-sub" stroke="none">Food Products</text>
-      </g>
-
-      <!-- 3. قطاع الصناعات التحويلية (Manufacturing) -->
-      <g id="svgZone-manufacturing" class="svg-zone" onclick="selectMapSector('manufacturing')"
-         fill="rgba(79, 70, 229, 0.08)" stroke="#4f46e5" stroke-width="1.6">
-        <rect x="638" y="42" width="220" height="302" rx="10" />
-        <path d="M 656 66 H 840 V 136 H 656 Z M 656 150 H 742 V 324 H 656 Z M 756 150 H 840 V 324 H 756 Z" fill="none" stroke-width="1.1" opacity="0.65" />
-        <text x="748" y="92" text-anchor="middle" class="svg-label-title" stroke="none">03 · الصناعات التحويلية</text>
-        <text x="748" y="110" text-anchor="middle" class="svg-label-sub" stroke="none">Manufacturing</text>
-      </g>
-
-      <!-- 4. قطاع النفط والغاز (Oil & Gas) -->
-      <g id="svgZone-oil-gas" class="svg-zone" onclick="selectMapSector('oil-gas')"
-         fill="rgba(225, 29, 72, 0.08)" stroke="#e11d48" stroke-width="1.6">
-        <rect x="42" y="216" width="244" height="128" rx="10" />
-        <path d="M 60 238 H 156 V 324 H 60 Z M 170 238 H 268 V 276 H 170 Z M 170 288 H 268 V 324 H 170 Z" fill="none" stroke-width="1.1" opacity="0.65" />
-        <text x="164" y="262" text-anchor="middle" class="svg-label-title" stroke="none">04 · النفط والغاز</text>
-        <text x="164" y="280" text-anchor="middle" class="svg-label-sub" stroke="none">Oil &amp; Gas</text>
-      </g>
-
-      <!-- 5. قطاع المخازن التجارية (Warehouses) -->
-      <g id="svgZone-warehouses" class="svg-zone" onclick="selectMapSector('warehouses')"
-         fill="rgba(14, 165, 233, 0.08)" stroke="#0284c7" stroke-width="1.6">
-        <rect x="334" y="216" width="256" height="128" rx="10" />
-        <path d="M 352 238 H 454 V 324 H 352 Z M 468 238 H 572 V 276 H 468 Z M 468 288 H 572 V 324 H 468 Z" fill="none" stroke-width="1.1" opacity="0.65" />
-        <text x="462" y="262" text-anchor="middle" class="svg-label-title" stroke="none">05 · المخازن التجارية</text>
-        <text x="462" y="280" text-anchor="middle" class="svg-label-sub" stroke="none">Warehouses &amp; Storage</text>
-      </g>
-
-      <!-- منطقة الخدمات والمرافق المساندة (أوت لاين هندسي أسفل المخطط) -->
-      <g class="svg-outline" stroke-width="1.2" opacity="0.55">
-        <rect x="42" y="388" width="244" height="128" rx="10" fill="none" stroke-dasharray="4 4" />
-        <rect x="334" y="388" width="256" height="128" rx="10" fill="none" stroke-dasharray="4 4" />
-        <rect x="638" y="388" width="220" height="128" rx="10" fill="none" stroke-dasharray="4 4" />
-        <text x="164" y="446" text-anchor="middle" class="svg-label-sub" stroke="none" opacity="1">منطقة لوجستية وخدمات</text>
-        <text x="164" y="463" text-anchor="middle" class="svg-label-sub" stroke="none">Logistics &amp; Support</text>
-        <text x="462" y="446" text-anchor="middle" class="svg-label-sub" stroke="none" opacity="1">ممر خدمات ومرافق عامة</text>
-        <text x="462" y="463" text-anchor="middle" class="svg-label-sub" stroke="none">Utility Corridor</text>
-        <text x="748" y="446" text-anchor="middle" class="svg-label-sub" stroke="none" opacity="1">الخدمات الإدارية ومسار</text>
-        <text x="748" y="463" text-anchor="middle" class="svg-label-sub" stroke="none">Admin &amp; Masar Hub</text>
-      </g>
-    </svg>
-
-    <!-- نقاط تفاعلية للقطاعات الخمسة المعتمدة (نفس المعرفات والدوال لضمان التوافق الكامل) -->
     <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')" title="مواد البناء"
-            class="sr-only">مواد البناء</button>
+            class="map-pin absolute top-[18%] left-[36%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
+      مواد البناء
+    </button>
     <button type="button" id="mapPin-food" onclick="selectMapSector('food')" title="المواد الغذائية"
-            class="sr-only">المواد الغذائية</button>
+            class="map-pin absolute top-[26%] left-[55%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
+      المواد الغذائية
+    </button>
     <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')" title="الصناعات التحويلية"
-            class="sr-only">الصناعات التحويلية</button>
+            class="map-pin absolute top-[22%] left-[63%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
+      الصناعات التحويلية
+    </button>
     <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')" title="النفط والغاز"
-            class="sr-only">النفط والغاز</button>
+            class="map-pin absolute top-[38%] left-[36%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
+      النفط والغاز
+    </button>
     <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')" title="المخازن التجارية"
-            class="sr-only">المخازن التجارية</button>
+            class="map-pin absolute top-[58%] left-[36%] -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-bold bg-[#4a1d6e] text-white border border-[#c59b27]/70 shadow-md hover:scale-105 transition">
+      المخازن التجارية
+    </button>
   </div>
 </div>
 
