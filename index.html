@@ -413,122 +413,52 @@ background: #FAFBFB;
     </div>
 
     <!-- المساحة القابلة للتكبير والسحب بالماوس واللمس -->
-    <div id="mapZoomCanvas"
-         class="relative w-full origin-center cursor-grab active:cursor-grabbing"
-         style="transform: translate(0px, 0px) scale(1);">
-     <img src="images/masterplan-phase1.png"
-     alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
-     class="w-full h-auto block mx-auto pointer-events-none brightness-90 contrast-105" />
-      <!-- 03: مواد البناء (داخل البلوك العلوي الأيسر) -->
-      <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')" title="قطاع مواد البناء"
-              class="map-pin absolute top-[19%] left-[41%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#4a1d6e]/95 text-white border border-[#c59b27]/80 shadow hover:scale-105 transition">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-        <span>مواد البناء</span>
-      </button>
+   <div id="mapZoomCanvas"
+     class="relative w-full origin-center cursor-grab active:cursor-grabbing bg-[#181424] rounded-2xl overflow-hidden"
+     style="transform: translate(0px, 0px) scale(1);">
+  <img src="images/masterplan-outline.svg"
+       alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
+       class="w-full h-auto block mx-auto pointer-events-none" />
 
-<!-- طبقة إضاءة القطاعات التفاعلية عند التمرير والنقر -->
-      <svg id="sectorGlowOverlay"
-           viewBox="0 0 1000 1350"
-           preserveAspectRatio="xMidYMid meet"
-           class="absolute inset-0 w-full h-full z-10 pointer-events-auto">
-        <style>
-          .sector-glow-poly {
-            fill: transparent;
-            stroke: transparent;
-            stroke-width: 2.5;
-            cursor: pointer;
-            transition: fill 0.22s ease, stroke 0.22s ease, filter 0.22s ease;
-          }
-          .sector-glow-poly[data-sector="building-material"]:hover,
-          .sector-glow-poly[data-sector="building-material"].is-active {
-            fill: rgba(245, 158, 11, 0.28);
-            stroke: #fbbf24;
-            filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.75));
-          }
-          .sector-glow-poly[data-sector="manufacturing"]:hover,
-          .sector-glow-poly[data-sector="manufacturing"].is-active {
-            fill: rgba(236, 72, 153, 0.28);
-            stroke: #f472b6;
-            filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.75));
-          }
-          .sector-glow-poly[data-sector="oil-gas"]:hover,
-          .sector-glow-poly[data-sector="oil-gas"].is-active {
-            fill: rgba(56, 189, 248, 0.28);
-            stroke: #38bdf8;
-            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75));
-          }
-          .sector-glow-poly[data-sector="food"]:hover,
-          .sector-glow-poly[data-sector="food"].is-active {
-            fill: rgba(34, 197, 94, 0.28);
-            stroke: #4ade80;
-            filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.75));
-          }
-          .sector-glow-poly[data-sector="warehouses"]:hover,
-          .sector-glow-poly[data-sector="warehouses"].is-active {
-            fill: rgba(168, 85, 247, 0.25);
-            stroke: #c084fc;
-            filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.75));
-          }
-        </style>
+  <!-- مواد البناء (03) -->
+  <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')"
+          title="قطاع مواد البناء"
+          class="map-pin z-20 absolute top-[19%] left-[41%] -translate-x-1/2 -translate-y-1/2">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+    <span>مواد البناء</span>
+  </button>
 
-        <!-- 03: مواد البناء -->
-        <rect x="335" y="135" width="185" height="92" rx="10"
-              class="sector-glow-poly" data-sector="building-material"
-              onclick="selectMapSector('building-material')" />
-        <rect x="528" y="135" width="142" height="135" rx="10"
-              class="sector-glow-poly" data-sector="building-material"
-              onclick="selectMapSector('building-material')" />
+  <!-- الاستخدام المختلط (05) -->
+  <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')"
+          title="قطاع الاستخدام المختلط"
+          class="map-pin z-20 absolute top-[28%] left-[41%] -translate-x-1/2 -translate-y-1/2">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+    <span>الاستخدام المختلط</span>
+  </button>
 
-        <!-- 05: الاستخدام المختلط -->
-        <rect x="335" y="235" width="185" height="108" rx="10"
-              class="sector-glow-poly" data-sector="manufacturing"
-              onclick="selectMapSector('manufacturing')" />
+  <!-- النفط والغاز (06) -->
+  <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')"
+          title="قطاع النفط والغاز"
+          class="map-pin z-20 absolute top-[38%] left-[41%] -translate-x-1/2 -translate-y-1/2">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+    <span>النفط والغاز</span>
+  </button>
 
-        <!-- 06: النفط والغاز -->
-        <rect x="335" y="352" width="185" height="175" rx="10"
-              class="sector-glow-poly" data-sector="oil-gas"
-              onclick="selectMapSector('oil-gas')" />
+  <!-- المواد الغذائية (04) -->
+  <button type="button" id="mapPin-food" onclick="selectMapSector('food')"
+          title="قطاع المواد الغذائية"
+          class="map-pin z-20 absolute top-[32%] left-[55%] -translate-x-1/2 -translate-y-1/2">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+    <span>المواد الغذائية</span>
+  </button>
 
-        <!-- 04: المواد الغذائية -->
-        <rect x="528" y="278" width="142" height="126" rx="10"
-              class="sector-glow-poly" data-sector="food"
-              onclick="selectMapSector('food')" />
-
-        <!-- 02: اللوجستيات -->
-        <rect x="190" y="545" width="520" height="310" rx="12"
-              class="sector-glow-poly" data-sector="warehouses"
-              onclick="selectMapSector('warehouses')" />
-      </svg>
-
-      <!-- الاستخدام المختلط (05) -->
-      <button type="button" id="mapPin-manufacturing" onclick="selectMapSector('manufacturing')"
-              class="map-pin z-20 absolute top-[28%] left-[41%] -translate-x-1/2 -translate-y-1/2">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-        <span>الاستخدام المختلط</span>
-      </button>
-
-      <!-- النفط والغاز (06) -->
-      <button type="button" id="mapPin-oil-gas" onclick="selectMapSector('oil-gas')"
-              class="map-pin z-20 absolute top-[38%] left-[41%] -translate-x-1/2 -translate-y-1/2">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-        <span>النفط والغاز</span>
-      </button>
-
-      <!-- المواد الغذائية (04) -->
-      <button type="button" id="mapPin-food" onclick="selectMapSector('food')"
-              class="map-pin z-20 absolute top-[32%] left-[55%] -translate-x-1/2 -translate-y-1/2">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-        <span>المواد الغذائية</span>
-      </button>
-
-      <!-- اللوجستيات (02) -->
-      <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')"
-              class="map-pin z-20 absolute top-[69%] left-[40%] -translate-x-1/2 -translate-y-1/2">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
-        <span>اللوجستيات (02)</span>
-      </button>
-
-  </div>
+  <!-- اللوجستيات (02) -->
+  <button type="button" id="mapPin-warehouses" onclick="selectMapSector('warehouses')"
+          title="قطاع اللوجستيات والمخازن"
+          class="map-pin z-20 absolute top-[69%] left-[40%] -translate-x-1/2 -translate-y-1/2">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#c59b27]"></span>
+    <span>اللوجستيات (02)</span>
+  </button>
 </div>
               <!-- بطاقة معلومات القطاع المختار -->
               <div id="mapSectorCard" class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
