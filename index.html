@@ -413,12 +413,84 @@ background: #FAFBFB;
     </div>
 
     <!-- المساحة القابلة للتكبير والسحب بالماوس واللمس -->
-  <div id="mapZoomCanvas"
+<div id="mapZoomCanvas"
      class="relative w-full origin-center cursor-grab active:cursor-grabbing rounded-2xl overflow-hidden border border-slate-700/70 shadow-2xl"
      style="background: radial-gradient(circle at 55% 45%, #132a33 0%, #0b161d 65%, #070e13 100%); transform: translate(0px, 0px) scale(1);">
   <img src="images/masterplan-outline.svg"
        alt="المخطط العام لمدينة عبري الصناعية - المرحلة الأولى"
        class="w-full h-auto block mx-auto pointer-events-none select-none" />
+
+  <style>
+    .sector-poly-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .sector-zone {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 2.5;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease;
+    }
+    .sector-zone:hover,
+    .sector-zone.is-active {
+      fill: var(--zone-fill);
+      stroke: var(--zone-stroke);
+      filter: drop-shadow(0 0 8px var(--zone-glow));
+    }
+  </style>
+
+  <!-- طبقة مضلعات القطاعات الخمسة (تضيء فقط عند التمرير أو الاختيار) -->
+  <svg id="sectorPolygonsSvg"
+       viewBox="0 0 1000 1000"
+       preserveAspectRatio="none"
+       class="sector-poly-layer">
+
+    <!-- مواد البناء (03) - ذهبي -->
+    <polygon id="poly-building-material"
+             data-sector="building-material"
+             points="435,155 565,155 565,245 435,245"
+             class="sector-zone"
+             style="--zone-fill: rgba(245, 158, 11, 0.22); --zone-stroke: #fbbf24; --zone-glow: rgba(245, 158, 11, 0.65);"
+             onclick="selectMapSector('building-material')" />
+
+    <!-- الاستخدام المختلط (05) - وردي -->
+    <polygon id="poly-manufacturing"
+             data-sector="manufacturing"
+             points="435,250 565,250 565,335 435,335"
+             class="sector-zone"
+             style="--zone-fill: rgba(236, 72, 153, 0.22); --zone-stroke: #f472b6; --zone-glow: rgba(236, 72, 153, 0.65);"
+             onclick="selectMapSector('manufacturing')" />
+
+    <!-- النفط والغاز (06) - سماوي -->
+    <polygon id="poly-oil-gas"
+             data-sector="oil-gas"
+             points="435,340 565,340 565,435 435,435"
+             class="sector-zone"
+             style="--zone-fill: rgba(56, 189, 248, 0.22); --zone-stroke: #38bdf8; --zone-glow: rgba(56, 189, 248, 0.65);"
+             onclick="selectMapSector('oil-gas')" />
+
+    <!-- المواد الغذائية (04) - أخضر -->
+    <polygon id="poly-food"
+             data-sector="food"
+             points="570,250 675,250 675,380 570,380"
+             class="sector-zone"
+             style="--zone-fill: rgba(34, 197, 94, 0.22); --zone-stroke: #4ade80; --zone-glow: rgba(34, 197, 94, 0.65);"
+             onclick="selectMapSector('food')" />
+
+    <!-- اللوجستيات (02) - أزرق -->
+    <polygon id="poly-warehouses"
+             data-sector="warehouses"
+             points="330,610 565,610 565,755 330,755"
+             class="sector-zone"
+             style="--zone-fill: rgba(59, 130, 246, 0.22); --zone-stroke: #60a5fa; --zone-glow: rgba(59, 130, 246, 0.65);"
+             onclick="selectMapSector('warehouses')" />
+  </svg>
 
   <!-- مواد البناء (03) -->
   <button type="button" id="mapPin-building-material" onclick="selectMapSector('building-material')"
