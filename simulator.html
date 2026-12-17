@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">محاكي قرار الاستثمار والموقع | مدينة عبري الصناعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2E1A47;
+      --primary-dark: #1f1132;
+      --accent: #B04A5A;
+      --accent-soft: #fdf2f4;
+      --highlight: #E59E6D;
+      --bg: #f6f4f8;
+      --card: #ffffff;
+      --text: #1f1629;
+      --muted: #655873;
+      --border: #e4dde9;
+      --incentive-bg: #faf6fc;
+      --incentive-border: #d8c7e6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 60px;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 70%, #4b2349);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(46, 26, 71, 0.18);
+      border-bottom: 4px solid var(--highlight);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(229, 158, 109, 0.18);
+      border: 1px solid rgba(229, 158, 109, 0.45);
+      color: #ffebd8;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: #fff; color: var(--primary-dark); }
+
+    .header-card h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; }
+    .header-card p { font-size: 14.5px; color: rgba(255, 255, 255, 0.9); max-width: 760px; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .step-pill {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .step-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-pill.active .step-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(46, 26, 71, 0.05);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label { font-size: 14px; font-weight: 700; color: var(--text); }
+
+    input, select {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(176, 74, 90, 0.14);
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .priority-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background: #faf8fc;
+    }
+
+    .priority-opt input { width: 17px; height: 17px; accent-color: var(--accent); }
+
+    .btn-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 26px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 20px;
+      cursor: pointer;
+    }
+
+    #resultSection { display: none; }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .zone-map {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .zone-map-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .zone-rect {
+      fill: #ece6f2;
+      stroke: #cbbdd9;
+      stroke-width: 2;
+      transition: fill 0.25s, stroke 0.25s;
+    }
+
+    .zone-rect.active {
+      fill: var(--accent);
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+
+    .zone-text {
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--primary);
+      pointer-events: none;
+    }
+
+    .zone-text.active { fill: #ffffff; }
+
+    .rec-box {
+      background: var(--accent-soft);
+      border: 1px solid #ecc6ce;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .rec-label { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    .rec-zone { font-size: 20px; font-weight: 800; color: var(--primary); margin: 2px 0 8px; }
+    .rec-reason { font-size: 14px; color: var(--text); }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .fin-box {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .fin-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .fin-val { font-size: 18px; font-weight: 800; color: var(--primary); margin-top: 3px; }
+    .fin-val.accent { color: var(--accent); }
+    .fin-sub { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+
+    .docs-box {
+      background: var(--incentive-bg);
+      border: 1px solid var(--incentive-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .docs-title { font-size: 14.5px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .docs-list { list-style: none; display: grid; gap: 6px; font-size: 13.5px; }
+    .docs-list li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+
+    @media (max-width: 720px) {
+      .grid-2, .priority-grid, .sim-layout, .finance-grid, .stepper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      #inputCard, .btn-row, .lang-switch, .stepper { display: none !important; }
+      #resultSection { display: block !important; }
+      .card, .header-card { box-shadow: none; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div class="header-badge" data-i18n="badge">مدينة عبري الصناعية — تجربة ذكية للمستثمر</div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+      <h1 data-i18n="heroTitle">محاكي قرار الاستثمار والموقع</h1>
+      <p data-i18n="heroDesc">بدل تصفح القوائم العامة، أدخل طبيعة مشروعك ليُرشّح لك المحاكي المنطقة الأنسب في المرحلة الأولى، الأثر المالي خلال أول 5 سنوات وبعدها، وقائمة جاهزيتك للتقديم المباشر.</p>
+    </header>
+
+    <div class="stepper">
+      <div class="step-pill active" id="pill1">
+        <span class="step-num">1</span>
+        <span data-i18n="step1">بيانات المشروع والأولويات</span>
+      </div>
+      <div class="step-pill" id="pill2">
+        <span class="step-num">2</span>
+        <span data-i18n="step2">الترشيح المكاني على الخريطة</span>
+      </div>
+      <div class="step-pill" id="pill3">
+        <span class="step-num">3</span>
+        <span data-i18n="step3">بطاقة القرار والجاهزية</span>
+      </div>
+    </div>
+
+    <section class="card" id="inputCard">
+      <h2 class="card-title" data-i18n="formTitle">حدد مواصفات مشروعك</h2>
+      <form id="simForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="sector" data-i18n="lblSector">القطاع الاستثماري *</label>
+            <select id="sector" required>
+              <option value="food" data-i18n="secFood">القطاع الغذائي</option>
+              <option value="logistics" data-i18n="secLogistics">القطاع اللوجستي والمخازن</option>
+              <option value="light" data-i18n="secLight">الصناعات التحويلية والخفيفة</option>
+              <option value="building" data-i18n="secBuilding">مواد البناء والإنشاءات</option>
+              <option value="oilgas" data-i18n="secOilGas">قطاع النفط والغاز</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="landUse" data-i18n="lblUse">نوع الاستخدام *</label>
+            <select id="landUse" required>
+              <option value="industrial" data-i18n="useInd">صناعي (الحد الأدنى 5,000 م²)</option>
+              <option value="commercial" data-i18n="useCom">تجاري / خدمي / لوجستي</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="area" data-i18n="lblArea">المساحة المطلوبة (م²) *</label>
+            <input type="number" id="area" min="500" step="any" value="5000" required />
+          </div>
+
+          <div class="field full">
+            <label data-i18n="lblPriorities">اختر أولوياتك التشغيلية (اختياري)</label>
+            <div class="priority-grid">
+              <label class="priority-opt">
+                <input type="checkbox" value="logistics" checked />
+                <span data-i18n="priLog">قرب من الطرق الرئيسية وحركة الشاحنات</span>
+              </label>
+              <label class="priority-opt">
+                <input type="checkbox" value="utilities" />
+                <span data-i18n="priUtil">اعتماد أعلى على الكهرباء والمياه</span>
+              </label>
+              <label class="priority-opt">
+                <input type="checkbox" value="clean" />
+                <span data-i18n="priClean">بيئة صناعية خفيفة / غذائية منفصلة</span>
+              </label>
+              <label class="priority-opt">
+                <input type="checkbox" value="expansion" />
+                <span data-i18n="priExp">إمكانية التوسع المستقبلي</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" data-i18n="runBtn">تشغيل المحاكي وإصدار بطاقة القرار</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="resultSection">
+      <h2 class="card-title" data-i18n="resTitle">بطاقة القرار الاستثماري — مدينة عبري الصناعية</h2>
+
+      <div class="sim-layout">
+        <div>
+          <div class="rec-box">
+            <div class="rec-label" data-i18n="recLbl">المنطقة المرشحة في المرحلة الأولى</div>
+            <div class="rec-zone" id="outZoneName">—</div>
+            <div class="rec-reason" id="outZoneReason">—</div>
+          </div>
+
+          <div class="finance-grid">
+            <div class="fin-box">
+              <div class="fin-lbl" data-i18n="fin1Lbl">الإيجار السنوي (أول 5 سنوات)</div>
+              <div class="fin-val accent" id="outRent5">—</div>
+              <div class="fin-sub" data-i18n="taxNote">خصم 50% • + 5% ضريبة</div>
+            </div>
+            <div class="fin-box">
+              <div class="fin-lbl" data-i18n="fin2Lbl">بعد 5 سنوات (الأساسي)</div>
+              <div class="fin-val" id="outRentBase">—</div>
+              <div class="fin-sub" data-i18n="taxOnly">+ 5% ضريبة</div>
+            </div>
+            <div class="fin-box">
+              <div class="fin-lbl" data-i18n="fin3Lbl">مدة العقد</div>
+              <div class="fin-val" data-i18n="fin3Val">30 سنة</div>
+              <div class="fin-sub" data-i18n="fin3Sub">قابل للتجديد التلقائي</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zone-map">
+          <div class="zone-map-title" data-i18n="mapTitle">توزيع قطاعات المرحلة الأولى (مخطط توضيحي)</div>
+          <svg viewBox="0 0 360 220" width="100%" aria-label="Ibri Phase 1 Sectors">
+            <rect id="z-food" class="zone-rect" x="12" y="14" width="160" height="60" rx="10" />
+            <text id="t-food" class="zone-text" x="92" y="49" text-anchor="middle" data-i18n="mapFood">الغذائي</text>
+
+            <rect id="z-logistics" class="zone-rect" x="188" y="14" width="160" height="60" rx="10" />
+            <text id="t-logistics" class="zone-text" x="268" y="49" text-anchor="middle" data-i18n="mapLog">اللوجستي</text>
+
+            <rect id="z-light" class="zone-rect" x="12" y="86" width="160" height="60" rx="10" />
+            <text id="t-light" class="zone-text" x="92" y="121" text-anchor="middle" data-i18n="mapLight">الخفيفة والتحويلية</text>
+
+            <rect id="z-building" class="zone-rect" x="188" y="86" width="160" height="60" rx="10" />
+            <text id="t-building" class="zone-text" x="268" y="121" text-anchor="middle" data-i18n="mapBuild">مواد البناء</text>
+
+            <rect id="z-oilgas" class="zone-rect" x="12" y="158" width="336" height="50" rx="10" />
+            <text id="t-oilgas" class="zone-text" x="180" y="188" text-anchor="middle" data-i18n="mapOil">قطاع النفط والغاز</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="docs-box">
+        <div class="docs-title" data-i18n="docsTitle">جاهزية التقديم الفوري — المستندات الرسمية المطلوبة</div>
+        <ul class="docs-list">
+          <li data-i18n="doc1">السجل التجاري بكافة أوراقه (جميع الصفحات في ملف pdf واحد)</li>
+          <li data-i18n="doc2">شهادة الانتساب لغرفة تجارة وصناعة عمان.</li>
+          <li data-i18n="doc3">المخطط المبدئي لكيفية استغلال الأرض.</li>
+          <li data-i18n="doc4">المخطط الزمني لتنفيذ المشروع</li>
+        </ul>
+      </div>
+
+      <div class="btn-row">
+        <a href="https://eservices.emassar.om/service-details/5" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="masarBtn">الانتقال لخدمات مسار لبدء طلب الاستثمار ←</a>
+        <button type="button" class="btn-secondary" onclick="window.print()" data-i18n="printBtn">طباعة / حفظ كـ PDF</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const zones = {
+      food: {
+        arName: 'قطاع الصناعات الغذائية (sector-food)',
+        enName: 'Food Industries Zone (sector-food)',
+        arReason: 'مناسب للمشاريع الغذائية والأنشطة التي تتطلب بيئة نظيفة ومفصولة عن الصناعات الثقيلة مع سهولة التوزيع.',
+        enReason: 'Suited for food projects requiring a clean, separated environment with convenient distribution access.'
+      },
+      logistics: {
+        arName: 'القطاع اللوجستي والمخازن (sector-logistics)',
+        enName: 'Logistics & Warehousing Zone (sector-logistics)',
+        arReason: 'أنسب خيار للمستودعات وحركة الشاحنات السريعة والربط مع المحاور الرئيسية داخل وخارج عبري.',
+        enReason: 'Ideal for warehousing, fast truck movement, and connectivity with main highways inside and outside Ibri.'
+      },
+      light: {
+        arName: 'قطاع الصناعات التحويلية والخفيفة (sector-light)',
+        enName: 'Light & Transformative Industries Zone (sector-light)',
+        arReason: 'متوازن للمصانع المتوسطة والخفيفة ويوفر مرونة في التشغيل والتوسع المستقبلي.',
+        enReason: 'Well-balanced for medium and light factories offering flexible operations and room for future expansion.'
+      },
+      building: {
+        arName: 'قطاع مواد البناء والإنشاءات (sector-building)',
+        enName: 'Building Materials Zone (sector-building)',
+        arReason: 'مخصص للمشاريع الإنشائية ومواد البناء التي تتطلب مساحات تحميل وتشغيل مناسبة.',
+        enReason: 'Dedicated to construction and building materials projects needing suitable loading and operational yards.'
+      },
+      oilgas: {
+        arName: 'قطاع النفط والغاز (sector-oilgas)',
+        enName: 'Oil & Gas Sector Zone (sector-oilgas)',
+        arReason: 'يخدم الأنشطة المساندة والخدمات الصناعية المرتبطة بقطاع النفط والغاز والمشاريع الكبيرة.',
+        enReason: 'Serves supporting activities and industrial services linked to the oil and gas sector and major projects.'
+      }
+    };
+
+    const i18n = {
+      ar: {
+        pageTitle: 'محاكي قرار الاستثمار والموقع | مدينة عبري الصناعية',
+        badge: 'مدينة عبري الصناعية — تجربة ذكية للمستثمر',
+        heroTitle: 'محاكي قرار الاستثمار والموقع',
+        heroDesc: 'بدل تصفح القوائم العامة، أدخل طبيعة مشروعك ليُرشّح لك المحاكي المنطقة الأنسب في المرحلة الأولى، الأثر المالي خلال أول 5 سنوات وبعدها، وقائمة جاهزيتك للتقديم المباشر.',
+        step1: 'بيانات المشروع والأولويات',
+        step2: 'الترشيح المكاني على الخريطة',
+        step3: 'بطاقة القرار والجاهزية',
+        formTitle: 'حدد مواصفات مشروعك',
+        lblSector: 'القطاع الاستثماري *',
+        secFood: 'القطاع الغذائي',
+        secLogistics: 'القطاع اللوجستي والمخازن',
+        secLight: 'الصناعات التحويلية والخفيفة',
+        secBuilding: 'مواد البناء والإنشاءات',
+        secOilGas: 'قطاع النفط والغاز',
+        lblUse: 'نوع الاستخدام *',
+        useInd: 'صناعي (الحد الأدنى 5,000 م²)',
+        useCom: 'تجاري / خدمي / لوجستي',
+        lblArea: 'المساحة المطلوبة (م²) *',
+        lblPriorities: 'اختر أولوياتك التشغيلية (اختياري)',
+        priLog: 'قرب من الطرق الرئيسية وحركة الشاحنات',
+        priUtil: 'اعتماد أعلى على الكهرباء والمياه',
+        priClean: 'بيئة صناعية خفيفة / غذائية منفصلة',
+        priExp: 'إمكانية التوسع المستقبلي',
+        runBtn: 'تشغيل المحاكي وإصدار بطاقة القرار',
+        resTitle: 'بطاقة القرار الاستثماري — مدينة عبري الصناعية',
+        recLbl: 'المنطقة المرشحة في المرحلة الأولى',
+        fin1Lbl: 'الإيجار السنوي (أول 5 سنوات)',
+        taxNote: 'خصم 50% • + 5% ضريبة',
+        fin2Lbl: 'بعد 5 سنوات (الأساسي)',
+        taxOnly: '+ 5% ضريبة',
+        fin3Lbl: 'مدة العقد',
+        fin3Val: '30 سنة',
+        fin3Sub: 'قابل للتجديد التلقائي',
+        mapTitle: 'توزيع قطاعات المرحلة الأولى (مخطط توضيحي)',
+        mapFood: 'الغذائي',
+        mapLog: 'اللوجستي',
+        mapLight: 'الخفيفة والتحويلية',
+        mapBuild: 'مواد البناء',
+        mapOil: 'قطاع النفط والغاز',
+        docsTitle: 'جاهزية التقديم الفوري — المستندات الرسمية المطلوبة',
+        doc1: 'السجل التجاري بكافة أوراقه (جميع الصفحات في ملف pdf واحد)',
+        doc2: 'شهادة الانتساب لغرفة تجارة وصناعة عمان.',
+        doc3: 'المخطط المبدئي لكيفية استغلال الأرض.',
+        doc4: 'المخطط الزمني لتنفيذ المشروع',
+        masarBtn: 'الانتقال لخدمات مسار لبدء طلب الاستثمار ←',
+        printBtn: 'طباعة / حفظ كـ PDF',
+        currency: 'ر.ع'
+      },
+      en: {
+        pageTitle: 'Investment & Site Decision Simulator | Ibri Industrial City',
+        badge: 'Ibri Industrial City — Smart Investor Experience',
+        heroTitle: 'Investment & Site Decision Simulator',
+        heroDesc: 'Instead of browsing generic lists, enter your project profile so the simulator recommends the best Phase 1 zone, 5-year and base rent impact, and your exact application readiness checklist.',
+        step1: 'Project Profile & Priorities',
+        step2: 'Phase 1 Zone Recommendation',
+        step3: 'Decision Brief & Readiness',
+        formTitle: 'Define Your Project Profile',
+        lblSector: 'Investment Sector *',
+        secFood: 'Food Sector',
+        secLogistics: 'Logistics & Warehousing',
+        secLight: 'Light & Transformative Manufacturing',
+        secBuilding: 'Building & Construction Materials',
+        secOilGas: 'Oil & Gas Sector',
+        lblUse: 'Land Use Type *',
+        useInd: 'Industrial (min 5,000 sqm)',
+        useCom: 'Commercial / Service / Logistics',
+        lblArea: 'Required Area (sqm) *',
+        lblPriorities: 'Select Operational Priorities (Optional)',
+        priLog: 'Near main roads & truck access',
+        priUtil: 'Higher electricity & water demand',
+        priClean: 'Clean, separated light/food zone',
+        priExp: 'Future expansion flexibility',
+        runBtn: 'Run Simulator & Generate Brief',
+        resTitle: 'Investment Decision Brief — Ibri Industrial City',
+        recLbl: 'Recommended Phase 1 Zone',
+        fin1Lbl: 'Annual Rent (First 5 Years)',
+        taxNote: '50% off • + 5% tax',
+        fin2Lbl: 'After 5 Years (Base Rate)',
+        taxOnly: '+ 5% tax',
+        fin3Lbl: 'Lease Term',
+        fin3Val: '30 Years',
+        fin3Sub: 'Automatically renewable',
+        mapTitle: 'Phase 1 Sector Layout (Indicative)',
+        mapFood: 'Food',
+        mapLog: 'Logistics',
+        mapLight: 'Light Manufacturing',
+        mapBuild: 'Building Materials',
+        mapOil: 'Oil & Gas Sector',
+        docsTitle: 'Application Readiness — Required Official Documents',
+        doc1: 'Commercial Registration with all pages (all pages in a single PDF file)',
+        doc2: 'Oman Chamber of Commerce and Industry membership certificate.',
+        doc3: 'Preliminary land utilization layout.',
+        doc4: 'Project implementation timeline',
+        masarBtn: 'Proceed to Masar e-Services to Apply ←',
+        printBtn: 'Print / Save as PDF',
+        currency: 'OMR'
+      }
+    };
+
+    let lang = 'ar';
+    let lastZone = null;
+    let lastArea = 5000;
+    let lastUse = 'industrial';
+
+    function fmt(n) {
+      return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + i18n[lang].currency;
+    }
+
+    function applyLang(next) {
+      lang = next;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.pageTitle;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (t[k]) el.textContent = t[k];
+      });
+      if (lastZone) renderResult(lastZone, lastArea, lastUse);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+    function renderResult(sector, area, use) {
+      const z = zones[sector];
+      const rate = use === 'industrial' ? 0.5 : 1.5;
+      const rent5 = area * rate;
+      const rentBase = rent5 * 2;
+
+      document.getElementById('outZoneName').textContent = lang === 'ar' ? z.arName : z.enName;
+      document.getElementById('outZoneReason').textContent = lang === 'ar' ? z.arReason : z.enReason;
+      document.getElementById('outRent5').textContent = fmt(rent5);
+      document.getElementById('outRentBase').textContent = fmt(rentBase);
+
+      ['food', 'logistics', 'light', 'building', 'oilgas'].forEach(k => {
+        document.getElementById('z-' + k).classList.toggle('active', k === sector);
+        document.getElementById('t-' + k).classList.toggle('active', k === sector);
+      });
+
+      document.getElementById('pill2').classList.add('active');
+      document.getElementById('pill3').classList.add('active');
+      document.getElementById('resultSection').style.display = 'block';
+    }
+
+    document.getElementById('simForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      lastZone = document.getElementById('sector').value;
+      lastUse = document.getElementById('landUse').value;
+      lastArea = Number(document.getElementById('area').value);
+      renderResult(lastZone, lastArea, lastUse);
+      document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
