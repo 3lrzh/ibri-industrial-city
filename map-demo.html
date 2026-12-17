@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">تجربة الخريطة التفاعلية — تقسيم الأراضي | مدينة عبري الصناعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2E1A47;
+      --primary-dark: #1f1132;
+      --accent: #B04A5A;
+      --accent-soft: #fdf2f4;
+      --highlight: #E59E6D;
+      --bg: #f6f4f8;
+      --card: #ffffff;
+      --text: #1f1629;
+      --muted: #655873;
+      --border: #e4dde9;
+      --avail-fill: #efeaf5;
+      --avail-stroke: #8f77ad;
+      --avail-hover: #e2d6ef;
+      --res-fill: #e9e7ec;
+      --res-stroke: #bdb7c4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 60px;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 70%, #4b2349);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(46, 26, 71, 0.18);
+      border-bottom: 4px solid var(--highlight);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(229, 158, 109, 0.18);
+      border: 1px solid rgba(229, 158, 109, 0.45);
+      color: #ffebd8;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: #fff; color: var(--primary-dark); }
+
+    .header-card h1 { font-size: 23px; font-weight: 800; margin-bottom: 4px; }
+    .header-card p { font-size: 14.5px; color: rgba(255, 255, 255, 0.9); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(46, 26, 71, 0.05);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .dot-avail { background: var(--avail-fill); border: 1.5px solid var(--avail-stroke); }
+    .dot-selected { background: var(--accent); border: 1.5px solid var(--primary); }
+    .dot-res { background: var(--res-fill); border: 1.5px solid var(--res-stroke); }
+
+    .map-wrap {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .plot-rect {
+      fill: var(--avail-fill);
+      stroke: var(--avail-stroke);
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 0.2s, stroke 0.2s;
+    }
+
+    .plot-rect:hover { fill: var(--avail-hover); stroke: var(--primary); }
+    .plot-rect.selected { fill: var(--accent); stroke: var(--primary); stroke-width: 3; }
+
+    .plot-rect.reserved {
+      fill: var(--res-fill);
+      stroke: var(--res-stroke);
+      cursor: not-allowed;
+    }
+
+    .plot-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      fill: var(--primary);
+      pointer-events: none;
+    }
+
+    .plot-area-text {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: var(--muted);
+      pointer-events: none;
+    }
+
+    .plot-label.selected, .plot-area-text.selected { fill: #ffffff; }
+    .plot-label.reserved, .plot-area-text.reserved { fill: #8b8594; }
+
+    .road-text {
+      font-family: 'Cairo', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      fill: #9b91a8;
+      letter-spacing: 0.5px;
+    }
+
+    .info-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .info-card-body { display: none; }
+    .info-card-body.active { display: block; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .status-avail { background: #ecfdf3; color: #15803d; border: 1px solid #bbf7d0; }
+
+    .plot-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .plot-sector {
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .spec-list { display: grid; gap: 10px; margin-bottom: 20px; }
+
+    .spec-item {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .spec-lbl { color: var(--muted); font-weight: 600; }
+    .spec-val { color: var(--primary); font-weight: 800; }
+
+    .sim-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(46, 26, 71, 0.16);
+      transition: opacity 0.2s;
+    }
+
+    .sim-btn:hover { opacity: 0.94; }
+
+    .hint-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div class="header-badge" data-i18n="badge">نموذج تجريبي — مدينة عبري الصناعية</div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+      <h1 data-i18n="heroTitle">الخريطة التفاعلية لقطع الأراضي — قطاع النفط والغاز</h1>
+      <p data-i18n="heroDesc">اضغط على أي قطعة أرض متاحة داخل البلوك لاستعراض مساحتها ونوع استخدامها والانتقال مباشرة إلى محاكي الإيجار والتكلفة.</p>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <div class="card-title">
+          <span data-i18n="mapHeading">بلوك قطاع النفط والغاز (تجريبي)</span>
+          <div class="legend">
+            <span><i class="dot dot-avail"></i><em style="font-style:normal" data-i18n="legAvail">متاحة</em></span>
+            <span><i class="dot dot-selected"></i><em style="font-style:normal" data-i18n="legSel">محددة</em></span>
+            <span><i class="dot dot-res"></i><em style="font-style:normal" data-i18n="legRes">محجوزة</em></span>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <svg viewBox="0 0 600 320" width="100%" aria-label="Oil and Gas Block Demo Map">
+            <!-- Outer Road Frame -->
+            <rect x="6" y="6" width="588" height="308" rx="14" fill="#f1edf6" stroke="#ded6e8" stroke-width="2" />
+            <text x="300" y="25" text-anchor="middle" class="road-text" data-i18n="roadNorth">الشارع الرئيسي — المرحلة الأولى</text>
+
+            <!-- Plot OG-101 -->
+            <g class="plot-group" data-id="OG-101" data-area="5000" data-status="available">
+              <rect id="rect-OG-101" class="plot-rect" x="28" y="42" width="170" height="106" rx="10" />
+              <text id="lbl-OG-101" class="plot-label" x="113" y="88" text-anchor="middle">OG-101</text>
+              <text id="area-OG-101" class="plot-area-text" x="113" y="112" text-anchor="middle">5,000 م²</text>
+            </g>
+
+            <!-- Plot OG-102 -->
+            <g class="plot-group" data-id="OG-102" data-area="7500" data-status="available">
+              <rect id="rect-OG-102" class="plot-rect" x="215" y="42" width="170" height="106" rx="10" />
+              <text id="lbl-OG-102" class="plot-label" x="300" y="88" text-anchor="middle">OG-102</text>
+              <text id="area-OG-102" class="plot-area-text" x="300" y="112" text-anchor="middle">7,500 م²</text>
+            </g>
+
+            <!-- Plot OG-103 (Reserved) -->
+            <g class="plot-group" data-id="OG-103" data-area="6000" data-status="reserved">
+              <rect id="rect-OG-103" class="plot-rect reserved" x="402" y="42" width="170" height="106" rx="10" />
+              <text id="lbl-OG-103" class="plot-label reserved" x="487" y="88" text-anchor="middle">OG-103</text>
+              <text id="area-OG-103" class="plot-area-text reserved" x="487" y="112" text-anchor="middle" data-i18n="reservedTxt">محجوزة</text>
+            </g>
+
+            <!-- Internal Street -->
+            <line x1="28" y1="165" x2="572" y2="165" stroke="#d5cce0" stroke-width="6" stroke-dasharray="14 10" />
+
+            <!-- Plot OG-104 -->
+            <g class="plot-group" data-id="OG-104" data-area="10000" data-status="available">
+              <rect id="rect-OG-104" class="plot-rect" x="28" y="182" width="262" height="110" rx="10" />
+              <text id="lbl-OG-104" class="plot-label" x="159" y="232" text-anchor="middle">OG-104</text>
+              <text id="area-OG-104" class="plot-area-text" x="159" y="256" text-anchor="middle">10,000 م²</text>
+            </g>
+
+            <!-- Plot OG-105 -->
+            <g class="plot-group" data-id="OG-105" data-area="8500" data-status="available">
+              <rect id="rect-OG-105" class="plot-rect" x="310" y="182" width="262" height="110" rx="10" />
+              <text id="lbl-OG-105" class="plot-label" x="441" y="232" text-anchor="middle">OG-105</text>
+              <text id="area-OG-105" class="plot-area-text" x="441" y="256" text-anchor="middle">8,500 م²</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="card-title" data-i18n="infoTitle">تفاصيل قطعة الأرض</div>
+
+        <div class="info-empty" id="infoEmpty" data-i18n="emptyMsg">
+          اضغط على أي قطعة أرض متاحة في الخريطة لعرض بياناتها هنا والانتقال مباشرة للمحاكي.
+        </div>
+
+        <div class="info-card-body" id="infoBody">
+          <div class="status-pill status-avail" data-i18n="statusAvail">متاحة للاستثمار</div>
+          <div class="plot-heading" id="outPlotId">—</div>
+          <div class="plot-sector" data-i18n="sectorName">قطاع النفط والغاز (sector-oilgas)</div>
+
+          <div class="spec-list">
+            <div class="spec-item">
+              <span class="spec-lbl" data-i18n="lblArea">مساحة الأرض</span>
+              <span class="spec-val" id="outArea">—</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl" data-i18n="lblUse">نوع الاستخدام</span>
+              <span class="spec-val" data-i18n="valUse">صناعي فقط</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl" data-i18n="lblTerm">مدة العقد</span>
+              <span class="spec-val" data-i18n="valTerm">30 سنة قابل للتجديد التلقائي</span>
+            </div>
+          </div>
+
+          <a href="#" id="goToSimBtn" class="sim-btn" data-i18n="goSimBtn">الانتقال إلى المحاكي لحساب الإيجار والتكلفة ←</a>
+          <div class="hint-note" data-i18n="hintNote">سيتم تعبئة القطاع والمساحة تلقائياً في صفحة المحاكي</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      ar: {
+        pageTitle: 'تجربة الخريطة التفاعلية — تقسيم الأراضي | مدينة عبري الصناعية',
+        badge: 'نموذج تجريبي — مدينة عبري الصناعية',
+        heroTitle: 'الخريطة التفاعلية لقطع الأراضي — قطاع النفط والغاز',
+        heroDesc: 'اضغط على أي قطعة أرض متاحة داخل البلوك لاستعراض مساحتها ونوع استخدامها والانتقال مباشرة إلى محاكي الإيجار والتكلفة.',
+        mapHeading: 'بلوك قطاع النفط والغاز (تجريبي)',
+        legAvail: 'متاحة',
+        legSel: 'محددة',
+        legRes: 'محجوزة',
+        roadNorth: 'الشارع الرئيسي — المرحلة الأولى',
+        reservedTxt: 'محجوزة',
+        infoTitle: 'تفاصيل قطعة الأرض',
+        emptyMsg: 'اضغط على أي قطعة أرض متاحة في الخريطة لعرض بياناتها هنا والانتقال مباشرة للمحاكي.',
+        statusAvail: 'متاحة للاستثمار',
+        sectorName: 'قطاع النفط والغاز (sector-oilgas)',
+        lblArea: 'مساحة الأرض',
+        lblUse: 'نوع الاستخدام',
+        valUse: 'صناعي فقط',
+        lblTerm: 'مدة العقد',
+        valTerm: '30 سنة قابل للتجديد التلقائي',
+        goSimBtn: 'الانتقال إلى المحاكي لحساب الإيجار والتكلفة ←',
+        hintNote: 'سيتم تعبئة القطاع والمساحة تلقائياً في صفحة المحاكي',
+        sqm: 'م²'
+      },
+      en: {
+        pageTitle: 'Interactive Plot Map Demo | Ibri Industrial City',
+        badge: 'Demo Prototype — Ibri Industrial City',
+        heroTitle: 'Interactive Land Plots Map — Oil & Gas Sector',
+        heroDesc: 'Click any available plot inside the block to inspect its area and land use, then jump directly to the rent and cost simulator.',
+        mapHeading: 'Oil & Gas Block (Demo)',
+        legAvail: 'Available',
+        legSel: 'Selected',
+        legRes: 'Reserved',
+        roadNorth: 'Main Road — Phase 1',
+        reservedTxt: 'Reserved',
+        infoTitle: 'Plot Details',
+        emptyMsg: 'Click any available plot on the map to view its details here and proceed to the simulator.',
+        statusAvail: 'Available for Investment',
+        sectorName: 'Oil & Gas Sector (sector-oilgas)',
+        lblArea: 'Plot Area',
+        lblUse: 'Land Use Type',
+        valUse: 'Industrial Only',
+        lblTerm: 'Lease Term',
+        valTerm: '30 years, auto-renewable',
+        goSimBtn: 'Go to Simulator for Rent & Cost →',
+        hintNote: 'Sector and area will be pre-filled automatically',
+        sqm: 'sqm'
+      }
+    };
+
+    let lang = 'ar';
+    let selectedPlot = null;
+
+    function updatePlotTexts() {
+      const unit = i18n[lang].sqm;
+      document.querySelectorAll('.plot-group').forEach(g => {
+        const id = g.dataset.id;
+        const status = g.dataset.status;
+        const area = Number(g.dataset.area).toLocaleString('en-US');
+        const el = document.getElementById('area-' + id);
+        if (el) {
+          el.textContent = status === 'reserved' ? i18n[lang].reservedTxt : `${area} ${unit}`;
+        }
+      });
+    }
+
+    function selectPlot(id, area) {
+      selectedPlot = { id, area };
+
+      document.querySelectorAll('.plot-rect, .plot-label, .plot-area-text').forEach(el => {
+        el.classList.remove('selected');
+      });
+
+      document.getElementById('rect-' + id).classList.add('selected');
+      document.getElementById('lbl-' + id).classList.add('selected');
+      document.getElementById('area-' + id).classList.add('selected');
+
+      document.getElementById('infoEmpty').style.display = 'none';
+      document.getElementById('infoBody').classList.add('active');
+
+      document.getElementById('outPlotId').textContent = (lang === 'ar' ? 'قطعة رقم: ' : 'Plot No: ') + id;
+      document.getElementById('outArea').textContent = Number(area).toLocaleString('en-US') + ' ' + i18n[lang].sqm;
+      document.getElementById('goToSimBtn').href = `simulator.html?sector=oilgas&area=${area}&use=industrial`;
+    }
+
+    document.querySelectorAll('.plot-group').forEach(g => {
+      g.addEventListener('click', () => {
+        if (g.dataset.status !== 'available') return;
+        selectPlot(g.dataset.id, g.dataset.area);
+      });
+    });
+
+    function applyLang(next) {
+      lang = next;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.pageTitle;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (t[k]) el.textContent = t[k];
+      });
+      updatePlotTexts();
+      if (selectedPlot) {
+        selectPlot(selectedPlot.id, selectedPlot.area);
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  </script>
+</body>
+</html>
