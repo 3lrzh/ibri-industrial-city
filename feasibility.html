@@ -320,6 +320,13 @@
       margin-top: 2px;
     }
 
+    .base-rent-note {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
     .incentives-box {
       background: var(--incentive-bg);
       border: 1px solid var(--incentive-border);
@@ -359,16 +366,45 @@
       font-size: 13.5px;
     }
 
+    .report-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .masar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 24px;
+      box-shadow: 0 6px 16px rgba(46, 26, 71, 0.16);
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .masar-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
     .print-btn {
-      margin-top: 16px;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
       background: #fff;
       color: var(--primary);
       border: 1.5px solid var(--primary);
-      border-radius: 10px;
-      padding: 9px 18px;
+      border-radius: 12px;
+      padding: 11px 20px;
       cursor: pointer;
     }
 
@@ -381,7 +417,7 @@
         background: #fff;
         padding: 0;
       }
-      #inputCard, .print-btn, .submit-wrap, .lang-switch {
+      #inputCard, .report-actions, .submit-wrap, .lang-switch {
         display: none !important;
       }
       #reportSection {
@@ -496,9 +532,10 @@
       <div class="breakdown-list" id="breakdownList"></div>
 
       <div class="incentives-box">
-        <div class="incentives-title" data-i18n="incentivesTitle">حوافز مدينة عبري الصناعية</div>
+        <div class="incentives-title" data-i18n="incentivesTitle">حوافز ومزايا مدينة عبري الصناعية</div>
         <ul class="incentives-list">
           <li data-i18n="incentive1">تخفيض القيمة الإيجارية لمدة 5 سنوات بنسبة 50% للمشاريع الجديدة</li>
+          <li data-i18n="incentive2">مدة العقد 30 سنة قابل للتجديد التلقائي</li>
         </ul>
       </div>
 
@@ -506,7 +543,10 @@
         <strong>تنويه استرشادي:</strong> الإيجار السنوي يعكس التسعيرة المعتمدة بعد التخفيض ضمن حوافز مدينة عبري الصناعية، أما القيم الواردة في أعمال التشييد والبناء وتكاليف التأسيس والتشغيل وإجمالي تكلفة المشروع فهي تقديرية ومبدئية استرشادية غير واقعية أو نهائية، وتخضع للدراسة الفنية التفصيلية والمواصفات المعتمدة وعروض الأسعار الفعلية وقت التنفيذ.
       </div>
 
-      <button type="button" class="print-btn" onclick="window.print()" data-i18n="printBtn">طباعة / حفظ كـ PDF</button>
+      <div class="report-actions">
+        <a href="https://eservices.emassar.om/service-details/5" target="_blank" rel="noopener noreferrer" class="masar-btn" data-i18n="masarBtn">الانتقال لخدمات مسار لبدء طلب الاستثمار ←</a>
+        <button type="button" class="print-btn" onclick="window.print()" data-i18n="printBtn">طباعة / حفظ كـ PDF</button>
+      </div>
     </section>
   </div>
 
@@ -558,15 +598,18 @@
         taxLine: '+ 5% ضريبة',
         afterDiscountNote: 'السعر بعد التخفيض ضمن حوافز مدينة عبري الصناعية',
         outTotalLbl: 'إجمالي التكلفة التقديرية المبدئية',
-        incentivesTitle: 'حوافز مدينة عبري الصناعية',
+        incentivesTitle: 'حوافز ومزايا مدينة عبري الصناعية',
         incentive1: 'تخفيض القيمة الإيجارية لمدة 5 سنوات بنسبة 50% للمشاريع الجديدة',
+        incentive2: 'مدة العقد 30 سنة قابل للتجديد التلقائي',
         disclaimer: '<strong>تنويه استرشادي:</strong> الإيجار السنوي يعكس التسعيرة المعتمدة بعد التخفيض ضمن حوافز مدينة عبري الصناعية، أما القيم الواردة في أعمال التشييد والبناء وتكاليف التأسيس والتشغيل وإجمالي تكلفة المشروع فهي تقديرية ومبدئية استرشادية غير واقعية أو نهائية، وتخضع للدراسة الفنية التفصيلية والمواصفات المعتمدة وعروض الأسعار الفعلية وقت التنفيذ.',
+        masarBtn: 'الانتقال لخدمات مسار لبدء طلب الاستثمار ←',
         printBtn: 'طباعة / حفظ كـ PDF',
         currency: 'ر.ع',
         perYear: '/ سنة',
         sqm: 'م²',
-        itemRentTitle: 'الإيجار السنوي للأرض',
+        itemRentTitle: 'الإيجار السنوي للأرض (أول 5 سنوات — خصم 50%)',
         itemRentSub: (land, useLabel) => `بناءً على مساحة الأرض الكلية (${land} م²) ونوع الاستخدام (${useLabel}) — بعد التخفيض ضمن حوافز مدينة عبري الصناعية`,
+        itemBaseRent: (baseAmt) => `الإيجار السنوي بعد 5 سنوات (السعر الأساسي): ${baseAmt} / سنة`,
         itemBuildTitle: 'أعمال البناء والتشييد التقديرية',
         itemBuildSub: (build) => `تقدير مبدئي غير نهائي بناءً على مساحة البناء (${build} م²) ومتوسطات استرشادية`,
         itemWallTitle: 'السور الخارجي التقديري',
@@ -617,15 +660,18 @@
         taxLine: '+ 5% tax',
         afterDiscountNote: 'Discounted rate under Ibri Industrial City incentives',
         outTotalLbl: 'Estimated Total Initial Cost',
-        incentivesTitle: 'Ibri Industrial City Incentives',
+        incentivesTitle: 'Ibri Industrial City Incentives & Terms',
         incentive1: '50% rental value reduction for 5 years for new projects',
+        incentive2: '30-year lease term, automatically renewable',
         disclaimer: '<strong>Indicative Notice:</strong> Annual rent reflects the rate under Ibri Industrial City incentives, while construction, building works, setup/operating costs, and total project cost are indicative, preliminary, non-binding estimates—not actual or final figures—and remain subject to detailed technical study, approved specifications, and real quotations upon execution.',
+        masarBtn: 'Proceed to Masar e-Services to Apply →',
         printBtn: 'Print / Save as PDF',
         currency: 'OMR',
         perYear: '/ year',
         sqm: 'sqm',
-        itemRentTitle: 'Estimated Annual Land Rent',
+        itemRentTitle: 'Annual Land Rent (First 5 Years — 50% Off)',
         itemRentSub: (land, useLabel) => `Based on total land area (${land} sqm) and land use (${useLabel}) — discounted under Ibri Industrial City incentives`,
+        itemBaseRent: (baseAmt) => `Annual rent after 5 years (base rate): ${baseAmt} / year`,
         itemBuildTitle: 'Estimated Construction & Building Works',
         itemBuildSub: (build) => `Indicative, non-final estimate based on build area (${build} sqm) and reference benchmarks`,
         itemWallTitle: 'Estimated Perimeter Wall',
@@ -716,6 +762,7 @@
     function calculateEstimate({ sector, landUseType, landArea, buildArea }) {
       const ratePerSqm = landUseType === 'industrial' ? 0.5 : 1.5;
       const annualRent = landArea * ratePerSqm;
+      const baseAnnualRent = annualRent * 2;
 
       const avgBuildRate = 120;
       const buildingCost = buildArea * avgBuildRate;
@@ -740,6 +787,7 @@
 
       return {
         annualRent,
+        baseAnnualRent,
         buildingCost,
         boundaryWallCost,
         equipmentAndSetupCost,
@@ -766,6 +814,7 @@
           <div>
             <div class="item-title">${t.itemRentTitle}</div>
             <div class="item-sub">${t.itemRentSub(landFormatted, useLabel)}</div>
+            <div class="base-rent-note">${t.itemBaseRent(formatOmr(est.baseAnnualRent))}</div>
           </div>
           <div class="item-amount">
             <div>${formatOmr(est.annualRent)} ${t.perYear}</div>
