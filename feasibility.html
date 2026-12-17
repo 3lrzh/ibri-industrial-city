@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">الدراسة التقديرية للمشاريع | مدينة عبري الصناعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --primary-dark: #09273d;
+      --accent: #15803d;
+      --accent-soft: #ecfdf5;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #5c6b7a;
+      --border: #dce4ec;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 60px;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(15, 61, 94, 0.14);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .header-card h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .header-card p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 740px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .header-card, .card {
+        padding: 20px;
+      }
+      .header-card h1 {
+        font-size: 21px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input, select {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 94, 0.1);
+    }
+
+    .submit-wrap {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 28px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status-ok {
+      color: var(--accent);
+    }
+
+    .status-err {
+      color: #b91c1c;
+    }
+
+    #reportSection {
+      display: none;
+    }
+
+    .summary-banner {
+      background: var(--accent-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .summary-banner .label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-banner .value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .breakdown-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .breakdown-item .item-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .breakdown-item .item-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .breakdown-item .item-amount {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+
+    .print-btn {
+      margin-top: 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 18px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #f0f6fa;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      #inputCard, .print-btn, .submit-wrap, .lang-switch {
+        display: none !important;
+      }
+      #reportSection {
+        display: block !important;
+      }
+      .card, .header-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div class="header-badge" data-i18n="badge">مدينة عبري الصناعية — خدمات المستثمرين</div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+      <h1 data-i18n="heroTitle">الدراسة التقديرية المبدئية للمشاريع</h1>
+      <p data-i18n="heroDesc">أدخل بيانات المشروع والمساحات المطلوبة للحصول على تقدير أولي منظم يوضح الإيجار السنوي ومتطلبات التأسيس والمشروع، مع حفظ بيانات اهتمامك لدى مكتب خدمات المستثمرين.</p>
+    </header>
+
+    <section class="card" id="inputCard">
+      <h2 class="card-title" data-i18n="formTitle">بيانات المشروع والمستثمر</h2>
+      <form id="feasibilityForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="investorName" data-i18n="lblName">الاسم / اسم الشركة *</label>
+            <input type="text" id="investorName" name="investorName" required data-i18n-placeholder="phName" placeholder="مثال: شركة الظاهرة للصناعات" />
+          </div>
+
+          <div class="field">
+            <label for="phone" data-i18n="lblPhone">رقم التواصل *</label>
+            <input type="tel" id="phone" name="phone" required data-i18n-placeholder="phPhone" placeholder="مثال: 9xxxxxxx" />
+          </div>
+
+          <div class="field">
+            <label for="sector" data-i18n="lblSector">القطاع *</label>
+            <select id="sector" name="sector" required>
+              <option value="" disabled selected data-i18n="optSectorDefault">اختر القطاع</option>
+              <option value="food" data-i18n="secFood">القطاع الغذائي</option>
+              <option value="logistics" data-i18n="secLogistics">القطاع اللوجستي والمخازن</option>
+              <option value="manufacturing" data-i18n="secManufacturing">الصناعات التحويلية والخفيفة</option>
+              <option value="building_materials" data-i18n="secMaterials">مواد البناء والإنشاءات</option>
+              <option value="recycling" data-i18n="secRecycling">التدوير والبيئة</option>
+              <option value="services_trade" data-i18n="secServices">الخدمات والتجارة</option>
+              <option value="other" data-i18n="secOther">قطاعات أخرى</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="landUseType" data-i18n="lblLandUse">نوع الاستخدام *</label>
+            <select id="landUseType" name="landUseType" required>
+              <option value="" disabled selected data-i18n="optUseDefault">اختر نوع الاستخدام</option>
+              <option value="industrial" data-i18n="useIndustrial">صناعي</option>
+              <option value="commercial_logistics" data-i18n="useCommercial">تجاري / خدمي / لوجستي</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="landArea" data-i18n="lblLandArea">المساحة الكلية للأرض (م²) *</label>
+            <input type="number" id="landArea" name="landArea" min="100" step="any" required data-i18n-placeholder="phLandArea" placeholder="مثال: 3000" />
+          </div>
+
+          <div class="field">
+            <label for="buildArea" data-i18n="lblBuildArea">مساحة البناء التقديرية (م²) *</label>
+            <input type="number" id="buildArea" name="buildArea" min="50" step="any" required data-i18n-placeholder="phBuildArea" placeholder="مثال: 1500" />
+          </div>
+
+          <div class="field full">
+            <label for="readiness" data-i18n="lblReadiness">مستوى الجاهزية الحالية *</label>
+            <select id="readiness" name="readiness" required>
+              <option value="ready_soon" data-i18n="readySoon">جاهز للتنفيذ خلال فترة قريبة</option>
+              <option value="studying" selected data-i18n="readyStudying">قيد دراسة المشروع</option>
+              <option value="exploring" data-i18n="readyExploring">استطلاع أولي وجمع معلومات</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="btn-primary" id="submitBtn" data-i18n="submitBtn">إصدار الدراسة التقديرية</button>
+          <span class="status-msg" id="statusMsg"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="reportSection">
+      <h2 class="card-title" data-i18n="reportTitle">ملخص الدراسة التقديرية المبدئية</h2>
+
+      <div class="summary-banner">
+        <div>
+          <div class="label" data-i18n="outInvestorLbl">الجهة / المستثمر</div>
+          <div id="outInvestor" style="font-weight: 700; font-size: 16px;">—</div>
+        </div>
+        <div>
+          <div class="label" data-i18n="outRentLbl">الإيجار السنوي التقديري</div>
+          <div class="value" id="outAnnualRent">—</div>
+        </div>
+        <div>
+          <div class="label" data-i18n="outTotalLbl">إجمالي التكلفة التقديرية المبدئية</div>
+          <div class="value" id="outTotalCost">—</div>
+        </div>
+      </div>
+
+      <div class="breakdown-list" id="breakdownList"></div>
+
+      <div class="disclaimer" data-i18n="disclaimer">
+        <strong>تنويه استرشادي:</strong> جميع القيم الواردة في هذا التقرير تقديرية ومبدئية لأغراض التخطيط الأولي في مدينة عبري الصناعية، وتخضع للدراسة الفنية التفصيلية، والمواصفات المعتمدة، وعروض الأسعار الفعلية وقت التنفيذ.
+      </div>
+
+      <button type="button" class="print-btn" onclick="window.print()" data-i18n="printBtn">طباعة / حفظ كـ PDF</button>
+    </section>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://yoawvjhsuelcfohejlzy.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Yci9ruEhb29kR_4KUl675w_I4ojZeak';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const translations = {
+      ar: {
+        pageTitle: 'الدراسة التقديرية للمشاريع | مدينة عبري الصناعية',
+        badge: 'مدينة عبري الصناعية — خدمات المستثمرين',
+        heroTitle: 'الدراسة التقديرية المبدئية للمشاريع',
+        heroDesc: 'أدخل بيانات المشروع والمساحات المطلوبة للحصول على تقدير أولي منظم يوضح الإيجار السنوي ومتطلبات التأسيس والمشروع، مع حفظ بيانات اهتمامك لدى مكتب خدمات المستثمرين.',
+        formTitle: 'بيانات المشروع والمستثمر',
+        lblName: 'الاسم / اسم الشركة *',
+        phName: 'مثال: شركة الظاهرة للصناعات',
+        lblPhone: 'رقم التواصل *',
+        phPhone: 'مثال: 9xxxxxxx',
+        lblSector: 'القطاع *',
+        optSectorDefault: 'اختر القطاع',
+        secFood: 'القطاع الغذائي',
+        secLogistics: 'القطاع اللوجستي والمخازن',
+        secManufacturing: 'الصناعات التحويلية والخفيفة',
+        secMaterials: 'مواد البناء والإنشاءات',
+        secRecycling: 'التدوير والبيئة',
+        secServices: 'الخدمات والتجارة',
+        secOther: 'قطاعات أخرى',
+        lblLandUse: 'نوع الاستخدام *',
+        optUseDefault: 'اختر نوع الاستخدام',
+        useIndustrial: 'صناعي',
+        useCommercial: 'تجاري / خدمي / لوجستي',
+        lblLandArea: 'المساحة الكلية للأرض (م²) *',
+        phLandArea: 'مثال: 3000',
+        lblBuildArea: 'مساحة البناء التقديرية (م²) *',
+        phBuildArea: 'مثال: 1500',
+        lblReadiness: 'مستوى الجاهزية الحالية *',
+        readySoon: 'جاهز للتنفيذ خلال فترة قريبة',
+        readyStudying: 'قيد دراسة المشروع',
+        readyExploring: 'استطلاع أولي وجمع معلومات',
+        submitBtn: 'إصدار الدراسة التقديرية',
+        savingBtn: 'جاري الحفظ...',
+        reportTitle: 'ملخص الدراسة التقديرية المبدئية',
+        outInvestorLbl: 'الجهة / المستثمر',
+        outRentLbl: 'الإيجار السنوي التقديري',
+        outTotalLbl: 'إجمالي التكلفة التقديرية المبدئية',
+        disclaimer: '<strong>تنويه استرشادي:</strong> جميع القيم الواردة في هذا التقرير تقديرية ومبدئية لأغراض التخطيط الأولي في مدينة عبري الصناعية، وتخضع للدراسة الفنية التفصيلية، والمواصفات المعتمدة، وعروض الأسعار الفعلية وقت التنفيذ.',
+        printBtn: 'طباعة / حفظ كـ PDF',
+        currency: 'ر.ع',
+        perYear: '/ سنة',
+        sqm: 'م²',
+        itemRentTitle: 'الإيجار السنوي للأرض',
+        itemRentSub: (land, useLabel) => `بناءً على مساحة الأرض الكلية (${land} م²) ونوع الاستخدام (${useLabel})`,
+        itemBuildTitle: 'أعمال البناء والتشييد التقديرية',
+        itemBuildSub: (build) => `بناءً على مساحة البناء التقديرية (${build} م²) وفق متوسطات السوق`,
+        itemWallTitle: 'السور الخارجي التقديري',
+        itemWallSub: 'وفق المواصفات الفنية المعتمدة ومحيط الأرض التقديري',
+        itemEquipTitle: 'التجهيزات والمعدات والتشغيل المبدئي',
+        itemEquipSub: (sectorLabel) => `تقدير أولي مرتبط بالقطاع (${sectorLabel}) وحجم المشروع`,
+        errInvalid: 'يرجى تعبئة جميع الحقول المطلوبة بقيم صحيحة.',
+        errSave: 'تم عرض التقدير، ولكن تعذّر الحفظ في قاعدة البيانات: ',
+        okSave: 'تم إصدار الدراسة التقديرية وحفظ البيانات بنجاح.'
+      },
+      en: {
+        pageTitle: 'Preliminary Project Feasibility | Ibri Industrial City',
+        badge: 'Ibri Industrial City — Investor Services',
+        heroTitle: 'Preliminary Project Feasibility Estimate',
+        heroDesc: 'Enter your project details and required areas to receive an initial estimate covering annual land rent and project setup costs, while registering your interest with Investor Services.',
+        formTitle: 'Project & Investor Details',
+        lblName: 'Name / Company Name *',
+        phName: 'e.g., Al Dhahirah Industries LLC',
+        lblPhone: 'Contact Number *',
+        phPhone: 'e.g., 9xxxxxxx',
+        lblSector: 'Sector *',
+        optSectorDefault: 'Select Sector',
+        secFood: 'Food Sector',
+        secLogistics: 'Logistics & Warehousing',
+        secManufacturing: 'Light & Transformative Manufacturing',
+        secMaterials: 'Building & Construction Materials',
+        secRecycling: 'Recycling & Environment',
+        secServices: 'Services & Trade',
+        secOther: 'Other Sectors',
+        lblLandUse: 'Land Use Type *',
+        optUseDefault: 'Select Land Use Type',
+        useIndustrial: 'Industrial',
+        useCommercial: 'Commercial / Service / Logistics',
+        lblLandArea: 'Total Land Area (sqm) *',
+        phLandArea: 'e.g., 3000',
+        lblBuildArea: 'Estimated Build Area (sqm) *',
+        phBuildArea: 'e.g., 1500',
+        lblReadiness: 'Current Readiness Level *',
+        readySoon: 'Ready to execute in the near term',
+        readyStudying: 'Under feasibility / project study',
+        readyExploring: 'Initial exploration & information gathering',
+        submitBtn: 'Generate Feasibility Estimate',
+        savingBtn: 'Saving...',
+        reportTitle: 'Preliminary Feasibility Summary',
+        outInvestorLbl: 'Applicant / Company',
+        outRentLbl: 'Estimated Annual Rent',
+        outTotalLbl: 'Estimated Total Initial Cost',
+        disclaimer: '<strong>Indicative Notice:</strong> All figures in this report are preliminary estimates for initial planning in Ibri Industrial City and remain subject to detailed technical assessment, approved specifications, and actual market quotations upon execution.',
+        printBtn: 'Print / Save as PDF',
+        currency: 'OMR',
+        perYear: '/ year',
+        sqm: 'sqm',
+        itemRentTitle: 'Estimated Annual Land Rent',
+        itemRentSub: (land, useLabel) => `Based on total land area (${land} sqm) and land use (${useLabel})`,
+        itemBuildTitle: 'Estimated Construction & Building Works',
+        itemBuildSub: (build) => `Based on estimated build area (${build} sqm) and market benchmarks`,
+        itemWallTitle: 'Estimated Perimeter Wall',
+        itemWallSub: 'Based on approved technical specifications and estimated plot perimeter',
+        itemEquipTitle: 'Equipment, Fit-Out & Initial Operations',
+        itemEquipSub: (sectorLabel) => `Indicative estimate aligned with sector (${sectorLabel}) and project scale`,
+        errInvalid: 'Please complete all required fields with valid values.',
+        errSave: 'Estimate displayed, but saving to database failed: ',
+        okSave: 'Feasibility estimate generated and details saved successfully.'
+      }
+    };
+
+    let currentLang = 'ar';
+    let lastPayload = null;
+    let lastEstimate = null;
+
+    const form = document.getElementById('feasibilityForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const reportSection = document.getElementById('reportSection');
+
+    function getSectorLabel(sectorKey, lang = currentLang) {
+      const map = {
+        food: translations[lang].secFood,
+        logistics: translations[lang].secLogistics,
+        manufacturing: translations[lang].secManufacturing,
+        building_materials: translations[lang].secMaterials,
+        recycling: translations[lang].secRecycling,
+        services_trade: translations[lang].secServices,
+        other: translations[lang].secOther
+      };
+      return map[sectorKey] || sectorKey;
+    }
+
+    function getLandUseLabel(useKey, lang = currentLang) {
+      return useKey === 'industrial'
+        ? translations[lang].useIndustrial
+        : translations[lang].useCommercial;
+    }
+
+    function formatOmr(num) {
+      const t = translations[currentLang];
+      return Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 3
+      }) + ' ' + t.currency;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key] && typeof t[key] === 'string') {
+          if (key === 'disclaimer') {
+            el.innerHTML = t[key];
+          } else {
+            el.textContent = t[key];
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (t[key]) {
+          el.placeholder = t[key];
+        }
+      });
+
+      if (lastPayload && lastEstimate) {
+        renderReport(lastPayload, lastEstimate);
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    function calculateEstimate({ sector, landUseType, landArea, buildArea }) {
+      const ratePerSqm = landUseType === 'industrial' ? 0.5 : 1.5;
+      const annualRent = landArea * ratePerSqm;
+
+      const avgBuildRate = 120;
+      const buildingCost = buildArea * avgBuildRate;
+
+      const perimeterFactor = Math.max(1, Math.sqrt(landArea) / 55);
+      const boundaryWallCost = Math.round(10000 * perimeterFactor);
+
+      const equipmentMultipliers = {
+        food: 0.85,
+        logistics: 0.35,
+        manufacturing: 0.75,
+        building_materials: 0.80,
+        recycling: 0.85,
+        services_trade: 0.40,
+        other: 0.65
+      };
+      const mult = equipmentMultipliers[sector] ?? 0.65;
+      const equipmentAndSetupCost = Math.round(buildingCost * mult);
+
+      const totalEstimatedCost = annualRent + buildingCost + boundaryWallCost + equipmentAndSetupCost;
+
+      return {
+        annualRent,
+        buildingCost,
+        boundaryWallCost,
+        equipmentAndSetupCost,
+        totalEstimatedCost
+      };
+    }
+
+    function renderReport(data, est) {
+      const t = translations[currentLang];
+      const sectorLabel = getSectorLabel(data.sector, currentLang);
+      const useLabel = getLandUseLabel(data.landUseType, currentLang);
+
+      document.getElementById('outInvestor').textContent =
+        `${data.investorName} (${sectorLabel} — ${useLabel})`;
+      document.getElementById('outAnnualRent').textContent = formatOmr(est.annualRent);
+      document.getElementById('outTotalCost').textContent = formatOmr(est.totalEstimatedCost);
+
+      const landFormatted = Number(data.landArea).toLocaleString('en-US');
+      const buildFormatted = Number(data.buildArea).toLocaleString('en-US');
+
+      const list = document.getElementById('breakdownList');
+      list.innerHTML = `
+        <div class="breakdown-item">
+          <div>
+            <div class="item-title">${t.itemRentTitle}</div>
+            <div class="item-sub">${t.itemRentSub(landFormatted, useLabel)}</div>
+          </div>
+          <div class="item-amount">${formatOmr(est.annualRent)} ${t.perYear}</div>
+        </div>
+
+        <div class="breakdown-item">
+          <div>
+            <div class="item-title">${t.itemBuildTitle}</div>
+            <div class="item-sub">${t.itemBuildSub(buildFormatted)}</div>
+          </div>
+          <div class="item-amount">${formatOmr(est.buildingCost)}</div>
+        </div>
+
+        <div class="breakdown-item">
+          <div>
+            <div class="item-title">${t.itemWallTitle}</div>
+            <div class="item-sub">${t.itemWallSub}</div>
+          </div>
+          <div class="item-amount">${formatOmr(est.boundaryWallCost)}</div>
+        </div>
+
+        <div class="breakdown-item">
+          <div>
+            <div class="item-title">${t.itemEquipTitle}</div>
+            <div class="item-sub">${t.itemEquipSub(sectorLabel)}</div>
+          </div>
+          <div class="item-amount">${formatOmr(est.equipmentAndSetupCost)}</div>
+        </div>
+      `;
+
+      reportSection.style.display = 'block';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = translations[currentLang];
+      statusMsg.textContent = '';
+      statusMsg.className = 'status-msg';
+
+      const payload = {
+        investorName: document.getElementById('investorName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        sector: document.getElementById('sector').value,
+        landUseType: document.getElementById('landUseType').value,
+        landArea: Number(document.getElementById('landArea').value),
+        buildArea: Number(document.getElementById('buildArea').value),
+        readiness: document.getElementById('readiness').value
+      };
+
+      if (!payload.investorName || !payload.phone || !payload.sector || !payload.landUseType || payload.landArea <= 0 || payload.buildArea <= 0) {
+        statusMsg.textContent = t.errInvalid;
+        statusMsg.classList.add('status-err');
+        return;
+      }
+
+      const est = calculateEstimate(payload);
+      lastPayload = payload;
+      lastEstimate = est;
+      renderReport(payload, est);
+      reportSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = t.savingBtn;
+
+      const { error } = await supabase
+        .from('investor_feasibility_leads')
+        .insert([
+          {
+            investor_name: payload.investorName,
+            phone: payload.phone,
+            sector: getSectorLabel(payload.sector, 'ar'),
+            land_use_type: payload.landUseType,
+            land_area_sqm: payload.landArea,
+            build_area_sqm: payload.buildArea,
+            estimated_annual_rent_omr: est.annualRent,
+            estimated_total_cost_omr: est.totalEstimatedCost,
+            readiness: payload.readiness,
+            followup_status: 'new'
+          }
+        ]);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = t.submitBtn;
+
+      if (error) {
+        statusMsg.textContent = t.errSave + error.message;
+        statusMsg.classList.add('status-err');
+      } else {
+        statusMsg.textContent = t.okSave;
+        statusMsg.classList.add('status-ok');
+      }
+    });
+  </script>
+</body>
+</html>
