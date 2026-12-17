@@ -382,11 +382,12 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
-      text-decoration: none;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #ffffff;
+      border: none;
       border-radius: 12px;
       padding: 12px 24px;
+      cursor: pointer;
       box-shadow: 0 6px 16px rgba(46, 26, 71, 0.16);
       transition: opacity 0.2s, transform 0.1s;
     }
@@ -412,12 +413,252 @@
       background: #f6f4f8;
     }
 
+    /* Service Details Modal (Matching Portal Card Style) */
+    .service-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 14, 36, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .service-modal-backdrop.open {
+      display: flex;
+    }
+
+    .service-modal-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(20, 10, 32, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .service-modal-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 72%, #4a2348);
+      color: #ffffff;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 3px solid var(--highlight);
+    }
+
+    .service-category-pill {
+      display: inline-block;
+      background: rgba(229, 158, 109, 0.2);
+      border: 1px solid rgba(229, 158, 109, 0.45);
+      color: #ffe8d2;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .service-modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .service-close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-close-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .service-modal-body {
+      padding: 24px 26px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .service-about-box {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .service-section-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-about-text {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .service-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .service-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-modal-header,
+      .service-modal-body,
+      .service-modal-footer {
+        padding: 18px;
+      }
+    }
+
+    .service-meta-box {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .service-meta-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .service-meta-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .service-steps-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .service-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .service-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-req-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14px;
+    }
+
+    .service-req-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .service-req-check {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .service-modal-footer {
+      padding: 18px 26px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .service-direct-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 12px;
+      transition: opacity 0.2s;
+    }
+
+    .service-direct-btn:hover {
+      opacity: 0.92;
+    }
+
+    .service-copy-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .service-copy-btn:hover {
+      background: #faf8fc;
+    }
+
     @media print {
       body {
         background: #fff;
         padding: 0;
       }
-      #inputCard, .report-actions, .submit-wrap, .lang-switch {
+      #inputCard, .report-actions, .submit-wrap, .lang-switch, .service-modal-backdrop {
         display: none !important;
       }
       #reportSection {
@@ -544,10 +785,98 @@
       </div>
 
       <div class="report-actions">
-        <a href="https://eservices.emassar.om/service-details/5" target="_blank" rel="noopener noreferrer" class="masar-btn" data-i18n="masarBtn">الانتقال لخدمات مسار لبدء طلب الاستثمار ←</a>
+        <button type="button" class="masar-btn" id="openServiceModalBtn" data-i18n="masarBtn">الانتقال لخدمات مسار لبدء طلب الاستثمار ←</button>
         <button type="button" class="print-btn" onclick="window.print()" data-i18n="printBtn">طباعة / حفظ كـ PDF</button>
       </div>
     </section>
+  </div>
+
+  <!-- Service Details Modal -->
+  <div class="service-modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalServiceTitle">
+    <div class="service-modal-card">
+      <div class="service-modal-header">
+        <div>
+          <div class="service-category-pill" data-i18n="srvCategory">إجراءات العقود</div>
+          <h3 class="service-modal-title" id="modalServiceTitle" data-i18n="srvTitle">طلب استثمار جديد</h3>
+        </div>
+        <button type="button" class="service-close-btn" id="closeServiceModalBtn" aria-label="Close">×</button>
+      </div>
+
+      <div class="service-modal-body">
+        <div class="service-about-box">
+          <div class="service-section-label" data-i18n="srvAboutLbl">نبذة عن الخدمة</div>
+          <p class="service-about-text" data-i18n="srvAboutText">تتيح هذه الخدمة للمستثمرين تقديم طلب استثمار جديد للحصول على أرض صناعية أو مساحة استثمارية في مدينة عبري الصناعية ودراسة جدوى المشروع إلكترونياً عبر منصة مسار.</p>
+        </div>
+
+        <div class="service-meta-grid">
+          <div class="service-meta-box">
+            <div class="service-meta-lbl" data-i18n="srvDurationLbl">مدة الإنجاز</div>
+            <div class="service-meta-val" data-i18n="srvDurationVal">5 - 7 أيام عمل</div>
+          </div>
+          <div class="service-meta-box">
+            <div class="service-meta-lbl" data-i18n="srvFeesLbl">الرسوم المقررة</div>
+            <div class="service-meta-val" data-i18n="srvFeesVal">وفق لائحة الرسوم</div>
+          </div>
+          <div class="service-meta-box">
+            <div class="service-meta-lbl" data-i18n="srvPlatformLbl">المنصة المنفذة</div>
+            <div class="service-meta-val" data-i18n="srvPlatformVal">منصة مسار (eMassar)</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="service-section-label" data-i18n="srvStepsLbl">خطوات وطريقة التقديم</div>
+          <ul class="service-steps-list">
+            <li class="service-step-item">
+              <span class="service-step-num">1</span>
+              <span data-i18n="srvStep1">الدخول المباشر إلى خدمة تسجيل طلب استثمار جديد عبر منصة مسار (eMassar) وتسجيل الدخول بالتصديق الإلكتروني (PKI).</span>
+            </li>
+            <li class="service-step-item">
+              <span class="service-step-num">2</span>
+              <span data-i18n="srvStep2">اختيار مدينة عبري الصناعية وتحديد النشاط الاستثماري والمساحة المطلوبة.</span>
+            </li>
+            <li class="service-step-item">
+              <span class="service-step-num">3</span>
+              <span data-i18n="srvStep3">إدخال بيانات المشروع، حجم الاستثمار المتوقع، والاحتياجات من الخدمات والمرافق.</span>
+            </li>
+            <li class="service-step-item">
+              <span class="service-step-num">4</span>
+              <span data-i18n="srvStep4">إرفاق دراسة الجدوى أو نبذة المشروع والمستندات الداعمة المطلوبة.</span>
+            </li>
+            <li class="service-step-item">
+              <span class="service-step-num">5</span>
+              <span data-i18n="srvStep5">إرسال الطلب ومتابعة دراسته واعتماده من قبل لجنة الاستثمار في مدائن.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="service-section-label" data-i18n="srvReqLbl">المستندات والمتطلبات الأساسية</div>
+          <ul class="service-req-list">
+            <li class="service-req-item">
+              <span class="service-req-check">✓</span>
+              <span data-i18n="srvReq1">نسخة من السجل التجاري أو شهادة تسجيل المؤسسة سارية المفعول.</span>
+            </li>
+            <li class="service-req-item">
+              <span class="service-req-check">✓</span>
+              <span data-i18n="srvReq2">نبذة تعريفية عن المشروع أو دراسة الجدوى الاقتصادية والفنية.</span>
+            </li>
+            <li class="service-req-item">
+              <span class="service-req-check">✓</span>
+              <span data-i18n="srvReq3">بيانات التواصل والمفوضين بالتوقيع عن المنشأة.</span>
+            </li>
+            <li class="service-req-item">
+              <span class="service-req-check">✓</span>
+              <span data-i18n="srvReq4">أي موافقات أو مستندات إضافية يقتضيها نوع النشاط الصناعي أو الاستثماري.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-modal-footer">
+        <a href="https://eservices.emassar.om/service-details/5" target="_blank" rel="noopener noreferrer" class="service-direct-btn" data-i18n="srvDirectBtn">الانتقال للخدمة مباشرة ↗</a>
+        <button type="button" class="service-copy-btn" id="copyServiceLinkBtn" data-i18n="srvCopyBtn">نسخ رابط الخدمة</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
@@ -555,6 +884,7 @@
 
     const SUPABASE_URL = 'https://yoawvjhsuelcfohejlzy.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_Yci9ruEhb29kR_4KUl675w_I4ojZeak';
+    const MASAR_SERVICE_URL = 'https://eservices.emassar.om/service-details/5';
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const translations = {
@@ -618,7 +948,31 @@
         itemEquipSub: (sectorLabel) => `تقدير مبدئي غير نهائي مرتبط بالقطاع (${sectorLabel}) وحجم المشروع`,
         errInvalid: 'يرجى تعبئة جميع الحقول المطلوبة بقيم صحيحة.',
         errSave: 'تم عرض التقدير، ولكن تعذّر الحفظ في قاعدة البيانات: ',
-        okSave: 'تم إصدار الدراسة التقديرية وحفظ البيانات بنجاح.'
+        okSave: 'تم إصدار الدراسة التقديرية وحفظ البيانات بنجاح.',
+        srvCategory: 'إجراءات العقود',
+        srvTitle: 'طلب استثمار جديد',
+        srvAboutLbl: 'نبذة عن الخدمة',
+        srvAboutText: 'تتيح هذه الخدمة للمستثمرين تقديم طلب استثمار جديد للحصول على أرض صناعية أو مساحة استثمارية في مدينة عبري الصناعية ودراسة جدوى المشروع إلكترونياً عبر منصة مسار.',
+        srvDurationLbl: 'مدة الإنجاز',
+        srvDurationVal: '5 - 7 أيام عمل',
+        srvFeesLbl: 'الرسوم المقررة',
+        srvFeesVal: 'وفق لائحة الرسوم',
+        srvPlatformLbl: 'المنصة المنفذة',
+        srvPlatformVal: 'منصة مسار (eMassar)',
+        srvStepsLbl: 'خطوات وطريقة التقديم',
+        srvStep1: 'الدخول المباشر إلى خدمة تسجيل طلب استثمار جديد عبر منصة مسار (eMassar) وتسجيل الدخول بالتصديق الإلكتروني (PKI).',
+        srvStep2: 'اختيار مدينة عبري الصناعية وتحديد النشاط الاستثماري والمساحة المطلوبة.',
+        srvStep3: 'إدخال بيانات المشروع، حجم الاستثمار المتوقع، والاحتياجات من الخدمات والمرافق.',
+        srvStep4: 'إرفاق دراسة الجدوى أو نبذة المشروع والمستندات الداعمة المطلوبة.',
+        srvStep5: 'إرسال الطلب ومتابعة دراسته واعتماده من قبل لجنة الاستثمار في مدائن.',
+        srvReqLbl: 'المستندات والمتطلبات الأساسية',
+        srvReq1: 'نسخة من السجل التجاري أو شهادة تسجيل المؤسسة سارية المفعول.',
+        srvReq2: 'نبذة تعريفية عن المشروع أو دراسة الجدوى الاقتصادية والفنية.',
+        srvReq3: 'بيانات التواصل والمفوضين بالتوقيع عن المنشأة.',
+        srvReq4: 'أي موافقات أو مستندات إضافية يقتضيها نوع النشاط الصناعي أو الاستثماري.',
+        srvDirectBtn: 'الانتقال للخدمة مباشرة ↗',
+        srvCopyBtn: 'نسخ رابط الخدمة',
+        srvCopiedBtn: 'تم نسخ الرابط ✓'
       },
       en: {
         pageTitle: 'Preliminary Project Feasibility | Ibri Industrial City',
@@ -664,7 +1018,7 @@
         incentive1: '50% rental value reduction for 5 years for new projects',
         incentive2: '30-year lease term, automatically renewable',
         disclaimer: '<strong>Indicative Notice:</strong> Annual rent reflects the rate under Ibri Industrial City incentives, while construction, building works, setup/operating costs, and total project cost are indicative, preliminary, non-binding estimates—not actual or final figures—and remain subject to detailed technical study, approved specifications, and real quotations upon execution.',
-        masarBtn: 'Proceed to Masar e-Services to Apply →',
+        masarBtn: 'Proceed to Masar e-Services to Apply ←',
         printBtn: 'Print / Save as PDF',
         currency: 'OMR',
         perYear: '/ year',
@@ -680,7 +1034,31 @@
         itemEquipSub: (sectorLabel) => `Indicative, non-final estimate aligned with sector (${sectorLabel}) and project scale`,
         errInvalid: 'Please complete all required fields with valid values.',
         errSave: 'Estimate displayed, but saving to database failed: ',
-        okSave: 'Feasibility estimate generated and details saved successfully.'
+        okSave: 'Feasibility estimate generated and details saved successfully.',
+        srvCategory: 'Contract Procedures',
+        srvTitle: 'New Investment Request',
+        srvAboutLbl: 'About the Service',
+        srvAboutText: 'This service enables investors to submit a new investment request to obtain an industrial plot or investment space in Ibri Industrial City and conduct project feasibility electronically via the eMassar platform.',
+        srvDurationLbl: 'Processing Time',
+        srvDurationVal: '5 - 7 working days',
+        srvFeesLbl: 'Applicable Fees',
+        srvFeesVal: 'As per fee schedule',
+        srvPlatformLbl: 'Executing Platform',
+        srvPlatformVal: 'eMassar Platform',
+        srvStepsLbl: 'Application Steps & Process',
+        srvStep1: 'Access the New Investment Request service directly on eMassar and sign in using PKI e-authentication.',
+        srvStep2: 'Select Ibri Industrial City and specify the investment activity and required area.',
+        srvStep3: 'Enter project details, expected investment volume, and utility/service requirements.',
+        srvStep4: 'Attach the feasibility study or project brief and required supporting documents.',
+        srvStep5: 'Submit the application and track its review and approval by the Madayn Investment Committee.',
+        srvReqLbl: 'Required Documents & Prerequisites',
+        srvReq1: 'Copy of a valid Commercial Registration or enterprise registration certificate.',
+        srvReq2: 'Project profile or economic and technical feasibility study.',
+        srvReq3: 'Contact details and authorized signatories of the entity.',
+        srvReq4: 'Any additional approvals or documents required by the industrial or investment activity.',
+        srvDirectBtn: 'Go Directly to Service ↗',
+        srvCopyBtn: 'Copy Service Link',
+        srvCopiedBtn: 'Link Copied ✓'
       }
     };
 
@@ -692,6 +1070,48 @@
     const submitBtn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMsg');
     const reportSection = document.getElementById('reportSection');
+    const serviceModal = document.getElementById('serviceModal');
+    const openServiceModalBtn = document.getElementById('openServiceModalBtn');
+    const closeServiceModalBtn = document.getElementById('closeServiceModalBtn');
+    const copyServiceLinkBtn = document.getElementById('copyServiceLinkBtn');
+
+    function openServiceModal() {
+      serviceModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      serviceModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    openServiceModalBtn.addEventListener('click', openServiceModal);
+    closeServiceModalBtn.addEventListener('click', closeServiceModal);
+
+    serviceModal.addEventListener('click', (e) => {
+      if (e.target === serviceModal) {
+        closeServiceModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && serviceModal.classList.contains('open')) {
+        closeServiceModal();
+      }
+    });
+
+    copyServiceLinkBtn.addEventListener('click', async () => {
+      const t = translations[currentLang];
+      try {
+        await navigator.clipboard.writeText(MASAR_SERVICE_URL);
+        copyServiceLinkBtn.textContent = t.srvCopiedBtn;
+        setTimeout(() => {
+          copyServiceLinkBtn.textContent = t.srvCopyBtn;
+        }, 1800);
+      } catch (_) {
+        copyServiceLinkBtn.textContent = t.srvCopyBtn;
+      }
+    });
 
     function getSectorLabel(sectorKey, lang = currentLang) {
       const map = {
