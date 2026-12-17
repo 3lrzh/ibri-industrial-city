@@ -19,6 +19,8 @@
       --text: #1f1629;
       --muted: #655873;
       --border: #e4dde9;
+      --incentive-bg: #faf6fc;
+      --incentive-border: #d8c7e6;
       --warn-bg: #fff8f1;
       --warn-border: #E59E6D;
       --warn-text: #7a421d;
@@ -245,8 +247,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 16px;
     }
 
     .summary-banner .label {
@@ -259,6 +261,20 @@
       font-size: 22px;
       font-weight: 800;
       color: var(--accent);
+    }
+
+    .tax-sub {
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .price-note {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
     }
 
     .breakdown-list {
@@ -294,6 +310,44 @@
       color: var(--primary);
       font-size: 15px;
       white-space: nowrap;
+      text-align: end;
+    }
+
+    .item-tax-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .incentives-box {
+      background: var(--incentive-bg);
+      border: 1px solid var(--incentive-border);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .incentives-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .incentives-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .incentives-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 800;
     }
 
     .disclaimer {
@@ -430,6 +484,8 @@
         <div>
           <div class="label" data-i18n="outRentLbl">الإيجار السنوي التقديري</div>
           <div class="value" id="outAnnualRent">—</div>
+          <div class="tax-sub" data-i18n="taxLine">+ 5% ضريبة</div>
+          <div class="price-note" data-i18n="afterDiscountNote">السعر بعد التخفيض ضمن حوافز مدينة عبري الصناعية</div>
         </div>
         <div>
           <div class="label" data-i18n="outTotalLbl">إجمالي التكلفة التقديرية المبدئية</div>
@@ -439,8 +495,15 @@
 
       <div class="breakdown-list" id="breakdownList"></div>
 
+      <div class="incentives-box">
+        <div class="incentives-title" data-i18n="incentivesTitle">حوافز مدينة عبري الصناعية</div>
+        <ul class="incentives-list">
+          <li data-i18n="incentive1">تخفيض القيمة الإيجارية لمدة 5 سنوات بنسبة 50% للمشاريع الجديدة</li>
+        </ul>
+      </div>
+
       <div class="disclaimer" data-i18n="disclaimer">
-        <strong>تنويه استرشادي:</strong> جميع القيم الواردة في هذا التقرير تقديرية ومبدئية لأغراض التخطيط الأولي في مدينة عبري الصناعية، وتخضع للدراسة الفنية التفصيلية، والمواصفات المعتمدة، وعروض الأسعار الفعلية وقت التنفيذ.
+        <strong>تنويه استرشادي:</strong> الإيجار السنوي يعكس التسعيرة المعتمدة بعد التخفيض ضمن حوافز مدينة عبري الصناعية، أما القيم الواردة في أعمال التشييد والبناء وتكاليف التأسيس والتشغيل وإجمالي تكلفة المشروع فهي تقديرية ومبدئية استرشادية غير واقعية أو نهائية، وتخضع للدراسة الفنية التفصيلية والمواصفات المعتمدة وعروض الأسعار الفعلية وقت التنفيذ.
       </div>
 
       <button type="button" class="print-btn" onclick="window.print()" data-i18n="printBtn">طباعة / حفظ كـ PDF</button>
@@ -492,20 +555,24 @@
         reportTitle: 'ملخص الدراسة التقديرية المبدئية',
         outInvestorLbl: 'الجهة / المستثمر',
         outRentLbl: 'الإيجار السنوي التقديري',
+        taxLine: '+ 5% ضريبة',
+        afterDiscountNote: 'السعر بعد التخفيض ضمن حوافز مدينة عبري الصناعية',
         outTotalLbl: 'إجمالي التكلفة التقديرية المبدئية',
-        disclaimer: '<strong>تنويه استرشادي:</strong> جميع القيم الواردة في هذا التقرير تقديرية ومبدئية لأغراض التخطيط الأولي في مدينة عبري الصناعية، وتخضع للدراسة الفنية التفصيلية، والمواصفات المعتمدة، وعروض الأسعار الفعلية وقت التنفيذ.',
+        incentivesTitle: 'حوافز مدينة عبري الصناعية',
+        incentive1: 'تخفيض القيمة الإيجارية لمدة 5 سنوات بنسبة 50% للمشاريع الجديدة',
+        disclaimer: '<strong>تنويه استرشادي:</strong> الإيجار السنوي يعكس التسعيرة المعتمدة بعد التخفيض ضمن حوافز مدينة عبري الصناعية، أما القيم الواردة في أعمال التشييد والبناء وتكاليف التأسيس والتشغيل وإجمالي تكلفة المشروع فهي تقديرية ومبدئية استرشادية غير واقعية أو نهائية، وتخضع للدراسة الفنية التفصيلية والمواصفات المعتمدة وعروض الأسعار الفعلية وقت التنفيذ.',
         printBtn: 'طباعة / حفظ كـ PDF',
         currency: 'ر.ع',
         perYear: '/ سنة',
         sqm: 'م²',
         itemRentTitle: 'الإيجار السنوي للأرض',
-        itemRentSub: (land, useLabel) => `بناءً على مساحة الأرض الكلية (${land} م²) ونوع الاستخدام (${useLabel})`,
+        itemRentSub: (land, useLabel) => `بناءً على مساحة الأرض الكلية (${land} م²) ونوع الاستخدام (${useLabel}) — بعد التخفيض ضمن حوافز مدينة عبري الصناعية`,
         itemBuildTitle: 'أعمال البناء والتشييد التقديرية',
-        itemBuildSub: (build) => `بناءً على مساحة البناء التقديرية (${build} م²) وفق متوسطات السوق`,
+        itemBuildSub: (build) => `تقدير مبدئي غير نهائي بناءً على مساحة البناء (${build} م²) ومتوسطات استرشادية`,
         itemWallTitle: 'السور الخارجي التقديري',
-        itemWallSub: 'وفق المواصفات الفنية المعتمدة ومحيط الأرض التقديري',
+        itemWallSub: 'تقدير مبدئي استرشادي وفق محيط الأرض التقديري',
         itemEquipTitle: 'التجهيزات والمعدات والتشغيل المبدئي',
-        itemEquipSub: (sectorLabel) => `تقدير أولي مرتبط بالقطاع (${sectorLabel}) وحجم المشروع`,
+        itemEquipSub: (sectorLabel) => `تقدير مبدئي غير نهائي مرتبط بالقطاع (${sectorLabel}) وحجم المشروع`,
         errInvalid: 'يرجى تعبئة جميع الحقول المطلوبة بقيم صحيحة.',
         errSave: 'تم عرض التقدير، ولكن تعذّر الحفظ في قاعدة البيانات: ',
         okSave: 'تم إصدار الدراسة التقديرية وحفظ البيانات بنجاح.'
@@ -547,20 +614,24 @@
         reportTitle: 'Preliminary Feasibility Summary',
         outInvestorLbl: 'Applicant / Company',
         outRentLbl: 'Estimated Annual Rent',
+        taxLine: '+ 5% tax',
+        afterDiscountNote: 'Discounted rate under Ibri Industrial City incentives',
         outTotalLbl: 'Estimated Total Initial Cost',
-        disclaimer: '<strong>Indicative Notice:</strong> All figures in this report are preliminary estimates for initial planning in Ibri Industrial City and remain subject to detailed technical assessment, approved specifications, and actual market quotations upon execution.',
+        incentivesTitle: 'Ibri Industrial City Incentives',
+        incentive1: '50% rental value reduction for 5 years for new projects',
+        disclaimer: '<strong>Indicative Notice:</strong> Annual rent reflects the rate under Ibri Industrial City incentives, while construction, building works, setup/operating costs, and total project cost are indicative, preliminary, non-binding estimates—not actual or final figures—and remain subject to detailed technical study, approved specifications, and real quotations upon execution.',
         printBtn: 'Print / Save as PDF',
         currency: 'OMR',
         perYear: '/ year',
         sqm: 'sqm',
         itemRentTitle: 'Estimated Annual Land Rent',
-        itemRentSub: (land, useLabel) => `Based on total land area (${land} sqm) and land use (${useLabel})`,
+        itemRentSub: (land, useLabel) => `Based on total land area (${land} sqm) and land use (${useLabel}) — discounted under Ibri Industrial City incentives`,
         itemBuildTitle: 'Estimated Construction & Building Works',
-        itemBuildSub: (build) => `Based on estimated build area (${build} sqm) and market benchmarks`,
+        itemBuildSub: (build) => `Indicative, non-final estimate based on build area (${build} sqm) and reference benchmarks`,
         itemWallTitle: 'Estimated Perimeter Wall',
-        itemWallSub: 'Based on approved technical specifications and estimated plot perimeter',
+        itemWallSub: 'Indicative estimate based on estimated plot perimeter',
         itemEquipTitle: 'Equipment, Fit-Out & Initial Operations',
-        itemEquipSub: (sectorLabel) => `Indicative estimate aligned with sector (${sectorLabel}) and project scale`,
+        itemEquipSub: (sectorLabel) => `Indicative, non-final estimate aligned with sector (${sectorLabel}) and project scale`,
         errInvalid: 'Please complete all required fields with valid values.',
         errSave: 'Estimate displayed, but saving to database failed: ',
         okSave: 'Feasibility estimate generated and details saved successfully.'
@@ -696,7 +767,10 @@
             <div class="item-title">${t.itemRentTitle}</div>
             <div class="item-sub">${t.itemRentSub(landFormatted, useLabel)}</div>
           </div>
-          <div class="item-amount">${formatOmr(est.annualRent)} ${t.perYear}</div>
+          <div class="item-amount">
+            <div>${formatOmr(est.annualRent)} ${t.perYear}</div>
+            <div class="item-tax-note">${t.taxLine}</div>
+          </div>
         </div>
 
         <div class="breakdown-item">
