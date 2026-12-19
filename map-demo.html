@@ -269,18 +269,6 @@
     .info-body { display: none; }
     .info-body.active { display: block; }
 
-    .status-pill {
-      display: inline-block;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #f5f0fa;
-      color: var(--primary);
-      border: 1px solid #dccfe9;
-      margin-bottom: 10px;
-    }
-
     .item-title {
       font-size: 21px;
       font-weight: 800;
@@ -351,7 +339,7 @@
         </div>
       </div>
       <h1 data-i18n="title">الخريطة التفاعلية للقطع والقطاعات — مدينة عبري الصناعية</h1>
-      <p data-i18n="subtitle">اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض مساحتها وتفاصيلها والانتقال إلى المحاكي.</p>
+      <p data-i18n="subtitle">اختر قطاعاً أو ابحث باسم/رقم القطعة واضغط على أي قطعة لإضاءتها وعرض تفاصيلها والانتقال إلى المحاكي.</p>
     </header>
 
     <div class="toolbar">
@@ -378,7 +366,7 @@
           <option value="UNCLASSIFIED">استخدام قيد المراجعة (Use under review)</option>
         </select>
 
-        <input type="text" id="plotSearch" class="search-input" placeholder="ابحث برقم القطعة (مثل CL05PL07)..." />
+        <input type="text" id="plotSearch" class="search-input" placeholder="ابحث باسم القطعة (مثل CL05PL07)..." />
       </div>
 
       <div class="zoom-controls">
@@ -402,13 +390,12 @@
         <div class="card-title" data-i18n="detailsTitle">تفاصيل القطعة المختارة</div>
 
         <div class="info-empty" id="infoEmpty" data-i18n="emptyDetails">
-          اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض المساحة والبيانات هنا.
+          اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض تفاصيل القطعة هنا.
         </div>
 
         <div class="info-body" id="infoBody">
-          <span class="status-pill" id="outStatusBadge">—</span>
-          <div class="item-title" id="outPlotId">—</div>
-          <div class="item-sector" id="outSector">—</div>
+          <div class="item-title" id="outPlotName">—</div>
+          <div class="item-sector" id="outSectorName">—</div>
 
           <div class="spec-list">
             <div class="spec-row">
@@ -416,103 +403,101 @@
               <span class="spec-val" id="outArea">—</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key" data-i18n="keyKey">مفتاح السجل</span>
-              <span class="spec-val" id="outKey">—</span>
+              <span class="spec-key" data-i18n="keyUseType">نوع الاستخدام</span>
+              <span class="spec-val" id="outUseType">—</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key" data-i18n="keyUse">حالة التصنيف</span>
-              <span class="spec-val" id="outUse">—</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key" data-i18n="keyFlag">ملاحظة المساحة / التكرار</span>
-              <span class="spec-val" id="outFlag">—</span>
+              <span class="spec-key" data-i18n="keyStatus">الحالة</span>
+              <span class="spec-val" id="outStatus">—</span>
             </div>
           </div>
 
           <a href="simulator.html" id="simLink" class="sim-btn" data-i18n="simBtn">الانتقال إلى حاسبة الإيجار والتكلفة ←</a>
-          <div class="note-box" data-i18n="hintTxt">بيانات الاستثمار الحالية في السجل غير موثقة (unknown)</div>
+          <div class="note-box" data-i18n="hintTxt">حالة الاستثمار الحالية غير موثقة في ملف البيانات المرفق</div>
         </div>
       </aside>
     </div>
   </div>
 
+  <script src="ibri-plots-data.js"></script>
   <script>
     const SECTORS = {
-      AROMATICS_PAPERS_POLYMERS: { ar: 'العطريات والورق والبوليمرات', en: 'Aromatics, papers & polymers' },
-      AUTHORITIES: { ar: 'الجهات الحكومية', en: 'Authorities' },
-      BUILDING_MATERIAL: { ar: 'مواد البناء', en: 'Building materials' },
-      FOOD: { ar: 'الصناعات الغذائية', en: 'Food industry' },
-      HEAD_OFFICE_MASSAR: { ar: 'المبنى الرئيسي ومسار', en: 'Head office & Massar' },
-      LOGISTIC: { ar: 'الخدمات اللوجستية', en: 'Logistics' },
-      MEP_AREA: { ar: 'منطقة الأعمال الكهروميكانيكية', en: 'MEP area' },
-      MIXED_USE: { ar: 'استخدام مختلط', en: 'Mixed use' },
-      MOTEL: { ar: 'الموتيل', en: 'Motel' },
-      OIL_GAS: { ar: 'النفط والغاز', en: 'Oil & gas' },
-      PETROL_STATION: { ar: 'محطة الوقود', en: 'Petrol station' },
-      SHEDS_WORKSHOP: { ar: 'الورش والهناجر', en: 'Sheds & workshops' },
-      SHOWROOMS: { ar: 'المعارض', en: 'Showrooms' },
-      STAFF_ACCOMMODATION: { ar: 'سكن الموظفين', en: 'Staff accommodation' },
-      TECHNICAL_AREA: { ar: 'المنطقة الفنية', en: 'Technical area' },
-      TRUCKS_FACILITY: { ar: 'مرفق الشاحنات', en: 'Trucks facility' },
-      UNCLASSIFIED: { ar: 'استخدام قيد المراجعة', en: 'Use under review' },
-      WORKSHOP: { ar: 'الورش', en: 'Workshops' }
+      AROMATICS_PAPERS_POLYMERS: { ar: 'العطريات والورق والبوليمرات', en: 'Aromatics, papers & polymers', kind: 'industrial' },
+      AUTHORITIES: { ar: 'الجهات الحكومية', en: 'Authorities', kind: 'commercial' },
+      BUILDING_MATERIAL: { ar: 'مواد البناء', en: 'Building materials', kind: 'industrial' },
+      FOOD: { ar: 'الصناعات الغذائية', en: 'Food industry', kind: 'industrial' },
+      HEAD_OFFICE_MASSAR: { ar: 'المبنى الرئيسي ومسار', en: 'Head office & Massar', kind: 'commercial' },
+      LOGISTIC: { ar: 'الخدمات اللوجستية', en: 'Logistics', kind: 'industrial' },
+      MEP_AREA: { ar: 'منطقة الأعمال الكهروميكانيكية', en: 'MEP area', kind: 'industrial' },
+      MIXED_USE: { ar: 'استخدام مختلط', en: 'Mixed use', kind: 'industrial' },
+      MOTEL: { ar: 'الموتيل', en: 'Motel', kind: 'commercial' },
+      OIL_GAS: { ar: 'النفط والغاز', en: 'Oil & gas', kind: 'industrial' },
+      PETROL_STATION: { ar: 'محطة الوقود', en: 'Petrol station', kind: 'commercial' },
+      SHEDS_WORKSHOP: { ar: 'الورش والهناجر', en: 'Sheds & workshops', kind: 'industrial' },
+      SHOWROOMS: { ar: 'المعارض', en: 'Showrooms', kind: 'commercial' },
+      STAFF_ACCOMMODATION: { ar: 'سكن الموظفين', en: 'Staff accommodation', kind: 'commercial' },
+      TECHNICAL_AREA: { ar: 'المنطقة الفنية', en: 'Technical area', kind: 'industrial' },
+      TRUCKS_FACILITY: { ar: 'مرفق الشاحنات', en: 'Trucks facility', kind: 'industrial' },
+      UNCLASSIFIED: { ar: 'استخدام قيد المراجعة', en: 'Use under review', kind: 'review' },
+      WORKSHOP: { ar: 'الورش', en: 'Workshops', kind: 'industrial' }
     };
 
-    const PLOTS_DATA = [
-      { record_key: 'CL01PL01_001', svg_id: 'ibri-plot-CL01PL01_001', plot_id: 'CL01PL01', sector_code: 'UNCLASSIFIED', area_sqm: 32000, use_status: 'REVIEW', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
-      { record_key: 'CL01PL02_002', svg_id: 'ibri-plot-CL01PL02_002', plot_id: 'CL01PL02', sector_code: 'UNCLASSIFIED', area_sqm: 32500, use_status: 'REVIEW', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
-      { record_key: 'CL02PL01_008', svg_id: 'ibri-plot-CL02PL01_008', plot_id: 'CL02PL01', sector_code: 'TECHNICAL_AREA', area_sqm: 11500, use_status: 'SECTOR_LEVEL_INFERRED_FROM_ADJACENT_PDF_ANNOTATION', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
-      { record_key: 'CL03PL01_009', svg_id: 'ibri-plot-CL03PL01_009', plot_id: 'CL03PL01', sector_code: 'BUILDING_MATERIAL', area_sqm: 10000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
-      { record_key: 'CL04PL01_013', svg_id: 'ibri-plot-CL04PL01_013', plot_id: 'CL04PL01', sector_code: 'MIXED_USE', area_sqm: 5000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
-      { record_key: 'CL05PL07_035', svg_id: 'ibri-plot-CL05PL07_035', plot_id: 'CL05PL07', sector_code: 'OIL_GAS', area_sqm: 15000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' }
-    ];
+    const PLOTS_DATA = RAW_PLOTS.map((item) => ({
+      record_key: item[0],
+      svg_id: item[1],
+      plot_id: item[2],
+      sector_code: item[3],
+      area_sqm: item[4],
+      use_status: item[5],
+      area_review_flag: item[6],
+      duplicate_printed_id: item[7],
+      investment_status: item[8]
+    }));
 
     const TEXT = {
       ar: {
         badge: 'سجل المرحلة السابعة — مدينة عبري الصناعية',
         title: 'الخريطة التفاعلية للقطع والقطاعات — مدينة عبري الصناعية',
-        subtitle: 'اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض مساحتها وتفاصيلها والانتقال إلى المحاكي.',
+        subtitle: 'اختر قطاعاً أو ابحث باسم/رقم القطعة واضغط على أي قطعة لإضاءتها وعرض تفاصيلها والانتقال إلى المحاكي.',
         allSectors: 'جميع القطاعات (18)',
         resetBtn: 'ضبط',
         loadingMap: 'جاري تحميل الخريطة...',
         loadError: 'تعذر تحميل images/masterplan-outline.svg.',
         detailsTitle: 'تفاصيل القطعة المختارة',
-        emptyDetails: 'اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض المساحة والبيانات هنا.',
+        emptyDetails: 'اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض تفاصيل القطعة هنا.',
         keyArea: 'المساحة',
-        keyKey: 'مفتاح السجل',
-        keyUse: 'حالة التصنيف',
-        keyFlag: 'ملاحظة المساحة / التكرار',
+        keyUseType: 'نوع الاستخدام',
+        keyStatus: 'الحالة',
         simBtn: 'الانتقال إلى حاسبة الإيجار والتكلفة ←',
-        hintTxt: 'بيانات الاستثمار الحالية في السجل غير موثقة (unknown)',
+        hintTxt: 'حالة الاستثمار الحالية غير موثقة في ملف البيانات المرفق',
         sqm: 'م²',
-        plotPrefix: 'قطعة: ',
-        dupNote: 'رقم مطبوع مكرر',
-        okNote: 'مطابق للرسم',
-        diffNote: 'اختلاف مساحة عن الرسم',
-        noBoundNote: 'بدون حدود مؤكدة'
+        plotPrefix: 'قطعة ',
+        industrial: 'صناعي',
+        commercial: 'تجاري',
+        review: 'قيد المراجعة',
+        statusUnknown: 'غير محددة في السجل'
       },
       en: {
         badge: 'Phase 7 Registry — Ibri Industrial City',
         title: 'Interactive Plots & Sectors Map — Ibri Industrial City',
-        subtitle: 'Select a sector or search by plot ID and click any plot to highlight it, view its area and details, and open the simulator.',
+        subtitle: 'Select a sector or search by plot name/ID and click any plot to highlight it, view details, and open the simulator.',
         allSectors: 'All Sectors (18)',
         resetBtn: 'Reset',
         loadingMap: 'Loading masterplan...',
         loadError: 'Could not load images/masterplan-outline.svg.',
         detailsTitle: 'Selected Plot Details',
-        emptyDetails: 'Click any plot on the map or pick a sector to inspect area and plot records here.',
+        emptyDetails: 'Click any plot on the map or pick a sector to inspect plot details here.',
         keyArea: 'Area',
-        keyKey: 'Record Key',
-        keyUse: 'Classification Status',
-        keyFlag: 'Area / Duplicate Flag',
+        keyUseType: 'Land Use Type',
+        keyStatus: 'Status',
         simBtn: 'Go to Rent & Cost Simulator →',
-        hintTxt: 'Current investment status in registry is unknown',
+        hintTxt: 'Investment status is not documented in the provided dataset',
         sqm: 'sqm',
-        plotPrefix: 'Plot: ',
-        dupNote: 'Duplicate printed ID',
-        okNote: 'Matches drawing',
-        diffNote: 'Area differs from drawing',
-        noBoundNote: 'No confirmed boundary'
+        plotPrefix: 'Plot ',
+        industrial: 'Industrial',
+        commercial: 'Commercial',
+        review: 'Under Review',
+        statusUnknown: 'Unspecified in registry'
       }
     };
 
@@ -548,13 +533,18 @@
       startX = e.clientX - panX;
       startY = e.clientY - panY;
     });
+
     window.addEventListener('mousemove', (e) => {
       if (!isDragging) return;
       panX = e.clientX - startX;
       panY = e.clientY - startY;
       applyTransform();
     });
-    window.addEventListener('mouseup', () => { isDragging = false; mapStage.classList.remove('dragging'); });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      mapStage.classList.remove('dragging');
+    });
 
     function findRecordByElement(el) {
       const id = el.getAttribute('id') || '';
@@ -562,14 +552,13 @@
       return PLOTS_DATA.find((r) => (id && r.svg_id === id) || (key && r.record_key === key)) || null;
     }
 
-    function formatFlag(rec) {
+    function getUseTypeLabel(sectorCode) {
       const t = TEXT[lang];
-      const parts = [];
-      if (rec.area_review_flag === 'PRINTED_AREA_DIFFERS_FROM_DRAWING') parts.push(t.diffNote);
-      else if (rec.area_review_flag === 'NO_BOUNDARY') parts.push(t.noBoundNote);
-      else parts.push(t.okNote);
-      if (rec.duplicate_printed_id) parts.push(t.dupNote);
-      return parts.join(' • ');
+      const sec = SECTORS[sectorCode];
+      if (!sec) return t.review;
+      if (sec.kind === 'industrial') return t.industrial;
+      if (sec.kind === 'commercial') return t.commercial;
+      return t.review;
     }
 
     function renderDetails() {
@@ -586,14 +575,12 @@
       emptyBox.style.display = 'none';
       bodyBox.classList.add('active');
 
-      const sec = SECTORS[selectedRecord.sector_code] || { ar: selectedRecord.sector_code, en: selectedRecord.sector_code };
-      document.getElementById('outStatusBadge').textContent = selectedRecord.investment_status || 'unknown';
-      document.getElementById('outPlotId').textContent = `${t.plotPrefix}${selectedRecord.plot_id}`;
-      document.getElementById('outSector').textContent = `${lang === 'ar' ? sec.ar : sec.en} (${selectedRecord.sector_code})`;
+      const sec = SECTORS[selectedRecord.sector_code] || { ar: selectedRecord.sector_code, en: selectedRecord.sector_code, kind: 'review' };
+      document.getElementById('outPlotName').textContent = `${t.plotPrefix}${selectedRecord.plot_id}`;
+      document.getElementById('outSectorName').textContent = lang === 'ar' ? sec.ar : sec.en;
       document.getElementById('outArea').textContent = `${Number(selectedRecord.area_sqm).toLocaleString('en-US')} ${t.sqm}`;
-      document.getElementById('outKey').textContent = selectedRecord.record_key;
-      document.getElementById('outUse').textContent = selectedRecord.use_status;
-      document.getElementById('outFlag').textContent = formatFlag(selectedRecord);
+      document.getElementById('outUseType').textContent = getUseTypeLabel(selectedRecord.sector_code);
+      document.getElementById('outStatus').textContent = t.statusUnknown;
       document.getElementById('simLink').href = `simulator.html?sector=${encodeURIComponent(selectedRecord.sector_code)}&area=${encodeURIComponent(selectedRecord.area_sqm)}&plot=${encodeURIComponent(selectedRecord.plot_id)}`;
     }
 
@@ -625,17 +612,7 @@
       selectedEl = el;
       if (selectedEl) selectedEl.classList.add('plot-selected-glow');
 
-      selectedRecord = record || {
-        record_key: el.getAttribute('data-key') || el.getAttribute('id') || 'UNMAPPED',
-        svg_id: el.getAttribute('id') || '',
-        plot_id: el.getAttribute('id') || 'غير مسجل',
-        sector_code: currentSector !== 'all' ? currentSector : 'UNCLASSIFIED',
-        area_sqm: 0,
-        use_status: 'REVIEW',
-        area_review_flag: 'NO_LARGE_DISCREPANCY',
-        duplicate_printed_id: false,
-        investment_status: 'unknown'
-      };
+      selectedRecord = record || null;
       renderDetails();
     }
 
