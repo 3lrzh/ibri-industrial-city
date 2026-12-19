@@ -21,11 +21,7 @@
       --map-bg: #081726;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
@@ -39,10 +35,7 @@
       font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1260px; margin: 0 auto; }
 
     .header-card {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary) 68%, #4d244b);
@@ -95,21 +88,10 @@
       cursor: pointer;
     }
 
-    .lang-btn.active {
-      background: #ffffff;
-      color: var(--primary-dark);
-    }
+    .lang-btn.active { background: #ffffff; color: var(--primary-dark); }
 
-    .header-card h1 {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .header-card p {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.9);
-    }
+    .header-card h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .header-card p { font-size: 14px; color: rgba(255, 255, 255, 0.9); }
 
     .toolbar {
       background: var(--card);
@@ -125,37 +107,29 @@
       box-shadow: 0 4px 16px rgba(46, 26, 71, 0.04);
     }
 
-    .sector-pills {
+    .controls-left {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 10px;
+      flex: 1;
     }
 
-    .sector-btn {
+    .sector-select, .search-input {
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       border: 1px solid var(--border);
       background: #faf8fc;
       color: var(--primary);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 8px 14px;
+      border-radius: 11px;
+      outline: none;
     }
 
-    .sector-btn:hover {
-      border-color: var(--accent);
-      background: #fdf4f6;
-    }
-
-    .sector-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(46, 26, 71, 0.2);
-    }
+    .sector-select { min-width: 240px; cursor: pointer; }
+    .search-input { min-width: 210px; }
+    .sector-select:focus, .search-input:focus { border-color: var(--accent); }
 
     .zoom-controls {
       display: inline-flex;
@@ -202,9 +176,7 @@
     }
 
     @media (max-width: 920px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+      .layout { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -218,7 +190,7 @@
     .map-stage {
       position: relative;
       width: 100%;
-      height: 540px;
+      height: 550px;
       background: var(--map-bg);
       border-radius: 14px;
       overflow: hidden;
@@ -227,9 +199,7 @@
       user-select: none;
     }
 
-    .map-stage.dragging {
-      cursor: grabbing;
-    }
+    .map-stage.dragging { cursor: grabbing; }
 
     .map-canvas {
       width: 100%;
@@ -257,30 +227,27 @@
       text-align: center;
     }
 
-    /* إضاءة وتفاعل العناصر داخل الخريطة */
-    .sector-glow {
-      filter: drop-shadow(0 0 10px rgba(229, 158, 109, 0.9)) drop-shadow(0 0 20px rgba(229, 158, 109, 0.55));
-      transition: filter 0.25s ease, opacity 0.25s ease;
-    }
-
-    .sector-dimmed {
-      opacity: 0.35;
-      transition: opacity 0.25s ease;
-    }
-
-    .plot-active-glow {
-      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 22px rgba(229, 158, 109, 0.95)) !important;
-      opacity: 1 !important;
-      cursor: pointer;
-    }
-
-    .interactive-target {
+    .plot-interactive {
       cursor: pointer;
       transition: filter 0.2s ease, opacity 0.2s ease;
     }
 
-    .interactive-target:hover {
+    .plot-interactive:hover {
       filter: drop-shadow(0 0 8px rgba(255, 235, 217, 0.85));
+    }
+
+    .sector-glow {
+      filter: drop-shadow(0 0 10px rgba(229, 158, 109, 0.9)) drop-shadow(0 0 18px rgba(229, 158, 109, 0.55));
+      opacity: 1 !important;
+    }
+
+    .sector-dimmed {
+      opacity: 0.28;
+    }
+
+    .plot-selected-glow {
+      filter: drop-shadow(0 0 12px #ffffff) drop-shadow(0 0 22px #E59E6D) !important;
+      opacity: 1 !important;
     }
 
     .card-title {
@@ -299,13 +266,8 @@
       font-size: 14px;
     }
 
-    .info-body {
-      display: none;
-    }
-
-    .info-body.active {
-      display: block;
-    }
+    .info-body { display: none; }
+    .info-body.active { display: block; }
 
     .status-pill {
       display: inline-block;
@@ -313,22 +275,21 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      background: #ecfdf3;
-      color: #15803d;
-      border: 1px solid #bbf7d0;
+      background: #f5f0fa;
+      color: var(--primary);
+      border: 1px solid #dccfe9;
       margin-bottom: 10px;
     }
 
     .item-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 4px;
-      word-break: break-word;
     }
 
     .item-sector {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 14px;
@@ -336,7 +297,7 @@
 
     .spec-list {
       display: grid;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 18px;
     }
 
@@ -344,7 +305,7 @@
       background: #faf8fc;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -352,16 +313,8 @@
       font-size: 13.5px;
     }
 
-    .spec-key {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .spec-val {
-      color: var(--primary);
-      font-weight: 800;
-      text-align: end;
-    }
+    .spec-key { color: var(--muted); font-weight: 600; }
+    .spec-val { color: var(--primary); font-weight: 800; text-align: end; }
 
     .sim-btn {
       width: 100%;
@@ -391,24 +344,41 @@
   <div class="container">
     <header class="header-card">
       <div class="header-top">
-        <span class="header-badge" data-i18n="badge">بيئة اختبار آمنة — مدينة عبري الصناعية</span>
+        <span class="header-badge" data-i18n="badge">سجل المرحلة السابعة — مدينة عبري الصناعية</span>
         <div class="lang-switch">
           <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
           <button type="button" class="lang-btn" data-lang="en">English</button>
         </div>
       </div>
-      <h1 data-i18n="title">الخريطة التفاعلية للمرحلة الأولى — اختيار القطاعات والقطع</h1>
-      <p data-i18n="subtitle">اختر قطاعاً لإضاءته على الخريطة أو اضغط على أي قطعة/عنصر لعرض تفاصيله والانتقال إلى المحاكي.</p>
+      <h1 data-i18n="title">الخريطة التفاعلية للقطع والقطاعات — مدينة عبري الصناعية</h1>
+      <p data-i18n="subtitle">اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض تفاصيلها والانتقال إلى المحاكي.</p>
     </header>
 
     <div class="toolbar">
-      <div class="sector-pills" id="sectorPills">
-        <button type="button" class="sector-btn active" data-sector="all" data-i18n="secAll">جميع القطاعات</button>
-        <button type="button" class="sector-btn" data-sector="oilgas" data-i18n="secOil">النفط والغاز</button>
-        <button type="button" class="sector-btn" data-sector="logistics" data-i18n="secLog">الخدمات اللوجستية</button>
-        <button type="button" class="sector-btn" data-sector="building" data-i18n="secBld">مواد البناء</button>
-        <button type="button" class="sector-btn" data-sector="food" data-i18n="secFood">الصناعات الغذائية</button>
-        <button type="button" class="sector-btn" data-sector="light" data-i18n="secLight">الصناعات التحويلية / الخفيفة</button>
+      <div class="controls-left">
+        <select id="sectorSelect" class="sector-select" aria-label="اختيار القطاع">
+          <option value="all" data-i18n="allSectors">جميع القطاعات (18)</option>
+          <option value="LOGISTIC">الخدمات اللوجستية (Logistics)</option>
+          <option value="MIXED_USE">استخدام مختلط (Mixed use)</option>
+          <option value="BUILDING_MATERIAL">مواد البناء (Building materials)</option>
+          <option value="OIL_GAS">النفط والغاز (Oil &amp; gas)</option>
+          <option value="WORKSHOP">الورش (Workshops)</option>
+          <option value="FOOD">الصناعات الغذائية (Food industry)</option>
+          <option value="SHEDS_WORKSHOP">الورش والهناجر (Sheds &amp; workshops)</option>
+          <option value="STAFF_ACCOMMODATION">سكن الموظفين (Staff accommodation)</option>
+          <option value="SHOWROOMS">المعارض (Showrooms)</option>
+          <option value="AROMATICS_PAPERS_POLYMERS">العطريات والورق والبوليمرات</option>
+          <option value="PETROL_STATION">محطة الوقود (Petrol station)</option>
+          <option value="TRUCKS_FACILITY">مرفق الشاحنات (Trucks facility)</option>
+          <option value="MEP_AREA">منطقة الأعمال الكهروميكانيكية (MEP area)</option>
+          <option value="AUTHORITIES">الجهات الحكومية (Authorities)</option>
+          <option value="HEAD_OFFICE_MASSAR">المبنى الرئيسي ومسار (Head office &amp; Massar)</option>
+          <option value="TECHNICAL_AREA">المنطقة الفنية (Technical area)</option>
+          <option value="MOTEL">الموتيل (Motel)</option>
+          <option value="UNCLASSIFIED">استخدام قيد المراجعة (Use under review)</option>
+        </select>
+
+        <input type="text" id="plotSearch" class="search-input" placeholder="ابحث برقم القطعة (مثل CL01PL01)..." />
       </div>
 
       <div class="zoom-controls">
@@ -423,155 +393,135 @@
       <section class="card">
         <div class="map-stage" id="mapStage">
           <div class="map-canvas" id="mapCanvas">
-            <div class="map-status-msg" id="mapLoading" data-i18n="loadingMap">جاري تحميل خريطة المرحلة الأولى...</div>
+            <div class="map-status-msg" id="mapLoading" data-i18n="loadingMap">جاري تحميل الخريطة...</div>
           </div>
         </div>
       </section>
 
       <aside class="card">
-        <div class="card-title" data-i18n="detailsTitle">تفاصيل القطاع أو القطعة المختارة</div>
+        <div class="card-title" data-i18n="detailsTitle">تفاصيل القطعة المختارة</div>
 
         <div class="info-empty" id="infoEmpty" data-i18n="emptyDetails">
-          اختر قطاعاً من الأعلى لإضاءته، أو اضغط على أي قطعة داخل الخريطة لعرض بياناتها هنا.
+          اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض بيانات القطع هنا.
         </div>
 
         <div class="info-body" id="infoBody">
-          <span class="status-pill" data-i18n="statusLabel">محدد على الخريطة</span>
-          <div class="item-title" id="outTitle">—</div>
+          <span class="status-pill" id="outStatusBadge">—</span>
+          <div class="item-title" id="outPlotId">—</div>
           <div class="item-sector" id="outSector">—</div>
 
           <div class="spec-list">
             <div class="spec-row">
-              <span class="spec-key" data-i18n="keyCode">المعرف / الرمز</span>
-              <span class="spec-val" id="outCode">—</span>
+              <span class="spec-key" data-i18n="keyArea">المساحة</span>
+              <span class="spec-val" id="outArea">—</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key" data-i18n="keyUse">الاستخدام المعتمد</span>
+              <span class="spec-key" data-i18n="keyKey">مفتاح السجل</span>
+              <span class="spec-val" id="outKey">—</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key" data-i18n="keyUse">حالة التصنيف</span>
               <span class="spec-val" id="outUse">—</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key" data-i18n="keyTerm">مدة الاستثمار</span>
-              <span class="spec-val" id="outTerm">—</span>
+              <span class="spec-key" data-i18n="keyFlag">ملاحظة المساحة / التكرار</span>
+              <span class="spec-val" id="outFlag">—</span>
             </div>
           </div>
 
           <a href="simulator.html" id="simLink" class="sim-btn" data-i18n="simBtn">الانتقال إلى حاسبة الإيجار والتكلفة ←</a>
-          <div class="note-box" id="outHint" data-i18n="hintTxt">يتم تمرير القطاع المحدد إلى صفحة المحاكي تلقائياً</div>
+          <div class="note-box" data-i18n="hintTxt">بيانات الاستثمار الحالية في السجل غير موثقة (unknown)</div>
         </div>
       </aside>
     </div>
   </div>
 
   <script>
-    const SECTOR_META = {
-      all: {
-        ar: 'جميع القطاعات',
-        en: 'All Sectors',
-        useAr: 'قطاعات المرحلة الأولى المتنوعة',
-        useEn: 'Phase 1 Industrial & Logistics Sectors',
-        keywords: []
-      },
-      oilgas: {
-        ar: 'قطاع النفط والغاز',
-        en: 'Oil & Gas Sector',
-        useAr: 'خدمات وعمليات النفط والغاز',
-        useEn: 'Oil & Gas Services',
-        keywords: ['oil', 'gas', 'oilgas', 'النفط', 'الغاز']
-      },
-      logistics: {
-        ar: 'قطاع الخدمات اللوجستية',
-        en: 'Logistics Sector',
-        useAr: 'مخازن ولوجستيات وتوزيع',
-        useEn: 'Logistics & Warehousing',
-        keywords: ['log', 'logistics', 'warehouse', 'لوجست', 'مخازن']
-      },
-      building: {
-        ar: 'قطاع مواد البناء',
-        en: 'Building Materials Sector',
-        useAr: 'مواد ومستلزمات البناء',
-        useEn: 'Building Materials',
-        keywords: ['build', 'building', 'مواد البناء', 'البناء']
-      },
-      food: {
-        ar: 'قطاع الصناعات الغذائية',
-        en: 'Food Industry Sector',
-        useAr: 'تصنيع وتعبئة المواد الغذائية',
-        useEn: 'Food Processing',
-        keywords: ['food', 'غذائ']
-      },
-      light: {
-        ar: 'قطاع الصناعات التحويلية / الخفيفة',
-        en: 'Light & Manufacturing Sector',
-        useAr: 'صناعات تحويلية وخفيفة ومتوسطة',
-        useEn: 'Light & Medium Industries',
-        keywords: ['light', 'manufactur', 'workshop', 'تحويل', 'خفيف', 'ورش']
-      }
+    const SECTORS = {
+      AROMATICS_PAPERS_POLYMERS: { ar: 'العطريات والورق والبوليمرات', en: 'Aromatics, papers & polymers' },
+      AUTHORITIES: { ar: 'الجهات الحكومية', en: 'Authorities' },
+      BUILDING_MATERIAL: { ar: 'مواد البناء', en: 'Building materials' },
+      FOOD: { ar: 'الصناعات الغذائية', en: 'Food industry' },
+      HEAD_OFFICE_MASSAR: { ar: 'المبنى الرئيسي ومسار', en: 'Head office & Massar' },
+      LOGISTIC: { ar: 'الخدمات اللوجستية', en: 'Logistics' },
+      MEP_AREA: { ar: 'منطقة الأعمال الكهروميكانيكية', en: 'MEP area' },
+      MIXED_USE: { ar: 'استخدام مختلط', en: 'Mixed use' },
+      MOTEL: { ar: 'الموتيل', en: 'Motel' },
+      OIL_GAS: { ar: 'النفط والغاز', en: 'Oil & gas' },
+      PETROL_STATION: { ar: 'محطة الوقود', en: 'Petrol station' },
+      SHEDS_WORKSHOP: { ar: 'الورش والهناجر', en: 'Sheds & workshops' },
+      SHOWROOMS: { ar: 'المعارض', en: 'Showrooms' },
+      STAFF_ACCOMMODATION: { ar: 'سكن الموظفين', en: 'Staff accommodation' },
+      TECHNICAL_AREA: { ar: 'المنطقة الفنية', en: 'Technical area' },
+      TRUCKS_FACILITY: { ar: 'مرفق الشاحنات', en: 'Trucks facility' },
+      UNCLASSIFIED: { ar: 'استخدام قيد المراجعة', en: 'Use under review' },
+      WORKSHOP: { ar: 'الورش', en: 'Workshops' }
     };
+
+    // اربط هنا سجلات القطع من شيت Plots (المثال أدناه يوضح البنية ويمكن إلحاق بقية الـ 407 سجلات بنفس الصيغة)
+    const PLOTS_DATA = [
+      { record_key: 'CL01PL01_001', svg_id: 'ibri-plot-CL01PL01_001', plot_id: 'CL01PL01', sector_code: 'UNCLASSIFIED', area_sqm: 32000, use_status: 'REVIEW', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
+      { record_key: 'CL01PL02_002', svg_id: 'ibri-plot-CL01PL02_002', plot_id: 'CL01PL02', sector_code: 'UNCLASSIFIED', area_sqm: 32500, use_status: 'REVIEW', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
+      { record_key: 'CL02PL01_008', svg_id: 'ibri-plot-CL02PL01_008', plot_id: 'CL02PL01', sector_code: 'TECHNICAL_AREA', area_sqm: 11500, use_status: 'SECTOR_LEVEL_INFERRED_FROM_ADJACENT_PDF_ANNOTATION', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
+      { record_key: 'CL03PL01_009', svg_id: 'ibri-plot-CL03PL01_009', plot_id: 'CL03PL01', sector_code: 'BUILDING_MATERIAL', area_sqm: 10000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
+      { record_key: 'CL04PL01_013', svg_id: 'ibri-plot-CL04PL01_013', plot_id: 'CL04PL01', sector_code: 'MIXED_USE', area_sqm: 5000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' }
+    ];
 
     const TEXT = {
       ar: {
-        badge: 'بيئة اختبار آمنة — مدينة عبري الصناعية',
-        title: 'الخريطة التفاعلية للمرحلة الأولى — اختيار القطاعات والقطع',
-        subtitle: 'اختر قطاعاً لإضاءته على الخريطة أو اضغط على أي قطعة/عنصر لعرض تفاصيله والانتقال إلى المحاكي.',
-        secAll: 'جميع القطاعات',
-        secOil: 'النفط والغاز',
-        secLog: 'الخدمات اللوجستية',
-        secBld: 'مواد البناء',
-        secFood: 'الصناعات الغذائية',
-        secLight: 'الصناعات التحويلية / الخفيفة',
+        badge: 'سجل المرحلة السابعة — مدينة عبري الصناعية',
+        title: 'الخريطة التفاعلية للقطع والقطاعات — مدينة عبري الصناعية',
+        subtitle: 'اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض تفاصيلها والانتقال إلى المحاكي.',
+        allSectors: 'جميع القطاعات (18)',
         resetBtn: 'ضبط',
-        loadingMap: 'جاري تحميل خريطة المرحلة الأولى...',
-        loadError: 'تعذر تحميل ملف images/masterplan-outline.svg — تأكد من وجود الملف في مجلد images.',
-        detailsTitle: 'تفاصيل القطاع أو القطعة المختارة',
-        emptyDetails: 'اختر قطاعاً من الأعلى لإضاءته، أو اضغط على أي قطعة داخل الخريطة لعرض بياناتها هنا.',
-        statusLabel: 'محدد على الخريطة',
-        keyCode: 'المعرف / الرمز',
-        keyUse: 'الاستخدام المعتمد',
-        keyTerm: 'مدة الاستثمار',
-        valTerm: '30 سنة قابل للتجديد',
+        loadingMap: 'جاري تحميل الخريطة...',
+        loadError: 'تعذر تحميل images/masterplan-outline.svg.',
+        detailsTitle: 'تفاصيل القطعة المختارة',
+        emptyDetails: 'اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض بيانات القطع هنا.',
+        keyArea: 'المساحة',
+        keyKey: 'مفتاح السجل',
+        keyUse: 'حالة التصنيف',
+        keyFlag: 'ملاحظة المساحة / التكرار',
         simBtn: 'الانتقال إلى حاسبة الإيجار والتكلفة ←',
-        hintTxt: 'يتم تمرير القطاع المحدد إلى صفحة المحاكي تلقائياً',
-        selectedPlotPrefix: 'عنصر / قطعة: '
+        hintTxt: 'بيانات الاستثمار الحالية في السجل غير موثقة (unknown)',
+        sqm: 'م²',
+        plotPrefix: 'قطعة: ',
+        dupNote: 'رقم مطبوع مكرر',
+        okNote: 'مطابق للرسم',
+        diffNote: 'اختلاف مساحة عن الرسم',
+        noBoundNote: 'بدون حدود مؤكدة'
       },
       en: {
-        badge: 'Safe Testing Environment — Ibri Industrial City',
-        title: 'Phase 1 Interactive Map — Sectors & Plot Selection',
-        subtitle: 'Select a sector to glow on the map or click any plot/element to view details and open the simulator.',
-        secAll: 'All Sectors',
-        secOil: 'Oil & Gas',
-        secLog: 'Logistics',
-        secBld: 'Building Materials',
-        secFood: 'Food Industry',
-        secLight: 'Light & Manufacturing',
+        badge: 'Phase 7 Registry — Ibri Industrial City',
+        title: 'Interactive Plots & Sectors Map — Ibri Industrial City',
+        subtitle: 'Select a sector or search by plot ID and click any plot to highlight it, view details, and open the simulator.',
+        allSectors: 'All Sectors (18)',
         resetBtn: 'Reset',
-        loadingMap: 'Loading Phase 1 masterplan...',
-        loadError: 'Could not load images/masterplan-outline.svg — please verify the file exists in images/.',
-        detailsTitle: 'Selected Sector or Plot Details',
-        emptyDetails: 'Select a sector above to highlight it, or click any plot on the map to inspect it here.',
-        statusLabel: 'Selected on Map',
-        keyCode: 'Identifier / Code',
-        keyUse: 'Approved Land Use',
-        keyTerm: 'Lease Term',
-        valTerm: '30 years (renewable)',
+        loadingMap: 'Loading masterplan...',
+        loadError: 'Could not load images/masterplan-outline.svg.',
+        detailsTitle: 'Selected Plot Details',
+        emptyDetails: 'Click any plot on the map or pick a sector to inspect plot records here.',
+        keyArea: 'Area',
+        keyKey: 'Record Key',
+        keyUse: 'Classification Status',
+        keyFlag: 'Area / Duplicate Flag',
         simBtn: 'Go to Rent & Cost Simulator →',
-        hintTxt: 'Selected sector is passed automatically to the simulator',
-        selectedPlotPrefix: 'Plot / Element: '
+        hintTxt: 'Current investment status in registry is unknown',
+        sqm: 'sqm',
+        plotPrefix: 'Plot: ',
+        dupNote: 'Duplicate printed ID',
+        okNote: 'Matches drawing',
+        diffNote: 'Area differs from drawing',
+        noBoundNote: 'No confirmed boundary'
       }
     };
 
-    let currentLang = 'ar';
+    let lang = 'ar';
     let currentSector = 'all';
-    let selectedElement = null;
-    let selectedElementMeta = null;
+    let selectedRecord = null;
+    let selectedEl = null;
 
-    // Zoom & Pan state
-    let scale = 1;
-    let panX = 0;
-    let panY = 0;
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-
+    let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
     const mapStage = document.getElementById('mapStage');
     const mapCanvas = document.getElementById('mapCanvas');
     const zoomLabel = document.getElementById('zoomLabel');
@@ -581,227 +531,175 @@
       zoomLabel.textContent = `${Math.round(scale * 100)}%`;
     }
 
-    function setZoom(nextScale) {
-      scale = Math.max(0.5, Math.min(4, nextScale));
-      if (scale === 1) {
-        panX = 0;
-        panY = 0;
-      }
+    function setZoom(next) {
+      scale = Math.max(0.5, Math.min(5, next));
+      if (scale === 1) { panX = 0; panY = 0; }
       applyTransform();
     }
 
-    document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(scale + 0.2));
-    document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(scale - 0.2));
-    document.getElementById('zoomResetBtn').addEventListener('click', () => {
-      scale = 1;
-      panX = 0;
-      panY = 0;
-      applyTransform();
-    });
+    document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(scale + 0.25));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(scale - 0.25));
+    document.getElementById('zoomResetBtn').addEventListener('click', () => { scale = 1; panX = 0; panY = 0; applyTransform(); });
 
     mapStage.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.interactive-target')) return;
+      if (e.target.closest('.plot-interactive')) return;
       isDragging = true;
       mapStage.classList.add('dragging');
       startX = e.clientX - panX;
       startY = e.clientY - panY;
     });
-
     window.addEventListener('mousemove', (e) => {
       if (!isDragging) return;
       panX = e.clientX - startX;
       panY = e.clientY - startY;
       applyTransform();
     });
+    window.addEventListener('mouseup', () => { isDragging = false; mapStage.classList.remove('dragging'); });
 
-    window.addEventListener('mouseup', () => {
-      isDragging = false;
-      mapStage.classList.remove('dragging');
-    });
-
-    function getElementSignature(el) {
-      const id = (el.getAttribute('id') || '').toLowerCase();
-      const cls = (el.getAttribute('class') || '').toLowerCase();
-      const dataSec = (el.getAttribute('data-sector') || '').toLowerCase();
-      const textContent = (el.textContent || '').toLowerCase().slice(0, 120);
-      return `${id} ${cls} ${dataSec} ${textContent}`;
+    function findRecordByElement(el) {
+      const id = el.getAttribute('id') || '';
+      const key = el.getAttribute('data-key') || '';
+      return PLOTS_DATA.find((r) => (id && r.svg_id === id) || (key && r.record_key === key)) || null;
     }
 
-    function matchesSector(el, sectorKey) {
-      if (sectorKey === 'all') return false;
-      const sig = getElementSignature(el);
-      const keywords = SECTOR_META[sectorKey].keywords || [];
-      return keywords.some((kw) => sig.includes(kw.toLowerCase()));
+    function formatFlag(rec) {
+      const t = TEXT[lang];
+      const parts = [];
+      if (rec.area_review_flag === 'PRINTED_AREA_DIFFERS_FROM_DRAWING') parts.push(t.diffNote);
+      else if (rec.area_review_flag === 'NO_BOUNDARY') parts.push(t.noBoundNote);
+      else parts.push(t.okNote);
+      if (rec.duplicate_printed_id) parts.push(t.dupNote);
+      return parts.join(' • ');
     }
 
-    function updateDetailsPanel() {
-      const t = TEXT[currentLang];
-      const emptyEl = document.getElementById('infoEmpty');
-      const bodyEl = document.getElementById('infoBody');
+    function renderDetails() {
+      const t = TEXT[lang];
+      const emptyBox = document.getElementById('infoEmpty');
+      const bodyBox = document.getElementById('infoBody');
 
-      if (selectedElementMeta) {
-        emptyEl.style.display = 'none';
-        bodyEl.classList.add('active');
-        document.getElementById('outTitle').textContent = selectedElementMeta.title;
-        document.getElementById('outSector').textContent = selectedElementMeta.sectorLabel;
-        document.getElementById('outCode').textContent = selectedElementMeta.code;
-        document.getElementById('outUse').textContent = selectedElementMeta.use;
-        document.getElementById('outTerm').textContent = t.valTerm;
-        document.getElementById('simLink').href = `simulator.html?sector=${encodeURIComponent(selectedElementMeta.sectorKey)}&code=${encodeURIComponent(selectedElementMeta.code)}`;
+      if (!selectedRecord) {
+        bodyBox.classList.remove('active');
+        emptyBox.style.display = 'block';
         return;
       }
 
-      if (currentSector !== 'all') {
-        const sec = SECTOR_META[currentSector];
-        emptyEl.style.display = 'none';
-        bodyEl.classList.add('active');
-        document.getElementById('outTitle').textContent = currentLang === 'ar' ? sec.ar : sec.en;
-        document.getElementById('outSector').textContent = t.statusLabel;
-        document.getElementById('outCode').textContent = currentSector;
-        document.getElementById('outUse').textContent = currentLang === 'ar' ? sec.useAr : sec.useEn;
-        document.getElementById('outTerm').textContent = t.valTerm;
-        document.getElementById('simLink').href = `simulator.html?sector=${encodeURIComponent(currentSector)}`;
-        return;
-      }
+      emptyBox.style.display = 'none';
+      bodyBox.classList.add('active');
 
-      bodyEl.classList.remove('active');
-      emptyEl.style.display = 'block';
+      const sec = SECTORS[selectedRecord.sector_code] || { ar: selectedRecord.sector_code, en: selectedRecord.sector_code };
+      document.getElementById('outStatusBadge').textContent = selectedRecord.investment_status || 'unknown';
+      document.getElementById('outPlotId').textContent = `${t.plotPrefix}${selectedRecord.plot_id}`;
+      document.getElementById('outSector').textContent = `${lang === 'ar' ? sec.ar : sec.en} (${selectedRecord.sector_code})`;
+      document.getElementById('outArea').textContent = `${Number(selectedRecord.area_sqm).toLocaleString('en-US')} ${t.sqm}`;
+      document.getElementById('outKey').textContent = selectedRecord.record_key;
+      document.getElementById('outUse').textContent = selectedRecord.use_status;
+      document.getElementById('outFlag').textContent = formatFlag(selectedRecord);
+      document.getElementById('simLink').href = `simulator.html?sector=${encodeURIComponent(selectedRecord.sector_code)}&area=${encodeURIComponent(selectedRecord.area_sqm)}&plot=${encodeURIComponent(selectedRecord.plot_id)}`;
     }
 
-    function applySectorHighlight(sectorKey) {
-      currentSector = sectorKey;
-      document.querySelectorAll('.sector-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.sector === sectorKey);
-      });
-
+    function applySectorFilter(sectorCode) {
+      currentSector = sectorCode;
+      document.getElementById('sectorSelect').value = sectorCode;
       const svg = mapCanvas.querySelector('svg');
-      if (!svg) {
-        updateDetailsPanel();
-        return;
-      }
+      if (!svg) return;
 
-      const groups = svg.querySelectorAll('g');
-      groups.forEach((g) => {
-        g.classList.remove('sector-glow', 'sector-dimmed');
-        if (sectorKey === 'all') return;
-        if (matchesSector(g, sectorKey)) {
-          g.classList.add('sector-glow');
-        } else if (g.getAttribute('id') && g.getAttribute('id').toLowerCase().includes('sector')) {
-          g.classList.add('sector-dimmed');
+      const mappedIds = new Set(PLOTS_DATA.map((r) => r.svg_id));
+      const matchingIds = new Set(
+        sectorCode === 'all' ? [] : PLOTS_DATA.filter((r) => r.sector_code === sectorCode).map((r) => r.svg_id)
+      );
+
+      svg.querySelectorAll('.plot-interactive').forEach((el) => {
+        el.classList.remove('sector-glow', 'sector-dimmed');
+        if (sectorCode === 'all') return;
+        const elId = el.getAttribute('id') || '';
+        if (matchingIds.has(elId)) {
+          el.classList.add('sector-glow');
+        } else if (mappedIds.has(elId)) {
+          el.classList.add('sector-dimmed');
         }
       });
-
-      updateDetailsPanel();
     }
 
-    function selectMapTarget(el, fallbackIndex) {
-      if (selectedElement) {
-        selectedElement.classList.remove('plot-active-glow');
-      }
-      selectedElement = el;
-      el.classList.add('plot-active-glow');
+    function selectPlotElement(el, record) {
+      if (selectedEl) selectedEl.classList.remove('plot-selected-glow');
+      selectedEl = el;
+      if (selectedEl) selectedEl.classList.add('plot-selected-glow');
 
-      const rawId = el.getAttribute('id') || `PLOT-${fallbackIndex + 1}`;
-      const parentGroup = el.closest('g[id]');
-      const parentId = parentGroup ? parentGroup.getAttribute('id') : '';
-      const sig = getElementSignature(el) + ' ' + (parentGroup ? getElementSignature(parentGroup) : '');
-
-      let detectedSector = currentSector !== 'all' ? currentSector : 'all';
-      if (detectedSector === 'all') {
-        for (const key of Object.keys(SECTOR_META)) {
-          if (key !== 'all' && matchesSector(el, key)) {
-            detectedSector = key;
-            break;
-          }
-          if (key !== 'all' && parentGroup && matchesSector(parentGroup, key)) {
-            detectedSector = key;
-            break;
-          }
-        }
-      }
-
-      const secInfo = SECTOR_META[detectedSector] || SECTOR_META.all;
-      const t = TEXT[currentLang];
-
-      selectedElementMeta = {
-        title: `${t.selectedPlotPrefix}${rawId}`,
-        sectorLabel: currentLang === 'ar' ? secInfo.ar : secInfo.en,
-        code: parentId ? `${parentId} / ${rawId}` : rawId,
-        use: currentLang === 'ar' ? secInfo.useAr : secInfo.useEn,
-        sectorKey: detectedSector
+      selectedRecord = record || {
+        record_key: el.getAttribute('data-key') || el.getAttribute('id') || 'UNMAPPED',
+        svg_id: el.getAttribute('id') || '',
+        plot_id: el.getAttribute('id') || 'غير مسجل',
+        sector_code: currentSector !== 'all' ? currentSector : 'UNCLASSIFIED',
+        area_sqm: 0,
+        use_status: 'REVIEW',
+        area_review_flag: 'NO_LARGE_DISCREPANCY',
+        duplicate_printed_id: false,
+        investment_status: 'unknown'
       };
-
-      updateDetailsPanel();
+      renderDetails();
     }
 
-    function bindSvgInteractions(svg) {
-      const candidates = svg.querySelectorAll('g[id], path[id], rect[id], polygon[id], g.plot-group, [data-plot]');
-      const targets = candidates.length > 0 ? Array.from(candidates) : Array.from(svg.querySelectorAll('path, rect, polygon'));
-
-      targets.forEach((el, idx) => {
-        if (el.tagName.toLowerCase() === 'defs') return;
-        el.classList.add('interactive-target');
+    function bindSvg() {
+      const svg = mapCanvas.querySelector('svg');
+      if (!svg) return;
+      const nodes = svg.querySelectorAll('[id^="ibri-plot-"], [data-key]');
+      nodes.forEach((el) => {
+        el.classList.add('plot-interactive');
         el.addEventListener('click', (e) => {
           e.stopPropagation();
-          selectMapTarget(el, idx);
+          selectPlotElement(el, findRecordByElement(el));
         });
       });
     }
 
-    async function loadMasterplanSvg() {
+    async function initMap() {
       try {
         const res = await fetch('images/masterplan-outline.svg', { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const svgText = await res.text();
-        mapCanvas.innerHTML = svgText;
+        mapCanvas.innerHTML = await res.text();
         const svg = mapCanvas.querySelector('svg');
-        if (!svg) throw new Error('Missing <svg> root');
+        if (!svg) throw new Error('Invalid SVG');
         if (!svg.getAttribute('viewBox') && svg.getAttribute('width') && svg.getAttribute('height')) {
           svg.setAttribute('viewBox', `0 0 ${svg.getAttribute('width')} ${svg.getAttribute('height')}`);
         }
         svg.removeAttribute('width');
         svg.removeAttribute('height');
-        bindSvgInteractions(svg);
-        applySectorHighlight(currentSector);
+        bindSvg();
+        applySectorFilter(currentSector);
       } catch (err) {
-        mapCanvas.innerHTML = `<div class="map-status-msg">${TEXT[currentLang].loadError}</div>`;
+        mapCanvas.innerHTML = `<div class="map-status-msg">${TEXT[lang].loadError}</div>`;
       }
     }
 
-    document.querySelectorAll('.sector-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedElementMeta = null;
-        if (selectedElement) {
-          selectedElement.classList.remove('plot-active-glow');
-          selectedElement = null;
-        }
-        applySectorHighlight(btn.dataset.sector);
-      });
+    document.getElementById('sectorSelect').addEventListener('change', (e) => {
+      applySectorFilter(e.target.value);
     });
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      const t = TEXT[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const k = el.dataset.i18n;
-        if (t[k]) el.textContent = t[k];
-      });
-      if (selectedElement && selectedElementMeta) {
-        const idx = 0;
-        selectMapTarget(selectedElement, idx);
-      } else {
-        updateDetailsPanel();
-      }
-    }
+    document.getElementById('plotSearch').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) return;
+      const found = PLOTS_DATA.find((r) => r.plot_id.toLowerCase().includes(q) || r.record_key.toLowerCase().includes(q));
+      if (!found) return;
+      const el = mapCanvas.querySelector(`[id="${found.svg_id}"]`) || mapCanvas.querySelector(`[data-key="${found.record_key}"]`);
+      if (el) selectPlotElement(el, found);
+    });
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      btn.addEventListener('click', () => {
+        lang = btn.dataset.lang;
+        const t = TEXT[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.dataset.i18n;
+          if (t[k]) el.textContent = t[k];
+        });
+        renderDetails();
+      });
     });
 
-    loadMasterplanSvg();
+    initMap();
   </script>
 </body>
 </html>
