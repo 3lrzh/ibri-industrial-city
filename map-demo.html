@@ -351,7 +351,7 @@
         </div>
       </div>
       <h1 data-i18n="title">الخريطة التفاعلية للقطع والقطاعات — مدينة عبري الصناعية</h1>
-      <p data-i18n="subtitle">اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض تفاصيلها والانتقال إلى المحاكي.</p>
+      <p data-i18n="subtitle">اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض مساحتها وتفاصيلها والانتقال إلى المحاكي.</p>
     </header>
 
     <div class="toolbar">
@@ -378,7 +378,7 @@
           <option value="UNCLASSIFIED">استخدام قيد المراجعة (Use under review)</option>
         </select>
 
-        <input type="text" id="plotSearch" class="search-input" placeholder="ابحث برقم القطعة (مثل CL01PL01)..." />
+        <input type="text" id="plotSearch" class="search-input" placeholder="ابحث برقم القطعة (مثل CL05PL07)..." />
       </div>
 
       <div class="zoom-controls">
@@ -402,7 +402,7 @@
         <div class="card-title" data-i18n="detailsTitle">تفاصيل القطعة المختارة</div>
 
         <div class="info-empty" id="infoEmpty" data-i18n="emptyDetails">
-          اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض بيانات القطع هنا.
+          اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض المساحة والبيانات هنا.
         </div>
 
         <div class="info-body" id="infoBody">
@@ -458,26 +458,26 @@
       WORKSHOP: { ar: 'الورش', en: 'Workshops' }
     };
 
-    // اربط هنا سجلات القطع من شيت Plots (المثال أدناه يوضح البنية ويمكن إلحاق بقية الـ 407 سجلات بنفس الصيغة)
     const PLOTS_DATA = [
       { record_key: 'CL01PL01_001', svg_id: 'ibri-plot-CL01PL01_001', plot_id: 'CL01PL01', sector_code: 'UNCLASSIFIED', area_sqm: 32000, use_status: 'REVIEW', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
       { record_key: 'CL01PL02_002', svg_id: 'ibri-plot-CL01PL02_002', plot_id: 'CL01PL02', sector_code: 'UNCLASSIFIED', area_sqm: 32500, use_status: 'REVIEW', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
       { record_key: 'CL02PL01_008', svg_id: 'ibri-plot-CL02PL01_008', plot_id: 'CL02PL01', sector_code: 'TECHNICAL_AREA', area_sqm: 11500, use_status: 'SECTOR_LEVEL_INFERRED_FROM_ADJACENT_PDF_ANNOTATION', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
       { record_key: 'CL03PL01_009', svg_id: 'ibri-plot-CL03PL01_009', plot_id: 'CL03PL01', sector_code: 'BUILDING_MATERIAL', area_sqm: 10000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
-      { record_key: 'CL04PL01_013', svg_id: 'ibri-plot-CL04PL01_013', plot_id: 'CL04PL01', sector_code: 'MIXED_USE', area_sqm: 5000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' }
+      { record_key: 'CL04PL01_013', svg_id: 'ibri-plot-CL04PL01_013', plot_id: 'CL04PL01', sector_code: 'MIXED_USE', area_sqm: 5000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' },
+      { record_key: 'CL05PL07_035', svg_id: 'ibri-plot-CL05PL07_035', plot_id: 'CL05PL07', sector_code: 'OIL_GAS', area_sqm: 15000, use_status: 'SECTOR_LEVEL_NOT_INDIVIDUALLY_CERTIFIED', area_review_flag: 'NO_LARGE_DISCREPANCY', duplicate_printed_id: false, investment_status: 'unknown' }
     ];
 
     const TEXT = {
       ar: {
         badge: 'سجل المرحلة السابعة — مدينة عبري الصناعية',
         title: 'الخريطة التفاعلية للقطع والقطاعات — مدينة عبري الصناعية',
-        subtitle: 'اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض تفاصيلها والانتقال إلى المحاكي.',
+        subtitle: 'اختر قطاعاً أو ابحث برقم القطعة واضغط على أي قطعة لإضاءتها وعرض مساحتها وتفاصيلها والانتقال إلى المحاكي.',
         allSectors: 'جميع القطاعات (18)',
         resetBtn: 'ضبط',
         loadingMap: 'جاري تحميل الخريطة...',
         loadError: 'تعذر تحميل images/masterplan-outline.svg.',
         detailsTitle: 'تفاصيل القطعة المختارة',
-        emptyDetails: 'اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض بيانات القطع هنا.',
+        emptyDetails: 'اضغط على أي قطعة داخل الخريطة أو اختر قطاعاً لعرض المساحة والبيانات هنا.',
         keyArea: 'المساحة',
         keyKey: 'مفتاح السجل',
         keyUse: 'حالة التصنيف',
@@ -494,13 +494,13 @@
       en: {
         badge: 'Phase 7 Registry — Ibri Industrial City',
         title: 'Interactive Plots & Sectors Map — Ibri Industrial City',
-        subtitle: 'Select a sector or search by plot ID and click any plot to highlight it, view details, and open the simulator.',
+        subtitle: 'Select a sector or search by plot ID and click any plot to highlight it, view its area and details, and open the simulator.',
         allSectors: 'All Sectors (18)',
         resetBtn: 'Reset',
         loadingMap: 'Loading masterplan...',
         loadError: 'Could not load images/masterplan-outline.svg.',
         detailsTitle: 'Selected Plot Details',
-        emptyDetails: 'Click any plot on the map or pick a sector to inspect plot records here.',
+        emptyDetails: 'Click any plot on the map or pick a sector to inspect area and plot records here.',
         keyArea: 'Area',
         keyKey: 'Record Key',
         keyUse: 'Classification Status',
